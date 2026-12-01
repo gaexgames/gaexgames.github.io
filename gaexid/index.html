@@ -406,7 +406,7 @@ async function ensureUserDocument(user){
     }
     tx.set(publicProfileRef(user),makePublicProfileData(user.uid,result));
     if(pendingSnap.exists() && pending?.termsVersion === "1.0.0" && pending?.policyVersion === "1.0.0"){
-      tx.set(doc(db,"legalAcceptances",user.uid),{uid:user.uid,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),source:"registration"});
+      tx.set(doc(db,"legalAcceptances",user.uid),{uid:user.uid,termsVersion:"1.0.1",policyVersion:"1.0.1",acceptedAt:serverTimestamp(),source:"registration"});
     }
     if(pendingSnap.exists())tx.delete(pendingRef);
   });
@@ -439,7 +439,7 @@ async function enterApp(user,activityType=null){
     }
     const fresh=await ensureUserDocument(user);
     const legalSnap=await getDoc(doc(db,"legalAcceptances",user.uid));
-    if(!legalSnap.exists() || legalSnap.data().termsVersion!=="1.0.0" || legalSnap.data().policyVersion!=="1.0.0"){
+    if(!legalSnap.exists() || legalSnap.data().termsVersion!=="1.0.1" || legalSnap.data().policyVersion!=="1.0.1"){
       profile=fresh;setProfileReady(false);showView("legalGate");return;
     }
     profile=fresh;setProfileReady(true);enteredUid=user.uid;
@@ -710,7 +710,7 @@ async function createPendingRegistration(user,displayName,username){
     const expired=data?.status==="pending"&&data.expiresAt?.toMillis?.()<=Date.now();
     if(data&&data.uid!==user.uid&&!expired)throw new Error("gaex/username-taken");
     tx.set(nameRef,{uid:user.uid,status:"pending",createdAt:serverTimestamp(),expiresAt:Timestamp.fromMillis(Date.now()+24*60*60*1000)});
-    tx.set(pendingRef,{uid:user.uid,displayName,username,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),createdAt:pendingSnap.exists()?pendingSnap.data().createdAt:serverTimestamp()});
+    tx.set(pendingRef,{uid:user.uid,displayName,username,termsVersion:"1.0.1",policyVersion:"1.0.1",acceptedAt:serverTimestamp(),createdAt:pendingSnap.exists()?pendingSnap.data().createdAt:serverTimestamp()});
   });
 }
 $("registerForm").addEventListener("submit",async e=>{
@@ -874,7 +874,7 @@ $("connectGoogle").addEventListener("click",async()=>{
 $("legalGateContinue").addEventListener("click",async()=>{
   if(!currentUser || !$ ("legalGateAccept").checked){notice($("legalGateNotice"),"Marque a caixa para confirmar a aceitação dos documentos.","error");return;}
   const button=$("legalGateContinue");busy(button,true);
-  try{await setDoc(doc(db,"legalAcceptances",currentUser.uid),{uid:currentUser.uid,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),source:"updated-acceptance"});await enterApp(currentUser);}
+  try{await setDoc(doc(db,"legalAcceptances",currentUser.uid),{uid:currentUser.uid,termsVersion:"1.0.1",policyVersion:"1.0.1",acceptedAt:serverTimestamp(),source:"updated-acceptance"});await enterApp(currentUser);}
   catch(error){notice($("legalGateNotice"),friendly(error),"error");}
   finally{busy(button,false);}
 });
