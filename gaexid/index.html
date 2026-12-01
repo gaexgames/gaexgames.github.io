@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="GaexID — sua identidade digital.">
-<title>GaexID — v0.5.0</title>
+<title>GaexID — v0.6.0 CONTROL</title>
 <style>
 :root{color-scheme:dark;--bg:#08090b;--surface:#111318;--surface2:#171a20;--surface3:#1d2129;--line:#292e38;--line2:#343b47;--text:#f5f7fa;--muted:#9aa2af;--soft:#737c89;--accent:#f3f5f8;--accentText:#08090b;--good:#9ce6b1;--bad:#ff9d9d;--warn:#f3d38c;--shadow:0 28px 90px #0008;--radius:21px;--ease:cubic-bezier(.2,.75,.25,1)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf2;--line:#e0e4ea;--line2:#cfd5de;--text:#141820;--muted:#626d7c;--soft:#858e9a;--accent:#171b22;--accentText:#fff;--good:#18753a;--bad:#b42323;--warn:#8b5c00;--shadow:0 22px 70px #1a263014}
@@ -61,6 +61,20 @@ main{width:min(100% - 36px,1240px);margin:34px auto 70px}.auth-main{max-width:48
 .privacy-options input{accent-color:var(--text)}
 .social-link{color:var(--muted);font-size:10px;overflow-wrap:anywhere}
 @media(max-width:680px){.social-layout{grid-template-columns:1fr}.social-profile-head{align-items:flex-start}.social-avatar{width:64px;height:64px}.social-stats{gap:6px}.social-stat{padding:10px 5px}.social-request{align-items:flex-start;flex-wrap:wrap}.social-request-actions{width:100%;justify-content:flex-start}}
+
+/* GAEXID v0.6.0 — CONTROL UI refresh */
+:root{--bg:#f3f5f8;--surface:#fff;--surface2:#f7f8fa;--surface3:#edf0f4;--line:#e2e6ec;--line2:#cbd2dc;--text:#171a20;--muted:#606a78;--soft:#87909d;--accent:#14171c;--accentText:#fff;--good:#197344;--bad:#bd3131;--warn:#8c5c0a;--shadow:0 18px 55px #1b27330d;--radius:18px}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101216;--surface:#171a20;--surface2:#1c2028;--surface3:#242a34;--line:#2d333e;--line2:#3a4350;--text:#f5f6f8;--muted:#b2bac5;--soft:#8993a1;--accent:#f4f6f8;--accentText:#111318;--good:#89dba7;--bad:#ffaaaa;--warn:#efd18d;--shadow:0 22px 70px #0005}
+body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em}
+.topbar{height:68px;border-bottom:1px solid var(--line);width:min(100% - 48px,1320px)}.brand-mark{border-radius:11px;background:#15181e;color:#fff;width:36px;height:36px}.brand-name{font-size:15px;letter-spacing:-.55px}.brand-name span{font-size:11px;color:var(--muted)}
+.auth-main{max-width:1120px;grid-template-columns:minmax(0,1fr) minmax(380px,460px);gap:64px;padding-top:72px}.auth-intro h1{font-size:clamp(38px,5vw,60px);letter-spacing:-2.9px;line-height:1.02}.auth-intro p{font-size:14px;max-width:430px}.card,.panel,.sidebar{border-radius:18px;box-shadow:var(--shadow)}.auth-card{padding:27px}.tabs{background:var(--surface2);border-radius:12px;padding:4px}.tab{border-radius:9px}.input,.select{border-radius:10px;min-height:45px}.btn{border-radius:10px;min-height:41px;font-weight:760;letter-spacing:-.1px}.btn-primary{background:#15181e;border-color:#15181e;color:#fff}.btn-secondary{background:var(--surface2)}.btn-quiet{border-color:transparent}.btn:hover{transform:translateY(-1px)}
+.app-layout{grid-template-columns:226px minmax(0,1fr);gap:22px}.sidebar{top:14px;padding:14px}.nav-btn{border-radius:10px;min-height:42px;font-size:11px}.nav-btn.active{background:var(--surface3);border-color:var(--line2);color:var(--text)}.content{max-width:1040px}.page-heading{margin-bottom:20px}.page-heading h1{font-size:clamp(27px,3vw,35px);letter-spacing:-1.4px}.hero{border-radius:18px;padding:34px;background:linear-gradient(115deg,var(--surface3),var(--surface) 62%);border-color:var(--line)}.hero h2{letter-spacing:-1.6px}.hero p{font-size:13px}.stats{gap:13px}.stat,.panel{border-radius:16px}.panel{padding:21px}.stat{padding:17px}.stat-value{font-size:18px}.profile-grid{grid-template-columns:180px minmax(0,1fr)}.social-profile-head{align-items:center}.toast{border-radius:12px}.footer{padding-bottom:24px;font-size:10px}
+.legal-inline{display:flex;align-items:flex-start;gap:10px;margin:13px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);font-size:11px;line-height:1.55;color:var(--muted)}.legal-inline input{margin-top:2px;accent-color:#171a20;width:16px;height:16px;flex:none}.legal-inline a,.legal-link{font-weight:800;text-decoration:underline;text-underline-offset:3px;color:var(--text)}.legal-footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:15px;font-size:10px;color:var(--muted)}
+.profile-banner-preview{height:118px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(120deg,var(--surface3),var(--surface2));background-size:cover;background-position:center;margin-bottom:12px;position:relative;overflow:hidden}.profile-banner-preview:after{content:"BANNER DO PERFIL";position:absolute;left:13px;bottom:10px;font-size:9px;letter-spacing:.12em;font-weight:900;color:var(--muted);text-shadow:0 1px 5px #0004}.profile-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report-btn{margin-top:12px}.public-banner{height:110px;border-radius:14px;background:linear-gradient(120deg,#dfe4ec,#f8f9fb);background-size:cover;background-position:center;border:1px solid var(--line);margin-bottom:14px}.profile-accent{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;background:var(--profile-accent,#606a78)}.social-profile .social-avatar{border:3px solid var(--profile-accent,#717b8b)}.social-profile .social-profile-name h2{text-decoration:underline;text-decoration-color:var(--profile-accent,#717b8b);text-underline-offset:5px;text-decoration-thickness:2px}
+#legalGateMain{width:min(100% - 36px,650px);margin:9vh auto 40px}#legalGateMain .panel{padding:clamp(22px,4vw,36px)}.legal-gate-check{display:flex;gap:11px;align-items:flex-start;margin:20px 0;padding:14px;border-radius:12px;background:var(--surface2);font-size:12px;line-height:1.6}.legal-gate-check input{margin-top:3px;width:17px;height:17px;flex:none}
+@media(max-width:900px){.auth-main{grid-template-columns:1fr;gap:25px;padding-top:35px}.auth-intro h1{font-size:42px}.app-layout{grid-template-columns:1fr}.sidebar{position:static}.side-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.topbar{width:calc(100% - 28px)}.auth-main{width:calc(100% - 28px);padding-top:25px}.auth-intro h1{font-size:36px}.auth-card{padding:19px}.profile-extra-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.photo-panel{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:12px}.photo-caption{margin:0;text-align:left}.photo-actions{grid-column:1/-1;display:flex}.stats{grid-template-columns:1fr}.side-nav{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -99,11 +113,12 @@ main{width:min(100% - 36px,1240px);margin:34px auto 70px}.auth-main{max-width:48
         <label class="field"><span class="label" data-i18n="registerUsernameLabel">Username global (@)</span><input id="registerUsername" class="input" type="text" minlength="3" maxlength="21" autocapitalize="none" autocomplete="username" spellcheck="false" required placeholder="seu_username"><div id="registerUsernameStatus" class="availability" aria-live="polite"></div><div class="field-help" data-i18n="registerUsernameHelp">Esse @ será único e ficará vinculado à sua conta. Você não poderá escolhê-lo no login.</div></label>
         <label class="field"><span class="label" data-i18n="email">E-mail</span><input id="registerEmail" class="input" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
         <label class="field"><span class="label" data-i18n="password">Senha</span><div class="password-wrap"><input id="registerPassword" class="input" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo de 6 caracteres"><button class="pass-toggle" type="button" data-toggle="registerPassword" data-i18n="show">Mostrar</button></div></label>
+        <label class="legal-inline"><input id="legalAccept" type="checkbox" required><span>Li e aceito os <a href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener">Termos de Uso da GAEX</a> e a <a href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener">Política de Privacidade da GAEX</a>. Os documentos abrem em outra aba.</span></label>
         <button id="registerSubmit" class="btn btn-primary btn-block" type="submit" data-i18n="createAccount">Criar conta</button>
       </form>
       <p class="auth-foot" data-i18n="registerGoogleLater">Depois de criar sua conta com e-mail e senha, você poderá conectar o Google em Segurança.</p>
     </div>
-    <p class="auth-foot" data-i18n="legal">Ao continuar, você concorda em usar o GaexID de forma responsável.</p>
+    <div class="legal-footer-links"><a href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener">Política de Privacidade</a><a href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener">Termos de Uso</a></div>
   </section>
 </main>
 
@@ -114,6 +129,19 @@ main{width:min(100% - 36px,1240px);margin:34px auto 70px}.auth-main{max-width:48
     <span id="verifyEmail" class="verify-email"></span><div id="verifyNotice" class="notice" role="status" aria-live="polite"></div>
     <div class="stack"><button id="checkVerified" class="btn btn-primary btn-block" type="button" data-i18n="checkVerified">Já verifiquei meu e-mail</button><button id="resendVerify" class="btn btn-secondary btn-block" type="button" data-i18n="resend">Reenviar link</button><button id="verifyEditUsername" class="btn btn-quiet btn-block" type="button" data-i18n="verifyEditUsername">Alterar username</button><button id="verifySignOut" class="btn btn-quiet btn-block" type="button" data-i18n="differentAccount">Entrar com outra conta</button></div>
     <p class="tiny-note" data-i18n="verifyHint">Depois de confirmar, volte aqui e toque no primeiro botão.</p>
+  </section>
+</main>
+
+<main id="legalGateMain" hidden>
+  <section class="panel">
+    <span class="pill">GAEX · DOCUMENTOS ATUALIZADOS</span>
+    <h1 style="font-size:clamp(27px,5vw,38px);letter-spacing:-1.4px;margin:16px 0 8px">Antes de continuar</h1>
+    <p style="color:var(--muted);font-size:13px;line-height:1.7">Os documentos gerais da GAEX foram atualizados. Leia os textos completos e confirme sua aceitação para continuar usando o GaexID.</p>
+    <div class="panel-grid" style="margin-top:20px"><a class="btn btn-secondary" href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener">Ler Termos de Uso ↗</a><a class="btn btn-secondary" href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener">Ler Política de Privacidade ↗</a></div>
+    <label class="legal-gate-check"><input id="legalGateAccept" type="checkbox"><span>Confirmo que li e aceito os Termos de Uso e a Política de Privacidade da GAEX, versão 1.0.0.</span></label>
+    <div id="legalGateNotice" class="notice" role="status" aria-live="polite"></div>
+    <button id="legalGateContinue" class="btn btn-primary btn-block" type="button" disabled>ACEITAR E CONTINUAR</button>
+    <button id="legalGateSignOut" class="btn btn-quiet btn-block" type="button" style="margin-top:8px">Sair da conta</button>
   </section>
 </main>
 
@@ -147,6 +175,15 @@ main{width:min(100% - 36px,1240px);margin:34px auto 70px}.auth-main{max-width:48
             <label class="field"><span class="label" data-i18n="globalUsername">Username global (@)</span><input id="profileUsername" class="input" type="text" maxlength="21" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="seu_username"><div id="usernameStatus" class="availability" aria-live="polite"></div><div class="field-help" data-i18n="usernameRules">3–20 caracteres: letras minúsculas, números e _. O username é único e não diferencia maiúsculas de minúsculas.</div></label>
             <div class="handle-preview"><span data-i18n="publicHandle">Seu identificador:</span> <strong id="handlePreview">@—</strong></div>
             <label class="field" style="margin-top:14px"><span class="label">Biografia pública</span><textarea id="profileBio" class="input" maxlength="160" rows="3" placeholder="Conte um pouco sobre você..."></textarea><div class="field-help">Até 160 caracteres. Não coloque informações pessoais sensíveis.</div></label>
+            <div class="panel" style="padding:14px;margin-top:14px;background:var(--surface2)">
+              <strong style="font-size:11px">Personalização do perfil</strong>
+              <div id="bannerPreview" class="profile-banner-preview"></div>
+              <div class="profile-extra-grid">
+                <label class="field"><span class="label">Banner</span><input id="bannerInput" class="input" type="file" accept="image/png,image/jpeg,image/webp"><small class="field-help">Imagem horizontal, até 5 MB.</small><button id="removeBanner" class="btn btn-quiet btn-small" type="button">Remover banner</button></label>
+                <label class="field"><span class="label">Cor de destaque</span><select id="accentColor" class="select"><option value="graphite">Grafite</option><option value="blue">Azul</option><option value="violet">Violeta</option><option value="green">Verde</option><option value="orange">Laranja</option></select><small class="field-help">Personaliza detalhes visuais do perfil.</small></label>
+                <label class="field" style="grid-column:1/-1"><span class="label">Site ou link público</span><input id="websiteURL" class="input" type="url" maxlength="300" placeholder="https://exemplo.com"><small class="field-help">Não inclua telefone, endereço ou informações privadas.</small></label>
+              </div>
+            </div>
             <label class="field"><span class="label">Visibilidade do perfil</span><select id="profileVisibility" class="select"><option value="public">Público — qualquer pessoa pode visualizar</option><option value="private">Privado — somente você pode visualizar</option></select></label>
             <div class="privacy-options"><strong style="font-size:10px">O que aparece no perfil público</strong>
               <label><input id="showFriends" type="checkbox"> Mostrar lista de amigos</label>
@@ -211,7 +248,7 @@ main{width:min(100% - 36px,1240px);margin:34px auto 70px}.auth-main{max-width:48
         <div class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="session">Sessão atual</h2><p data-i18n="sessionHelp">Encerre a sessão neste navegador.</p></div></div><div id="securityEmail" style="margin-bottom:13px;color:var(--muted);font-size:11px;overflow-wrap:anywhere">—</div><button id="securitySignOut" class="btn btn-secondary" type="button" data-i18n="signOut">Sair da conta</button></div>
         <div class="panel danger" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="deleteAccount">Excluir conta</h2><p data-i18n="deleteWarning">Esta ação é permanente e não pode ser desfeita.</p></div></div><p data-i18n="deleteExplain">A exclusão remove seu usuário do Firebase Authentication, seu perfil, seu username reservado e o histórico criado por este protótipo.</p><button id="openDelete" class="btn btn-danger" type="button" data-i18n="deleteMyAccount">Excluir minha conta</button></div>
       </section>
-      <p class="footer"><strong>GaexID</strong> · v0.5.0 · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração. Cacau+ está em modo simulado.</span></p>
+      <p class="footer"><strong>GaexID</strong> · v0.6.0 CONTROL · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração. Cacau+ está em modo simulado.</span></p>
     </div>
   </div>
 </main>
@@ -270,7 +307,7 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 const actionCodeSettings = { url: "https://gaexgames.github.io/gaexid/", handleCodeInApp: false };
 const $ = id => document.getElementById(id);
-let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedPlan = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, registrationPendingUser = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null;
+let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, selectedPlan = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, registrationPendingUser = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null;
 const languages = ["pt-BR", "en-US", "es-ES"];
 const text = {
   "pt-BR": {
@@ -289,7 +326,7 @@ function applyLanguage(value, persist=true){lang=languages.includes(value)?value
 function applyTheme(value,persist=true){const theme=value==="light"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("gaexid.theme",theme);$("themeSelect").value=theme;if(persist&&currentUser&&profile&&profileReady){updateDoc(userRef(),{theme,updatedAt:serverTimestamp()}).then(()=>{profile.theme=theme;saveProfileCache(currentUser,profile);}).catch(err=>console.warn("Theme sync:",err));}}
 function applyMotion(value,persist=true){document.documentElement.dataset.reduceMotion=String(Boolean(value));$("reduceMotion").checked=Boolean(value);localStorage.setItem("gaexid.reduceMotion",String(Boolean(value)));if(persist&&currentUser&&profile&&profileReady){updateDoc(userRef(),{reduceMotion:Boolean(value),updatedAt:serverTimestamp()}).then(()=>{profile.reduceMotion=Boolean(value);saveProfileCache(currentUser,profile);}).catch(err=>console.warn("Motion preference sync:",err));}}
 applyLanguage(lang,false);applyTheme(localStorage.getItem("gaexid.theme")||"dark",false);applyMotion(localStorage.getItem("gaexid.reduceMotion")==="true",false);
-const views={auth:$ ("authMain"),verify:$ ("verifyMain"),app:$ ("appMain"),publicProfile:$ ("publicProfileMain")};
+const views={auth:$ ("authMain"),verify:$ ("verifyMain"),legalGate:$ ("legalGateMain"),app:$ ("appMain"),publicProfile:$ ("publicProfileMain")};
 const userRef=(user=currentUser)=>doc(db,"users",user.uid);
 const publicProfileRef=(user=currentUser)=>doc(db,"publicProfiles",user.uid);
 function showView(name){Object.entries(views).forEach(([k,el])=>el.hidden=k!==name);window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
@@ -308,7 +345,7 @@ function safeHandle(value){return String(value||"").trim().replace(/^@/,"").toLo
 const reservedHandles = new Set(["admin","administrator","support","help","root","system","gaex","gaexid","official","team","moderator","moderation","security","null","undefined"]);
 function validHandle(value){return /^[a-z0-9_]{3,20}$/.test(value)&&!reservedHandles.has(value);}
 function makePublicProfileData(uid,data){
-  return {uid,username:data.username||null,displayName:data.displayName||"GaexID User",photoURL:data.photoURL||"",bio:String(data.bio||"").slice(0,160),createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp(),profileVisibility:data.profileVisibility==="private"?"private":"public",showFriends:data.showFriends!==false,showFollowers:data.showFollowers!==false,showFollowing:data.showFollowing!==false,showGames:data.showGames!==false};
+  return {uid,username:data.username||null,displayName:data.displayName||"GaexID User",photoURL:data.photoURL||"",bannerURL:data.bannerURL||"",accentColor:data.accentColor||"graphite",websiteURL:data.websiteURL||"",bio:String(data.bio||"").slice(0,160),createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp(),profileVisibility:data.profileVisibility==="private"?"private":"public",showFriends:data.showFriends!==false,showFollowers:data.showFollowers!==false,showFollowing:data.showFollowing!==false,showGames:data.showGames!==false};
 }
 function socialRequestId(fromUid,toUid){return `${fromUid}__${toUid}`;}
 function socialRelationRef(ownerUid,kind,otherUid){return doc(db,"publicProfiles",ownerUid,kind,otherUid);}
@@ -336,7 +373,7 @@ async function ensureUserDocument(user){
     }
 
     if(!userSnap.exists()){
-      const fresh={uid:user.uid,email:user.email||"",displayName:pending?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User",username:claimedUsername,photoURL:user.photoURL||"",bio:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true,createdAt:Timestamp.now(),updatedAt:Timestamp.now(),theme:defaultTheme,language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};
+      const fresh={uid:user.uid,email:user.email||"",displayName:pending?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User",username:claimedUsername,photoURL:user.photoURL||"",bio:"",bannerURL:"",accentColor:"graphite",websiteURL:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true,createdAt:Timestamp.now(),updatedAt:Timestamp.now(),theme:defaultTheme,language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};
       tx.set(ref,fresh);
       result={...fresh};
     }else{
@@ -344,6 +381,9 @@ async function ensureUserDocument(user){
       if(typeof data.displayName!=="string"||!data.displayName.trim())patch.displayName=pending?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User";
       if(typeof data.photoURL!=="string")patch.photoURL=user.photoURL||"";
       if(typeof data.bio!=="string")patch.bio="";
+      if(typeof data.bannerURL!=="string")patch.bannerURL="";
+      if(typeof data.accentColor!=="string")patch.accentColor="graphite";
+      if(typeof data.websiteURL!=="string")patch.websiteURL="";
       if(typeof data.profileVisibility!=="string")patch.profileVisibility="public";
       if(typeof data.showFriends!=="boolean")patch.showFriends=true;
       if(typeof data.showFollowers!=="boolean")patch.showFollowers=true;
@@ -365,19 +405,22 @@ async function ensureUserDocument(user){
       result={...data,...patch};
     }
     tx.set(publicProfileRef(user),makePublicProfileData(user.uid,result));
+    if(pendingSnap.exists() && pending?.termsVersion === "1.0.0" && pending?.policyVersion === "1.0.0"){
+      tx.set(doc(db,"legalAcceptances",user.uid),{uid:user.uid,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),source:"registration"});
+    }
     if(pendingSnap.exists())tx.delete(pendingRef);
   });
   return result;
 }
 async function logActivity(type,detail=""){if(!currentUser)return;const titles={account_created:"activityAccountCreated",login:"activityLogin",google:"activityGoogle",google_linked:"activityGoogleLinked",profile:"activityProfile",photo:"activityPhoto",username:"activityUsername",password:"activityPassword",email:"activityEmail",cacau:"activityCacau",logout:"activityLogout",friend_request:"Solicitação de amizade enviada",friend_accepted:"Amizade aceita",follow:"Novo perfil seguido",unfollow:"Perfil deixado de seguir"};try{await addDoc(collection(db,"users",currentUser.uid,"activity"),{type,title:t(titles[type]||"activityProfile"),detail:String(detail||"").slice(0,180),createdAt:serverTimestamp()});}catch(err){console.warn("Activity log was not saved:",err);}}
-function renderProfile(){if(!profile||!currentUser)return;const name=profile.displayName||currentUser.displayName||currentUser.email?.split("@")[0]||"GaexID";const handle=profile.username?`@${profile.username}`:"@—";$("sideName").textContent=name;$("sideHandle").textContent=handle;setAvatar($("sideAvatar"),name,currentUser.email,profile.photoURL);setAvatar($("profileAvatar"),name,currentUser.email,selectedPhoto===null?profile.photoURL:selectedPhoto);$("heroName").textContent=name;$("overviewUsername").textContent=handle;$("overviewCacau").textContent=profile.cacauPlus?"Ativo":"Inativo";$("overviewCacauHelp").textContent=profile.cacauPlus?`${planLabel(profile.cacauPlusPlan)} · simulação`:"Nenhuma ativação de teste";$("overviewCreated").textContent=formatDate(profile.createdAt);$("cacauActive").hidden=!profile.cacauPlus;$("cacauPlans").hidden=Boolean(profile.cacauPlus);$("cacauActiveDesc").textContent=`${planLabel(profile.cacauPlusPlan)} · modo de simulação`;$("cacauPlanLabel").textContent=planLabel(profile.cacauPlusPlan);$("cacauActivatedAt").textContent=formatDate(profile.cacauPlusUpdatedAt);$("cacauReceipt").textContent=profile.cacauPlusReceipt||"—";$("profileDisplayName").value=name;$("profileUsername").value=profile.username||"";$("profileBio").value=profile.bio||"";$("profileVisibility").value=profile.profileVisibility||"public";$("showFriends").checked=profile.showFriends!==false;$("showFollowers").checked=profile.showFollowers!==false;$("showFollowing").checked=profile.showFollowing!==false;$("showGames").checked=profile.showGames!==false;$("handlePreview").textContent=handle;$("userUid").textContent=currentUser.uid;$("securityEmail").textContent=currentUser.email||"";$("themeSelect").value=profile.theme||"dark";$("settingsLanguage").value=profile.language||lang;$("reduceMotion").checked=Boolean(profile.reduceMotion);$("passwordProviderNote").textContent=hasPassword()?"":"";$("passwordForm").querySelectorAll("input,button").forEach(el=>el.disabled=!hasPassword());$("passwordProviderNote").textContent=hasPassword()?"":t("passwordProviderOnly");$("deletePasswordWrap").hidden=!hasPassword();$("deleteGoogleNote").hidden=hasPassword();$("googleConnectionState").textContent=isGoogle()?t("googleConnected"):t("googleNotConnected");$("connectGoogle").disabled=isGoogle()||!hasPassword();$("connectGoogle").textContent=isGoogle()?t("googleConnected"):t("googleConnect");if(profileReady)saveProfileCache(currentUser,profile);}
+function renderProfile(){if(!profile||!currentUser)return;const name=profile.displayName||currentUser.displayName||currentUser.email?.split("@")[0]||"GaexID";const handle=profile.username?`@${profile.username}`:"@—";$("sideName").textContent=name;$("sideHandle").textContent=handle;setAvatar($("sideAvatar"),name,currentUser.email,profile.photoURL);setAvatar($("profileAvatar"),name,currentUser.email,selectedPhoto===null?profile.photoURL:selectedPhoto);$("heroName").textContent=name;$("overviewUsername").textContent=handle;$("overviewCacau").textContent=profile.cacauPlus?"Ativo":"Inativo";$("overviewCacauHelp").textContent=profile.cacauPlus?`${planLabel(profile.cacauPlusPlan)} · simulação`:"Nenhuma ativação de teste";$("overviewCreated").textContent=formatDate(profile.createdAt);$("cacauActive").hidden=!profile.cacauPlus;$("cacauPlans").hidden=Boolean(profile.cacauPlus);$("cacauActiveDesc").textContent=`${planLabel(profile.cacauPlusPlan)} · modo de simulação`;$("cacauPlanLabel").textContent=planLabel(profile.cacauPlusPlan);$("cacauActivatedAt").textContent=formatDate(profile.cacauPlusUpdatedAt);$("cacauReceipt").textContent=profile.cacauPlusReceipt||"—";$("profileDisplayName").value=name;$("profileUsername").value=profile.username||"";$("profileBio").value=profile.bio||"";$("accentColor").value=profile.accentColor||"graphite";const accentMap={graphite:"#717b8b",blue:"#3b82f6",violet:"#8b5cf6",green:"#16a36a",orange:"#ea8a2c"};document.documentElement.style.setProperty("--profile-accent",accentMap[profile.accentColor]||accentMap.graphite);$("websiteURL").value=profile.websiteURL||"";$("bannerPreview").style.backgroundImage=profile.bannerURL?`url("${profile.bannerURL}")`:"";$("profileVisibility").value=profile.profileVisibility||"public";$("showFriends").checked=profile.showFriends!==false;$("showFollowers").checked=profile.showFollowers!==false;$("showFollowing").checked=profile.showFollowing!==false;$("showGames").checked=profile.showGames!==false;$("handlePreview").textContent=handle;$("userUid").textContent=currentUser.uid;$("securityEmail").textContent=currentUser.email||"";$("themeSelect").value=profile.theme||"dark";$("settingsLanguage").value=profile.language||lang;$("reduceMotion").checked=Boolean(profile.reduceMotion);$("passwordProviderNote").textContent=hasPassword()?"":"";$("passwordForm").querySelectorAll("input,button").forEach(el=>el.disabled=!hasPassword());$("passwordProviderNote").textContent=hasPassword()?"":t("passwordProviderOnly");$("deletePasswordWrap").hidden=!hasPassword();$("deleteGoogleNote").hidden=hasPassword();$("googleConnectionState").textContent=isGoogle()?t("googleConnected"):t("googleNotConnected");$("connectGoogle").disabled=isGoogle()||!hasPassword();$("connectGoogle").textContent=isGoogle()?t("googleConnected"):t("googleConnect");if(profileReady)saveProfileCache(currentUser,profile);}
 function planLabel(plan){return plan==="lifetime"?t("planLifetime"):plan==="monthly"?t("planMonthly"):"Cacau+";}
 async function refreshActivity(){if(!currentUser)return;const list=$("activityList");list.innerHTML=`<div class="empty">${t("loading")}</div>`;try{const q=query(collection(db,"users",currentUser.uid,"activity"),orderBy("createdAt","desc"),limit(40));const snap=await getDocs(q);if(snap.empty){list.innerHTML=`<div class="empty">${t("noActivity")}</div>`;return;}const icons={account_created:"✦",login:"↗",google:"G",google_linked:"G",profile:"◉",photo:"▧",username:"@",password:"⌑",email:"✉",cacau:"✧",logout:"↙",friend_request:"＋",friend_accepted:"◎",follow:"⇢",unfollow:"↶"};list.innerHTML="";snap.forEach(docSnap=>{const d=docSnap.data();const item=document.createElement("article");item.className="activity-item";const icon=document.createElement("div");icon.className="activity-icon";icon.textContent=icons[d.type]||"•";const body=document.createElement("div");const title=document.createElement("div");title.className="activity-title";title.textContent=d.title||t("activityProfile");const detail=document.createElement("div");detail.className="activity-detail";detail.textContent=d.detail||"";body.append(title,detail);const date=document.createElement("div");date.className="activity-date";date.textContent=formatDate(d.createdAt);item.append(icon,body,date);list.append(item);});}catch(error){list.textContent=friendly(error);}}
-function profileCacheKey(user){return `gaexid.profile.v050.${user.uid}`;}
+function profileCacheKey(user){return `gaexid.profile.v060.${user.uid}`;}
 function readProfileCache(user){try{const raw=localStorage.getItem(profileCacheKey(user));if(!raw)return null;const value=JSON.parse(raw);return value&&value.uid===user.uid?value:null;}catch{return null;}}
 function saveProfileCache(user,value){try{const safe={...value,uid:user.uid,createdAt:value.createdAt?.toDate?.().toISOString?.()||value.createdAt||null,cacauPlusUpdatedAt:value.cacauPlusUpdatedAt?.toDate?.().toISOString?.()||value.cacauPlusUpdatedAt||null};localStorage.setItem(profileCacheKey(user),JSON.stringify(safe));}catch(error){console.warn("Profile cache was not saved:",error);}}
 function optimisticProfile(user){return {uid:user.uid,email:user.email||"",displayName:user.displayName||user.email?.split("@")[0]||"GaexID User",username:null,photoURL:user.photoURL||"",createdAt:new Date().toISOString(),theme:localStorage.getItem("gaexid.theme")||"dark",language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null,bio:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true};}
-function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","resetCacau","themeSelect","settingsLanguage","reduceMotion","connectGoogle","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle());});document.querySelectorAll("[data-plan]").forEach(el=>el.disabled=!profileReady);}
+function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","resetCacau","themeSelect","settingsLanguage","reduceMotion","connectGoogle","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames","bannerInput","removeBanner","accentColor","websiteURL"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle());});document.querySelectorAll("[data-plan]").forEach(el=>el.disabled=!profileReady);}
 async function enterApp(user,activityType=null){
   if(enteringUid===user.uid||(enteredUid===user.uid&&profileReady))return;
   enteringUid=user.uid;
@@ -390,7 +433,15 @@ async function enterApp(user,activityType=null){
   if(activityType)void logActivity(activityType);
   void refreshActivity();
   try{
+    const moderationSnap=await getDoc(doc(db,"moderation",user.uid));
+    if(moderationSnap.exists() && moderationSnap.data().active===true && ["suspended","banned"].includes(moderationSnap.data().status) && (!moderationSnap.data().expiresAt || moderationSnap.data().expiresAt.toMillis()>Date.now())){
+      setProfileReady(false);await signOut(auth);showAuth();authNotice(`Acesso ao GaexID suspenso. Motivo: ${moderationSnap.data().reason||"não informado"}. Consulte o canal oficial de suporte da GAEX.`,"error");return;
+    }
     const fresh=await ensureUserDocument(user);
+    const legalSnap=await getDoc(doc(db,"legalAcceptances",user.uid));
+    if(!legalSnap.exists() || legalSnap.data().termsVersion!=="1.0.0" || legalSnap.data().policyVersion!=="1.0.0"){
+      profile=fresh;setProfileReady(false);showView("legalGate");return;
+    }
     profile=fresh;setProfileReady(true);enteredUid=user.uid;
     applyTheme(profile.theme||"dark",false);applyLanguage(profile.language||lang,false);applyMotion(profile.reduceMotion,false);
     renderProfile();
@@ -464,7 +515,8 @@ let activePublicProfileData=null,activePublicProfileUid=null;
 async function renderPublicProfile(uid,data,container){
   activePublicProfileUid=uid;activePublicProfileData=data;
   container.replaceChildren();
-  const wrap=document.createElement("div");wrap.className="social-profile";
+  const wrap=document.createElement("div");wrap.className="social-profile";const accentMap={graphite:"#717b8b",blue:"#3b82f6",violet:"#8b5cf6",green:"#16a36a",orange:"#ea8a2c"};wrap.style.setProperty("--profile-accent",accentMap[data.accentColor]||accentMap.graphite);
+  const banner=document.createElement("div");banner.className="public-banner";if(data.bannerURL)banner.style.backgroundImage=`url("${data.bannerURL}")`;wrap.append(banner);
   const header=document.createElement("div");header.className="social-profile-head";
   const avatar=document.createElement("div");avatar.className="social-avatar";setAvatar(avatar,data.displayName,"",data.photoURL);
   const identity=document.createElement("div");identity.className="social-profile-name";
@@ -472,6 +524,7 @@ async function renderPublicProfile(uid,data,container){
   const handle=document.createElement("div");handle.className="social-handle";handle.textContent=data.username?`@${data.username}`:"Username não definido";
   identity.append(name,handle);header.append(avatar,identity);wrap.append(header);
   const bio=document.createElement("p");bio.className="social-bio";bio.textContent=data.bio||"Este usuário ainda não adicionou uma biografia.";wrap.append(bio);
+  if(data.websiteURL && /^https:\/\//i.test(data.websiteURL)){const web=document.createElement("a");web.className="social-link";web.href=data.websiteURL;web.target="_blank";web.rel="noopener noreferrer";web.textContent="Visitar site ↗";wrap.append(web);}
   const stats=document.createElement("div");stats.className="social-stats";
   const statKinds=[{kind:"friends",label:"Amigos",visible:data.showFriends!==false},{kind:"followers",label:"Seguidores",visible:data.showFollowers!==false},{kind:"following",label:"Seguindo",visible:data.showFollowing!==false}];
   for(const item of statKinds){const card=document.createElement("div");card.className="social-stat";const value=document.createElement("strong");const caption=document.createElement("span");caption.textContent=item.label;if(!item.visible&&currentUser?.uid!==uid){value.textContent="—";caption.textContent+=" · oculto";}else{try{const count=await getCountFromServer(collection(db,"publicProfiles",uid,item.kind));value.textContent=String(count.data().count);}catch{value.textContent="—";}}card.append(value,caption);stats.append(card);}
@@ -491,6 +544,7 @@ async function renderPublicProfile(uid,data,container){
       else actions.append(socialButton("Adicionar amizade","btn-primary",async()=>{try{await sendFriendRequest(uid);await loadPublicProfileByUid(uid,"socialProfileCard");}catch(error){toast(friendly(error));}}));
       if(followingSnap.exists())actions.append(socialButton("Deixar de seguir","btn-secondary",async()=>{await unfollowUser(uid);await loadPublicProfileByUid(uid,"socialProfileCard");}));
       else actions.append(socialButton("Seguir","btn-secondary",async()=>{try{await followUser(uid);await loadPublicProfileByUid(uid,"socialProfileCard");}catch(error){toast(friendly(error));}}));
+      actions.append(socialButton("Denunciar perfil","btn-quiet",async()=>{await reportProfile(uid);}));
     }catch(error){console.warn("Social relationship state:",error);}
     wrap.append(actions);
   }else if(!currentUser){const note=document.createElement("small");note.className="field-help";note.textContent="Entre no GaexID para enviar solicitações de amizade e seguir este perfil.";wrap.append(note);}
@@ -506,6 +560,16 @@ async function renderPublicProfile(uid,data,container){
   if(data.showFollowing!==false||currentUser?.uid===uid)await renderRelationList(uid,"following","Seguindo",wrap);
   container.append(wrap);
   const copyButton=$("copyPublicProfile");if(copyButton&&container.id==="socialProfileCard"){copyButton.disabled=!publicUrl;copyButton.onclick=async()=>{try{await navigator.clipboard.writeText(publicUrl);toast("Link do perfil copiado.");}catch{toast(publicUrl);}};}
+}
+async function reportProfile(targetUid){
+  if(!currentUser) {toast("Entre na sua conta para denunciar.");return;}
+  if(targetUid===currentUser.uid)return;
+  const reason=prompt("Qual é o motivo da denúncia?\n1 — Perfil falso\n2 — Assédio ou comportamento abusivo\n3 — Conteúdo inadequado\n4 — Spam\n5 — Outro");
+  if(!reason)return;
+  const reasonMap={"1":"Perfil falso","2":"Assédio ou comportamento abusivo","3":"Conteúdo inadequado","4":"Spam","5":"Outro"};
+  const details=prompt("Descreva brevemente o que aconteceu (opcional):")||"";
+  try{await addDoc(collection(db,"reports"),{reporterUid:currentUser.uid,targetUid,reason:reasonMap[reason]||String(reason).slice(0,80),details:details.slice(0,700),status:"pending",createdAt:serverTimestamp()});toast("Denúncia enviada. Obrigado por ajudar a manter a comunidade segura.");}
+  catch(error){toast("Não foi possível enviar a denúncia: "+friendly(error));}
 }
 async function sendFriendRequest(targetUid){
   if(!currentUser||!currentUser.emailVerified)throw new Error("Entre com uma conta verificada.");
@@ -646,7 +710,7 @@ async function createPendingRegistration(user,displayName,username){
     const expired=data?.status==="pending"&&data.expiresAt?.toMillis?.()<=Date.now();
     if(data&&data.uid!==user.uid&&!expired)throw new Error("gaex/username-taken");
     tx.set(nameRef,{uid:user.uid,status:"pending",createdAt:serverTimestamp(),expiresAt:Timestamp.fromMillis(Date.now()+24*60*60*1000)});
-    tx.set(pendingRef,{uid:user.uid,displayName,username,createdAt:pendingSnap.exists()?pendingSnap.data().createdAt:serverTimestamp()});
+    tx.set(pendingRef,{uid:user.uid,displayName,username,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),createdAt:pendingSnap.exists()?pendingSnap.data().createdAt:serverTimestamp()});
   });
 }
 $("registerForm").addEventListener("submit",async e=>{
@@ -654,6 +718,7 @@ $("registerForm").addEventListener("submit",async e=>{
   const button=$("registerSubmit"),name=$("registerName").value.trim(),email=$("registerEmail").value.trim().toLowerCase(),password=$("registerPassword").value,username=safeHandle($("registerUsername").value);
   if(name.length<2||name.length>50){authNotice("O nome precisa ter entre 2 e 50 caracteres.","error");return;}
   if(!validHandle(username)){authNotice(t("registerUsernameInvalid"),"error");return;}
+  if(!$ ("legalAccept").checked){authNotice("Para criar a conta, é necessário aceitar os Termos de Uso e a Política de Privacidade da GAEX.","error");return;}
   busy(button,true);
   try{
     let user=registrationPendingUser;
@@ -671,7 +736,7 @@ $("registerForm").addEventListener("submit",async e=>{
   }finally{busy(button,false);}
 });
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("loginSubmit");busy(button,true);try{const cred=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);currentUser=cred.user;if(cred.user.emailVerified){void logActivity("login");}else{showVerify(cred.user);notice($("verifyNotice"),t("emailNotVerified"),"info");}}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
-$("googleLogin").addEventListener("click",async()=>{const button=$("googleLogin");busy(button,true);try{const cred=await signInWithPopup(auth,googleProvider);currentUser=cred.user;if(!cred.user.emailVerified){showVerify(cred.user);}else{void logActivity("google");}}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
+$("googleLogin").addEventListener("click",async()=>{const button=$("googleLogin");busy(button,true);try{const cred=await signInWithPopup(auth,googleProvider);const existingProfile=await getDoc(doc(db,"users",cred.user.uid));const linked=(cred.user.providerData||[]).some(p=>p.providerId==="google.com");if(!existingProfile.exists()||!linked){await signOut(auth);currentUser=null;authNotice("Esta conta Google não está vinculada a uma conta GaexID existente. Entre com e-mail e senha e conecte o Google em Segurança.","error");return;}currentUser=cred.user;if(!cred.user.emailVerified){showVerify(cred.user);}else{void logActivity("google");}}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("loginEmail").value.trim();if(!email){authNotice("Digite seu e-mail no campo acima para receber o link.","info");return;}try{await sendPasswordResetEmail(auth,email,actionCodeSettings);authNotice(t("passwordResetSent"),"success");}catch(error){authNotice(friendly(error),"error");}});
 $("checkVerified").addEventListener("click",async()=>{if(!auth.currentUser){showAuth();return;}try{await reload(auth.currentUser);if(auth.currentUser.emailVerified){await getIdToken(auth.currentUser,true);currentUser=auth.currentUser;registrationPendingUser=null;notice($("verifyNotice"),t("verifySuccess"),"success");void enterApp(currentUser,"account_created");}else{notice($("verifyNotice"),t("emailNotVerified"),"info");}}catch(error){notice($("verifyNotice"),friendly(error),"error");}});
 $("resendVerify").addEventListener("click",async()=>{try{if(!auth.currentUser)throw new Error(t("noAccount"));await sendEmailVerification(auth.currentUser,actionCodeSettings);notice($("verifyNotice"),t("emailSent"),"success");}catch(error){notice($("verifyNotice"),friendly(error),"error");}});
@@ -683,9 +748,12 @@ $("verifyEditUsername").addEventListener("click",()=>{
 });
 
 async function compressPhoto(file){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error(t("choosePhoto"));if(file.size>5*1024*1024)throw new Error(t("photoTooLarge"));const bitmap=await createImageBitmap(file);const size=420,scale=Math.min(1,size/Math.max(bitmap.width,bitmap.height));const w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,w,h);bitmap.close?.();let quality=.82,result=canvas.toDataURL("image/jpeg",quality);while(result.length>220000&&quality>.48){quality-=.08;result=canvas.toDataURL("image/jpeg",quality);}if(result.length>240000)throw new Error(t("photoTooLarge"));return result;}
+async function compressBanner(file){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("Escolha uma imagem JPG, PNG ou WebP.");if(file.size>5*1024*1024)throw new Error("A imagem não pode passar de 5 MB.");const bitmap=await createImageBitmap(file);const maxW=1200,maxH=380,scale=Math.min(1,maxW/bitmap.width,maxH/bitmap.height);const w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(bitmap,0,0,w,h);bitmap.close?.();let q=.78,out=canvas.toDataURL("image/jpeg",q);while(out.length>190000&&q>.42){q-=.08;out=canvas.toDataURL("image/jpeg",q);}if(out.length>210000)throw new Error("Banner muito grande após compactação.");return out;}
+$("bannerInput").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{selectedBanner=await compressBanner(file);$("bannerPreview").style.backgroundImage=`url("${selectedBanner}")`;toast("Banner atualizado. Salve o perfil para confirmar.");}catch(error){notice($("profileNotice"),error.message,"error");}finally{e.target.value="";}});
+$("removeBanner").addEventListener("click",()=>{selectedBanner="";$("bannerPreview").style.backgroundImage="";toast("Banner removido. Salve o perfil para confirmar.");});
 $("photoInput").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{selectedPhoto=await compressPhoto(file);setAvatar($("profileAvatar"),profile?.displayName,currentUser?.email,selectedPhoto);toast(t("photoSaved"));}catch(error){notice($("profileNotice"),error.message||friendly(error),"error");}finally{e.target.value="";}});
 $("removePhoto").addEventListener("click",()=>{selectedPhoto="";setAvatar($("profileAvatar"),profile?.displayName,currentUser?.email,"");toast(t("photoRemoved"));});
-$("discardProfile").addEventListener("click",()=>{selectedPhoto=null;renderProfile();clearNotice($("profileNotice"));});
+$("discardProfile").addEventListener("click",()=>{selectedPhoto=null;selectedBanner=null;renderProfile();clearNotice($("profileNotice"));});
 $("profileUsername").addEventListener("input",()=>{const value=safeHandle($("profileUsername").value);$("handlePreview").textContent=value?`@${value}`:"@—";usernameAvailable=null;const status=$("usernameStatus");status.className="availability";if(!value){status.textContent="";return;}if(!validHandle(value)){status.textContent=t("usernameInvalid");status.className="availability no";return;}if(value===profile?.username){status.textContent=t("usernameSame");status.className="availability";return;}status.textContent="";clearTimeout(usernameCheckTimer);usernameCheckTimer=setTimeout(async()=>{try{const snap=await getDoc(doc(db,"usernames",value));if($("profileUsername").value.trim().toLowerCase()!==value)return;usernameAvailable=!snap.exists()||snap.data().uid===currentUser.uid;status.textContent=usernameAvailable?t("usernameFree"):t("usernameTaken");status.className=`availability ${usernameAvailable?"ok":"no"}`;}catch(error){status.textContent=friendly(error);status.className="availability no";}},450);});
 async function reserveUsername(raw){
   const username=safeHandle(raw);if(!validHandle(username))throw new Error(t("usernameInvalid"));if(!currentUser.emailVerified)throw new Error(t("emailVerifiedNeeded"));
@@ -710,23 +778,26 @@ $("profileForm").addEventListener("submit",async e=>{
   if(!currentUser||!profile)return;
   if(!profileReady){toast(t("syncing"));return;}
   const button=$("saveProfile"),name=$("profileDisplayName").value.trim(),wanted=safeHandle($("profileUsername").value),photo=selectedPhoto===null?(profile.photoURL||""):selectedPhoto,bio=$("profileBio").value.trim(),visibility=$("profileVisibility").value;
-  const next={...profile,displayName:name,photoURL:photo,username:wanted||profile.username,bio,profileVisibility:visibility,showFriends:$("showFriends").checked,showFollowers:$("showFollowers").checked,showFollowing:$("showFollowing").checked,showGames:$("showGames").checked};
+  const banner=selectedBanner===null?(profile.bannerURL||""):selectedBanner,accentColor=$("accentColor").value,websiteURL=$("websiteURL").value.trim();
+  const next={...profile,displayName:name,photoURL:photo,username:wanted||profile.username,bio,bannerURL:banner,accentColor,websiteURL,profileVisibility:visibility,showFriends:$("showFriends").checked,showFollowers:$("showFollowers").checked,showFollowing:$("showFollowing").checked,showGames:$("showGames").checked};
   const photoChanged=photo!==(profile.photoURL||"");
   if(name.length<2||name.length>50){notice($("profileNotice"),"O nome precisa ter entre 2 e 50 caracteres.","error");return;}
   if(bio.length>160){notice($("profileNotice"),"A biografia pode ter no máximo 160 caracteres.","error");return;}
   if(wanted&&!validHandle(wanted)){notice($("profileNotice"),t("usernameInvalid"),"error");return;}
   if(!["public","private"].includes(visibility)){notice($("profileNotice"),"Visibilidade inválida.","error");return;}
+  if(!["graphite","blue","violet","green","orange"].includes(accentColor)){notice($("profileNotice"),"Cor de destaque inválida.","error");return;}
+  if(websiteURL && (!/^https:\/\//i.test(websiteURL)||websiteURL.length>300)){notice($("profileNotice"),"Use um endereço HTTPS válido.","error");return;}
   busy(button,true);
   try{
     let usernameChanged=false;
     if(wanted&&wanted!==profile.username){await reserveUsername(wanted);usernameChanged=true;}
     const batch=writeBatch(db);
-    const privatePatch={displayName:name,photoURL:photo,bio,profileVisibility:visibility,showFriends:next.showFriends,showFollowers:next.showFollowers,showFollowing:next.showFollowing,showGames:next.showGames,updatedAt:serverTimestamp()};
+    const privatePatch={displayName:name,photoURL:photo,bio,bannerURL:banner,accentColor,websiteURL,profileVisibility:visibility,showFriends:next.showFriends,showFollowers:next.showFollowers,showFollowing:next.showFollowing,showGames:next.showGames,updatedAt:serverTimestamp()};
     batch.update(userRef(),privatePatch);
     batch.set(publicProfileRef(),makePublicProfileData(currentUser.uid,{...next,createdAt:profile.createdAt||new Date()}));
     await batch.commit();
     await updateProfile(currentUser,{displayName:name});
-    profile=next;selectedPhoto=null;saveProfileCache(currentUser,profile);renderProfile();
+    profile=next;selectedPhoto=null;selectedBanner=null;saveProfileCache(currentUser,profile);renderProfile();
     await logActivity("profile");if(usernameChanged)await logActivity("username",`@${wanted}`);if(photoChanged)await logActivity("photo");
     notice($("profileNotice"),t("saved"),"success");
   }catch(error){console.error(error);notice($("profileNotice"),friendly(error),"error");}
@@ -800,11 +871,33 @@ $("connectGoogle").addEventListener("click",async()=>{
   }finally{busy(button,false);renderProfile();}
 });
 
+$("legalGateContinue").addEventListener("click",async()=>{
+  if(!currentUser || !$ ("legalGateAccept").checked){notice($("legalGateNotice"),"Marque a caixa para confirmar a aceitação dos documentos.","error");return;}
+  const button=$("legalGateContinue");busy(button,true);
+  try{await setDoc(doc(db,"legalAcceptances",currentUser.uid),{uid:currentUser.uid,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),source:"updated-acceptance"});await enterApp(currentUser);}
+  catch(error){notice($("legalGateNotice"),friendly(error),"error");}
+  finally{busy(button,false);}
+});
+$("legalGateAccept").addEventListener("change",e=>$("legalGateContinue").disabled=!e.target.checked);
+$("legalGateSignOut").addEventListener("click",async()=>{await signOut(auth);showAuth("Você saiu da conta.");});
+
 onAuthStateChanged(auth,user=>{
   currentUser=user;
   if(!user){profile=null;profileReady=false;registrationPendingUser=null;enteringUid=null;enteredUid=null;if(initialProfileHandle){showView("publicProfile");void loadPublicProfileByUsername(initialProfileHandle,"publicProfileContent");}else showView("auth");return;}
-  if(!user.emailVerified){showVerify(user);return;}
-  void (async()=>{await enterApp(user);if(initialProfileHandle){showPage("social");$("socialSearchInput").value=`@${initialProfileHandle}`;await loadPublicProfileByUsername(initialProfileHandle,"socialProfileCard");}})();
+  void (async()=>{
+    const googleLinked=(user.providerData||[]).some(p=>p.providerId==="google.com");
+    if(googleLinked){
+      try{
+        const existing=await getDoc(doc(db,"users",user.uid));
+        if(!existing.exists()){
+          await signOut(auth);showAuth();authNotice("Esta conta Google não está vinculada a uma conta GaexID existente. Entre com e-mail e senha e conecte o Google em Segurança.","error");return;
+        }
+      }catch(error){console.warn("Google account lookup:",error);}
+    }
+    if(!user.emailVerified){showVerify(user);return;}
+    await enterApp(user);
+    if(initialProfileHandle && profileReady){showPage("social");$("socialSearchInput").value=`@${initialProfileHandle}`;await loadPublicProfileByUsername(initialProfileHandle,"socialProfileCard");}
+  })();
 });
 
 // Keep form labels and page state consistent when switching language.
