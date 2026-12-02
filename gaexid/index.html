@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="GaexID — sua identidade digital.">
-<title>GaexID — v0.6.0 CONTROL</title>
+<title>GaexID — v0.6.0 CONTROL + OAuth</title>
 <style>
 :root{color-scheme:dark;--bg:#08090b;--surface:#111318;--surface2:#171a20;--surface3:#1d2129;--line:#292e38;--line2:#343b47;--text:#f5f7fa;--muted:#9aa2af;--soft:#737c89;--accent:#f3f5f8;--accentText:#08090b;--good:#9ce6b1;--bad:#ff9d9d;--warn:#f3d38c;--shadow:0 28px 90px #0008;--radius:21px;--ease:cubic-bezier(.2,.75,.25,1)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf2;--line:#e0e4ea;--line2:#cfd5de;--text:#141820;--muted:#626d7c;--soft:#858e9a;--accent:#171b22;--accentText:#fff;--good:#18753a;--bad:#b42323;--warn:#8b5c00;--shadow:0 22px 70px #1a263014}
@@ -76,36 +76,37 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
 @media(max-width:560px){.topbar{width:calc(100% - 28px)}.auth-main{width:calc(100% - 28px);padding-top:25px}.auth-intro h1{font-size:36px}.auth-card{padding:19px}.profile-extra-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.photo-panel{grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:12px}.photo-caption{margin:0;text-align:left}.photo-actions{grid-column:1/-1;display:flex}.stats{grid-template-columns:1fr}.side-nav{grid-template-columns:1fr 1fr}}
 
 
-/* GAEX first-party connection authorization */
-.gaex-connect-main{width:min(100% - 32px,620px);margin:56px auto 72px}
-.gaex-connect-card{padding:clamp(22px,5vw,38px);border:1px solid var(--line2);border-radius:24px;background:var(--surface);box-shadow:var(--shadow)}
-.gaex-connect-brand{display:flex;align-items:center;gap:12px;margin-bottom:32px}
-.gaex-connect-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--accent);color:var(--accentText);font-size:24px;font-weight:950}
-.gaex-connect-brand strong{display:block;font-size:13px;letter-spacing:.08em}
-.gaex-connect-brand small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
-.gaex-connect-kicker{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:9px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-.gaex-connect-kicker svg{width:15px;height:15px;color:var(--good)}
-.gaex-connect-app{display:flex;align-items:center;gap:15px;margin:22px 0 18px;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--surface2)}
-.gaex-connect-app-mark{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;border-radius:14px;background:#252b35;color:#f5f6f8;font-size:23px;font-weight:950}
-.gaex-connect-app h2{margin:0;font-size:18px;letter-spacing:-.5px}
-.gaex-connect-app p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.55;overflow-wrap:anywhere}
-.gaex-connect-question{margin:20px 0 9px;font-size:clamp(20px,4vw,25px);line-height:1.25;letter-spacing:-.8px}
-.gaex-connect-copy{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
-.gaex-connect-user{display:flex;align-items:center;gap:12px;margin:22px 0;padding:13px;border:1px solid var(--line);border-radius:14px}
-.gaex-connect-user-avatar{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:var(--surface3);font-weight:900}
-.gaex-connect-user strong{display:block;font-size:12px}
-.gaex-connect-user small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
-.gaex-connect-permissions{display:grid;gap:10px;margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
-.gaex-connect-permissions h3{margin:0 0 2px;font-size:11px}
-.gaex-connect-permissions p{display:flex;align-items:flex-start;gap:9px;margin:0;color:var(--muted);font-size:10px;line-height:1.6}
-.gaex-connect-permissions p span{color:var(--good);font-weight:900}
-.gaex-connect-links{display:flex;flex-wrap:wrap;gap:15px;margin:18px 0;color:var(--muted);font-size:10px}
-.gaex-connect-links a{text-decoration:underline;text-underline-offset:3px}
-.gaex-connect-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-.gaex-connect-actions .btn{min-height:48px}
-.gaex-connect-foot{margin:18px 0 0;color:var(--soft);font-size:9px;line-height:1.7;text-align:center}
-.gaex-connect-error{padding:14px;border:1px solid #b447474a;border-radius:13px;background:#b4474710;color:var(--bad);font-size:11px;line-height:1.7}
-@media(max-width:520px){.gaex-connect-main{margin:28px auto 48px}.gaex-connect-actions{grid-template-columns:1fr}.gaex-connect-actions .btn-secondary{order:2}}
+/* GAEX OAuth v0.1.0 — consent view */
+.oauth-shell{width:min(100% - 32px,560px);margin:46px auto 70px;animation:rise .55s var(--ease) both}
+.oauth-card{padding:clamp(22px,5vw,34px)}
+.oauth-brandline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.oauth-brandline .brand{pointer-events:none}
+.oauth-verified{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #329e6655;border-radius:999px;color:var(--good);background:#21834412;font-size:10px;font-weight:850;white-space:nowrap}
+.oauth-verified svg{width:14px;height:14px}
+.oauth-app-icon{width:62px;height:62px;display:grid;place-items:center;margin:0 auto 17px;border:1px solid var(--line2);border-radius:18px;background:var(--surface2);font-size:28px;font-weight:950;letter-spacing:-2px}
+.oauth-title{text-align:center;margin:0 0 10px;font-size:clamp(25px,5vw,31px);letter-spacing:-1.1px}
+.oauth-question{text-align:center;margin:0 auto 14px;max-width:440px;color:var(--muted);font-size:13px;line-height:1.75}
+.oauth-question strong{color:var(--text)}
+.oauth-account{display:flex;align-items:center;gap:11px;margin:20px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface2)}
+.oauth-account-avatar{width:42px;height:42px;display:grid;place-items:center;flex:none;overflow:hidden;border-radius:50%;border:1px solid var(--line2);background:var(--surface3);font-weight:850}
+.oauth-account-avatar img{width:100%;height:100%;object-fit:cover}
+.oauth-account-copy{min-width:0}
+.oauth-account-name{font-size:12px;font-weight:850;overflow-wrap:anywhere}
+.oauth-account-handle{margin-top:3px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.oauth-section-label{margin:19px 0 9px;color:var(--soft);font-size:9px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.oauth-source,.oauth-scope{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.oauth-source:last-child,.oauth-scope:last-child{border-bottom:0}
+.oauth-meta-icon{width:28px;height:28px;display:grid;place-items:center;flex:none;border:1px solid var(--line);border-radius:9px;color:var(--muted);background:var(--surface2);font-size:13px}
+.oauth-meta-copy{min-width:0;flex:1}
+.oauth-meta-title{font-size:11px;font-weight:800}
+.oauth-meta-desc{margin-top:3px;color:var(--muted);font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+.oauth-links{display:flex;flex-wrap:wrap;gap:14px;margin:17px 0;color:var(--muted);font-size:10px}
+.oauth-links a{text-underline-offset:3px}
+.oauth-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:21px}
+.oauth-actions .btn{min-height:48px}
+.oauth-footnote{margin:16px 0 0;color:var(--soft);font-size:10px;line-height:1.65;text-align:center}
+.oauth-state{margin-top:14px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:var(--surface2);font-size:10px;line-height:1.6}
+@media(max-width:520px){.oauth-shell{margin-top:24px}.oauth-actions{grid-template-columns:1fr}.oauth-actions .btn:first-child{order:0}}
 
 </style>
 </head>
@@ -273,6 +274,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
       <section id="page-security" class="page">
         <div class="page-heading"><div><h1 data-i18n="security">Segurança</h1><p data-i18n="securitySub">Gerencie o acesso e proteja sua conta.</p></div><span class="pill"><i></i><span data-i18n="verified">E-mail verificado</span></span></div>
         <div class="panel provider-panel" style="margin-bottom:13px"><div class="provider-row"><div class="provider-icon"><svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.72 7.18l7.2 5.58c4.2-3.88 6.6-9.6 6.6-17.23z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.89-5.78l-7.2-5.58c-2 1.35-4.55 2.16-8.69 2.16-6.26 0-11.57-4.22-13.46-9.91l-8.04 6.2C6.48 42.62 14.6 48 24 48z"/><path fill="#FBBC05" d="M10.54 28.89A14.5 14.5 0 0 1 9.75 24c0-1.7.29-3.34.79-4.89l-8.04-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.98-5.89z"/></svg></div><div class="provider-copy"><h2 data-i18n="googleConnectTitle">Conectar conta Google</h2><p data-i18n="googleConnectSub">Vincule o Google à sua conta atual para entrar por qualquer um dos dois métodos.</p><span id="googleConnectionState" class="provider-state">Nenhuma conta Google vinculada</span></div><button id="connectGoogle" class="btn btn-secondary" type="button" data-i18n="googleConnect">Conectar com Google</button></div><div id="googleConnectNotice" class="notice" style="margin-top:12px" role="status" aria-live="polite"></div></div>
+        <div class="panel" style="margin-bottom:13px"><div class="panel-head"><div><h2>Aplicativos conectados</h2><p>Revise e desconecte sites e serviços que receberam acesso à sua GaexID.</p></div><button id="refreshOAuthConnections" class="btn btn-secondary btn-small" type="button">Atualizar</button></div><div id="oauthConnectionsNotice" class="notice" role="status" aria-live="polite"></div><div id="oauthConnectionsList"><div class="empty">Abra Segurança para carregar suas conexões.</div></div></div>
         <div class="security-grid">
           <div class="panel"><div class="panel-head"><div><h2 data-i18n="changePassword">Alterar senha</h2><p data-i18n="passwordChangeHelp">Confirme sua senha atual para definir uma nova.</p></div></div><form id="passwordForm"><label class="field"><span class="label" data-i18n="currentPassword">Senha atual</span><input id="currentPassword" class="input" type="password" autocomplete="current-password" required></label><label class="field"><span class="label" data-i18n="newPassword">Nova senha</span><input id="newPassword" class="input" type="password" minlength="6" autocomplete="new-password" required></label><button id="changePasswordButton" class="btn btn-primary btn-block" type="submit" data-i18n="updatePassword">Atualizar senha</button><p id="passwordProviderNote" class="field-help"></p></form><div id="passwordNotice" class="notice" style="margin-top:12px"></div></div>
           <div class="panel"><div class="panel-head"><div><h2 data-i18n="changeEmail">Alterar e-mail</h2><p data-i18n="emailChangeHelp">Um link de confirmação será enviado ao novo endereço.</p></div></div><form id="emailForm"><label class="field"><span class="label" data-i18n="newEmail">Novo e-mail</span><input id="newEmail" class="input" type="email" autocomplete="email" required></label><label class="field"><span class="label" data-i18n="confirmPassword">Senha atual (se aplicável)</span><input id="emailCurrentPassword" class="input" type="password" autocomplete="current-password"></label><button id="changeEmailButton" class="btn btn-primary btn-block" type="submit" data-i18n="sendConfirmation">Enviar confirmação</button></form><div id="emailNotice" class="notice" style="margin-top:12px"></div></div>
@@ -294,27 +296,38 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
   </section>
 </main>
 
-<div id="purchaseModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="purchaseTitle"><div class="modal"><span class="cacau-kicker" data-i18n="cacauDemoLabel">AMBIENTE DE DEMONSTRAÇÃO</span><h2 id="purchaseTitle" data-i18n="activateCacau">Simular ativação do Cacau+</h2><p id="purchaseCopy" class="modal-copy"></p><div class="simulation-summary"><div><span data-i18n="activePlanLabel">Plano selecionado</span><strong id="purchasePlan">—</strong></div><div><span data-i18n="planValueLabel">Valor demonstrativo</span><strong id="purchasePrice">—</strong></div></div><div class="simulation-steps"><div><i>1</i><span>Revisar modalidade</span></div><div><i>2</i><span>Confirmar simulação</span></div><div><i>3</i><span>Atualizar seu painel</span></div></div><div class="warning"><span data-i18n="cacauDemoNote">Os valores são apenas exemplos de interface. Nenhuma compra, assinatura ou transferência PIX acontece.</span></div><div class="modal-actions"><button id="cancelPurchase" class="btn btn-secondary" type="button" data-i18n="cancel">Cancelar</button><button id="confirmPurchase" class="btn btn-primary" type="button" data-i18n="confirmPlan">Confirmar plano demonstrativo</button></div></div></div>
-<div id="deleteModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="deleteTitle"><div class="modal"><h2 id="deleteTitle" data-i18n="deleteConfirmTitle">Excluir sua conta?</h2><p class="modal-copy" data-i18n="deleteConfirmSub">Esta ação é permanente. Digite DELETE para confirmar e valide sua identidade.</p><div id="deleteNotice" class="notice"></div><label class="field"><span class="label" data-i18n="typeDelete">Digite DELETE para continuar</span><input id="deletePhrase" class="input" type="text" autocomplete="off"></label><label id="deletePasswordWrap" class="field"><span class="label" data-i18n="currentPassword">Senha atual</span><input id="deletePassword" class="input" type="password" autocomplete="current-password"></label><p id="deleteGoogleNote" class="tiny-note" hidden data-i18n="googleReauth">O Google abrirá uma janela para confirmar sua identidade novamente.</p><div class="modal-actions"><button id="cancelDelete" class="btn btn-secondary" type="button" data-i18n="cancel">Cancelar</button><button id="confirmDelete" class="btn btn-danger" type="button" data-i18n="deletePermanently">Excluir permanentemente</button></div></div></div>
-
-<main id="gaexConnectMain" class="gaex-connect-main" hidden>
-  <section class="card gaex-connect-card" aria-labelledby="gaexConnectTitle">
-    <div class="gaex-connect-brand"><span class="gaex-connect-mark">G</span><span><strong>GAEX</strong><small>Autorização de conexão GaexID</small></span></div>
-    <div class="gaex-connect-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 4 4L19 6"/></svg> SOLICITAÇÃO DE CONEXÃO</div>
-    <div id="gaexConnectError" class="gaex-connect-error" hidden>Esta solicitação de conexão é inválida ou expirou. Volte ao site Pré-Registros GAEX e tente novamente.</div>
-    <div id="gaexConnectBody">
-      <div class="gaex-connect-app"><span class="gaex-connect-app-mark">G</span><div><h2 id="gaexConnectTitle">Pré-Registros GAEX <span aria-label="Aplicativo GAEX verificado" title="Aplicativo GAEX verificado">✓</span></h2><p>gaexgames.github.io/pre-registration</p></div></div>
-      <h1 class="gaex-connect-question">Deseja conectar sua conta GaexID (<span id="gaexConnectInlineUsername">@username</span>) ao site Pré-Registros GAEX?</h1>
-      <p class="gaex-connect-copy">Verifique a fonte, sua política de privacidade e os termos de serviço antes de autorizar.</p>
-      <div class="gaex-connect-user"><span id="gaexConnectAvatar" class="gaex-connect-user-avatar">G</span><div><strong id="gaexConnectDisplayName">Sua conta GaexID</strong><small id="gaexConnectUsername">@username</small></div></div>
-      <div class="gaex-connect-permissions"><h3>O que este site poderá fazer</h3><p><span>✓</span> Confirmar sua identidade GaexID para vincular os pré-registros à sua conta.</p><p><span>✓</span> Consultar e criar seus pré-registros de ZumbeeFPS e AimBite.</p><p><span>✓</span> Permitir que você cancele seus próprios pré-registros.</p><p><span>—</span> Não recebe sua senha, acesso ao Google ou permissão para alterar seu perfil.</p></div>
-      <div class="gaex-connect-links"><a href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener noreferrer">Política de Privacidade</a><a href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></div>
-      <div class="gaex-connect-actions"><button id="gaexConnectDeny" class="btn btn-secondary" type="button">Não, não quero.</button><button id="gaexConnectAuthorize" class="btn btn-primary" type="button">Sim, eu quero!</button></div>
-      <p class="gaex-connect-foot">Você pode continuar usando o GaexID mesmo sem conectar este aplicativo.</p>
-    </div>
-  </section>
+<main id="oauthMain" hidden>
+  <div class="oauth-shell">
+    <section class="card oauth-card" aria-labelledby="oauthTitle">
+      <div class="oauth-brandline">
+        <a class="brand" href="./" aria-label="GaexID"><span class="brand-mark">G</span><span class="brand-name">GaexID<span> · OAuth</span></span></a>
+        <span class="oauth-verified" aria-label="Aplicativo verificado pela GAEX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 4 4L19 6"/></svg> Verificado GAEX</span>
+      </div>
+      <div class="oauth-app-icon" aria-hidden="true">P</div>
+      <h1 id="oauthTitle" class="oauth-title">Pré-Registros GAEX</h1>
+      <p class="oauth-question">Deseja conectar sua conta GaexID (<strong id="oauthUsername">@username</strong>) ao site <strong id="oauthAppQuestion">Pré-Registros GAEX</strong>?</p>
+      <div class="oauth-account">
+        <div id="oauthAvatar" class="oauth-account-avatar">G</div>
+        <div class="oauth-account-copy"><div id="oauthDisplayName" class="oauth-account-name">Sua conta GaexID</div><div id="oauthAccountHandle" class="oauth-account-handle">Entre para continuar</div></div>
+      </div>
+      <div id="oauthNotice" class="notice" role="status" aria-live="polite"></div>
+      <div class="oauth-section-label">Verifique a origem</div>
+      <div class="oauth-source"><span class="oauth-meta-icon">⌁</span><div class="oauth-meta-copy"><div class="oauth-meta-title">Site solicitante</div><div id="oauthSource" class="oauth-meta-desc">gaexgames.github.io</div></div></div>
+      <div class="oauth-section-label">Permissões solicitadas</div>
+      <div id="oauthScopes">
+        <div class="oauth-scope"><span class="oauth-meta-icon">◎</span><div class="oauth-meta-copy"><div class="oauth-meta-title">Identificar sua conta GaexID</div><div class="oauth-meta-desc">Compartilha seu identificador e username com o aplicativo.</div></div></div>
+        <div class="oauth-scope"><span class="oauth-meta-icon">＋</span><div class="oauth-meta-copy"><div class="oauth-meta-title">Gerenciar pré-registros</div><div class="oauth-meta-desc">Permite criar e cancelar seus pré-registros GAEX.</div></div></div>
+      </div>
+      <div class="oauth-links"><a href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener noreferrer">Política de Privacidade</a><a href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></div>
+      <div class="oauth-actions"><button id="oauthApprove" class="btn btn-primary" type="button">Sim, eu quero!</button><button id="oauthDeny" class="btn btn-secondary" type="button">Não, não quero.</button></div>
+      <p class="oauth-footnote">Você poderá revisar e revogar conexões nas configurações de segurança do GaexID. Nunca compartilhe sua senha com o aplicativo.</p>
+      <div id="oauthStatus" class="oauth-state">A autorização será concluída somente depois que o serviço seguro do GAEX OAuth estiver conectado.</div>
+    </section>
+  </div>
 </main>
 
+<div id="purchaseModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="purchaseTitle"><div class="modal"><span class="cacau-kicker" data-i18n="cacauDemoLabel">AMBIENTE DE DEMONSTRAÇÃO</span><h2 id="purchaseTitle" data-i18n="activateCacau">Simular ativação do Cacau+</h2><p id="purchaseCopy" class="modal-copy"></p><div class="simulation-summary"><div><span data-i18n="activePlanLabel">Plano selecionado</span><strong id="purchasePlan">—</strong></div><div><span data-i18n="planValueLabel">Valor demonstrativo</span><strong id="purchasePrice">—</strong></div></div><div class="simulation-steps"><div><i>1</i><span>Revisar modalidade</span></div><div><i>2</i><span>Confirmar simulação</span></div><div><i>3</i><span>Atualizar seu painel</span></div></div><div class="warning"><span data-i18n="cacauDemoNote">Os valores são apenas exemplos de interface. Nenhuma compra, assinatura ou transferência PIX acontece.</span></div><div class="modal-actions"><button id="cancelPurchase" class="btn btn-secondary" type="button" data-i18n="cancel">Cancelar</button><button id="confirmPurchase" class="btn btn-primary" type="button" data-i18n="confirmPlan">Confirmar plano demonstrativo</button></div></div></div>
+<div id="deleteModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="deleteTitle"><div class="modal"><h2 id="deleteTitle" data-i18n="deleteConfirmTitle">Excluir sua conta?</h2><p class="modal-copy" data-i18n="deleteConfirmSub">Esta ação é permanente. Digite DELETE para confirmar e valide sua identidade.</p><div id="deleteNotice" class="notice"></div><label class="field"><span class="label" data-i18n="typeDelete">Digite DELETE para continuar</span><input id="deletePhrase" class="input" type="text" autocomplete="off"></label><label id="deletePasswordWrap" class="field"><span class="label" data-i18n="currentPassword">Senha atual</span><input id="deletePassword" class="input" type="password" autocomplete="current-password"></label><p id="deleteGoogleNote" class="tiny-note" hidden data-i18n="googleReauth">O Google abrirá uma janela para confirmar sua identidade novamente.</p><div class="modal-actions"><button id="cancelDelete" class="btn btn-secondary" type="button" data-i18n="cancel">Cancelar</button><button id="confirmDelete" class="btn btn-danger" type="button" data-i18n="deletePermanently">Excluir permanentemente</button></div></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -342,6 +355,56 @@ const firebaseConfig = {
   measurementId: "G-JQG6D4FFJE"
 };
 
+// GAEX OAuth v0.1.0 — configuração inicial do cliente confiável.
+// O identificador é público; a lista de redirect URIs é uma allowlist e não deve vir livre da URL.
+const OAUTH_API_BASE = "https://gaex-oauth-api.gabrielonofc1.workers.dev"; // Ex.: https://gaex-oauth-api.seu-subdominio.workers.dev
+const OAUTH_CLIENTS = Object.freeze({
+  "gaex-preregistros-web": Object.freeze({
+    name: "Pré-Registros GAEX",
+    description: "Gerencie seus pré-registros dos jogos da GAEX.",
+    origin: "https://gaexgames.github.io",
+    redirectUris: Object.freeze([
+      "https://gaexgames.github.io/pre-registration/",
+      "https://gaexgames.github.io/pre-registration"
+    ]),
+    allowedScopes: Object.freeze(["openid", "profile", "preregistrations:write"]),
+    policyUrl: "https://gaexgames.github.io/legais/policy",
+    termsUrl: "https://gaexgames.github.io/legais/terms"
+  })
+});
+async function readOAuthRequest(){
+  const params = new URLSearchParams(window.location.search);
+  const legacyMarker = params.has("oauth-gaexid-pre-registros-gaex");
+  const mode = params.get("oauth");
+  const active = legacyMarker || mode === "authorize";
+  if(!active) return {active:false};
+  const clientId = params.get("client_id") || (legacyMarker ? "gaex-preregistros-web" : "");
+  let client = OAUTH_CLIENTS[clientId] || null;
+  if(clientId && OAUTH_API_BASE.startsWith("https://") && !OAUTH_API_BASE.includes("COLE-AQUI")){
+    try{
+      const response = await fetch(`${OAUTH_API_BASE.replace(/\/$/,"")}/v1/client-info?client_id=${encodeURIComponent(clientId)}`, {cache:"no-store"});
+      const info = await response.json().catch(()=>({}));
+      if(response.ok && info.client_id === clientId){
+        client = {name:info.name, origin:(info.redirect_uris||[]).map(uri=>{try{return new URL(uri).origin}catch{return ""}}).find(Boolean)||"Origem não identificada", redirectUris:info.redirect_uris||[], allowedScopes:info.scopes||[]};
+      }else if(!client){ client=null; }
+    }catch(error){ console.warn("GAEX OAuth client metadata:",error); }
+  }
+  const redirectRaw = params.get("redirect_uri") || (legacyMarker && client ? client.redirectUris[0] : "");
+  let redirectUri = null;
+  try { redirectUri = redirectRaw ? new URL(redirectRaw).href : null; } catch {}
+  const redirectAllowed = Boolean(client && redirectUri && client.redirectUris.includes(redirectUri));
+  const requestedScopes = (params.get("scope") || "openid profile preregistrations:write").split(/\s+/).filter(Boolean);
+  const scopesAllowed = Boolean(client && requestedScopes.length && requestedScopes.every(scope => client.allowedScopes.includes(scope)));
+  const state = params.get("state") || "";
+  const codeChallenge = params.get("code_challenge") || "";
+  const codeChallengeMethod = params.get("code_challenge_method") || "";
+  const stateValid = /^[A-Za-z0-9._~-]{16,512}$/.test(state);
+  const challengeValid = /^[A-Za-z0-9_-]{43,128}$/.test(codeChallenge) && codeChallengeMethod === "S256";
+  const responseTypeValid = !params.get("response_type") || params.get("response_type") === "code";
+  return {active:true,clientId,client,redirectUri,redirectAllowed,requestedScopes,scopesAllowed,state,codeChallenge,codeChallengeMethod,stateValid,challengeValid,responseTypeValid,legacyMarker};
+}
+const oauthRequest = await readOAuthRequest();
+if(oauthRequest.active) document.title = "GAEX OAuth — autorização";
 const app = initializeApp(firebaseConfig);
 let appCheck = null;
 try {
@@ -358,20 +421,24 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 const actionCodeSettings = { url: "https://gaexgames.github.io/gaexid/", handleCodeInApp: false };
 const $ = id => document.getElementById(id);
-// Solicitação de conexão first-party iniciada pelo site oficial Pré-Registros GAEX.
-// O estado é criado pelo site solicitante e validado no mesmo navegador/origem.
-const gaexConnectRequest = (() => {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("gaexid-connect") !== "pre-registration") return null;
-  const state = params.get("state") || "";
-  let saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem("gaexid.preRegistration.state") || "null"); } catch {}
-  const fresh = saved && Number.isFinite(saved.createdAt) && Date.now() - saved.createdAt >= 0 && Date.now() - saved.createdAt <= 10 * 60 * 1000;
-  return { state, valid: /^[a-f0-9]{48}$/i.test(state) && fresh && state === saved.state };
+// Retorno seguro após autenticação iniciada pelo site de pré-registro.
+// Aceita somente o domínio oficial da GAEX e o caminho específico do pré-registro.
+const gaexReturnTo = (() => {
+  try {
+    const raw = new URLSearchParams(window.location.search).get("returnTo");
+    if (!raw) return null;
+    const target = new URL(raw, window.location.origin);
+    const validPath = target.pathname === "/pre-registration" || target.pathname === "/pre-registration/";
+    return target.origin === "https://gaexgames.github.io" && validPath ? target.href : null;
+  } catch {
+    return null;
+  }
 })();
+let gaexReturnStarted = false;
 function returnToCallingSite() {
-  if (!currentUser?.emailVerified || !profileReady) return;
-  if (gaexConnectRequest) showGaexConnectConsent();
+  if (!gaexReturnTo || gaexReturnStarted || !currentUser?.emailVerified || !profileReady) return;
+  gaexReturnStarted = true;
+  window.location.replace(gaexReturnTo);
 }
 let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, selectedPlan = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, registrationPendingUser = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null;
 const languages = ["pt-BR", "en-US", "es-ES"];
@@ -392,66 +459,107 @@ function applyLanguage(value, persist=true){lang=languages.includes(value)?value
 function applyTheme(value,persist=true){const theme=value==="light"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("gaexid.theme",theme);$("themeSelect").value=theme;if(persist&&currentUser&&profile&&profileReady){updateDoc(userRef(),{theme,updatedAt:serverTimestamp()}).then(()=>{profile.theme=theme;saveProfileCache(currentUser,profile);}).catch(err=>console.warn("Theme sync:",err));}}
 function applyMotion(value,persist=true){document.documentElement.dataset.reduceMotion=String(Boolean(value));$("reduceMotion").checked=Boolean(value);localStorage.setItem("gaexid.reduceMotion",String(Boolean(value)));if(persist&&currentUser&&profile&&profileReady){updateDoc(userRef(),{reduceMotion:Boolean(value),updatedAt:serverTimestamp()}).then(()=>{profile.reduceMotion=Boolean(value);saveProfileCache(currentUser,profile);}).catch(err=>console.warn("Motion preference sync:",err));}}
 applyLanguage(lang,false);applyTheme(localStorage.getItem("gaexid.theme")||"dark",false);applyMotion(localStorage.getItem("gaexid.reduceMotion")==="true",false);
-const views={auth:$ ("authMain"),verify:$ ("verifyMain"),legalGate:$ ("legalGateMain"),app:$ ("appMain"),publicProfile:$ ("publicProfileMain"),gaexConnect:$ ("gaexConnectMain")};
+const views={auth:$ ("authMain"),verify:$ ("verifyMain"),legalGate:$ ("legalGateMain"),app:$ ("appMain"),publicProfile:$ ("publicProfileMain"),oauth:$ ("oauthMain")};
 const userRef=(user=currentUser)=>doc(db,"users",user.uid);
 const publicProfileRef=(user=currentUser)=>doc(db,"publicProfiles",user.uid);
 function showView(name){Object.entries(views).forEach(([k,el])=>el.hidden=k!==name);window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
-function showGaexConnectConsent(){
-  showView("gaexConnect");
-  const invalid = !gaexConnectRequest || !gaexConnectRequest.valid;
-  $("gaexConnectError").hidden = !invalid;
-  $("gaexConnectBody").hidden = invalid;
-  if(invalid)return;
-  const displayName = profile?.displayName || currentUser?.displayName || currentUser?.email || "Sua conta GaexID";
-  const username = profile?.username ? `@${profile.username}` : "Username ainda não definido";
-  $("gaexConnectDisplayName").textContent = displayName;
-  $("gaexConnectUsername").textContent = username;
-  $("gaexConnectInlineUsername").textContent = username;
-  const photo = profile?.photoURL || currentUser?.photoURL || "";
-  const avatar = $("gaexConnectAvatar");
-  avatar.replaceChildren();
-  if(photo && /^https:\/\//i.test(photo)){
-    const img=document.createElement("img");img.src=photo;img.alt="";img.referrerPolicy="no-referrer";
-    img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:50%";avatar.appendChild(img);
-  }else avatar.textContent=(displayName.trim()[0]||"G").toUpperCase();
+function showOAuthConsent(){
+  if(!oauthRequest.active)return;
+  const client=oauthRequest.client;
+  const name=profile?.displayName||currentUser?.displayName||currentUser?.email?.split("@")[0]||"Conta GaexID";
+  const username=profile?.username?`@${profile.username}`:"username não definido";
+  $("oauthTitle").textContent=client?.name||"Aplicativo não reconhecido";
+  $("oauthAppQuestion").textContent=client?.name||"um aplicativo desconhecido";
+  $("oauthUsername").textContent=username;
+  $("oauthDisplayName").textContent=name;
+  $("oauthAccountHandle").textContent=currentUser?.email||username;
+  $("oauthSource").textContent=client?.origin?.replace(/^https:\/\//,"")||"Origem não validada";
+  const avatar=$("oauthAvatar");avatar.replaceChildren();
+  if(profile?.photoURL && /^https:\/\//i.test(profile.photoURL)){const image=document.createElement("img");image.src=profile.photoURL;image.alt="";avatar.append(image);}else avatar.textContent=(name[0]||"G").toUpperCase();
+  const scopes=$("oauthScopes");scopes.replaceChildren();
+  const scopeLabels={openid:["Identificar sua conta GaexID","Permite confirmar que você está conectado ao GaexID."],profile:["Consultar dados básicos do perfil","Compartilha seu username e nome de exibição."],"preregistrations:write":["Gerenciar pré-registros","Permite criar e cancelar seus pré-registros GAEX."]};
+  (oauthRequest.requestedScopes||[]).forEach(scope=>{const [title,desc]=scopeLabels[scope]||[scope,"Permissão solicitada pelo aplicativo."];const row=document.createElement("div");row.className="oauth-scope";const icon=document.createElement("span");icon.className="oauth-meta-icon";icon.textContent=scope==="preregistrations:write"?"＋":"◎";const copy=document.createElement("div");copy.className="oauth-meta-copy";const heading=document.createElement("div");heading.className="oauth-meta-title";heading.textContent=title;const detail=document.createElement("div");detail.className="oauth-meta-desc";detail.textContent=desc;copy.append(heading,detail);row.append(icon,copy);scopes.append(row);});
+  const requestComplete=Boolean(client&&oauthRequest.redirectAllowed&&oauthRequest.scopesAllowed&&oauthRequest.stateValid&&oauthRequest.challengeValid&&oauthRequest.responseTypeValid);
+  const approve=$("oauthApprove");approve.disabled=false;approve.dataset.requestComplete=String(requestComplete);
+  const problem=!client?"Este aplicativo não está cadastrado no registro confiável do GaexID.":!oauthRequest.redirectAllowed?"O endereço de retorno não está cadastrado para este aplicativo.":!oauthRequest.scopesAllowed?"O aplicativo solicitou permissões inválidas ou não autorizadas.":!oauthRequest.stateValid?"A solicitação está sem um state válido. Gere um state aleatório e tente novamente.":!oauthRequest.challengeValid?"A solicitação precisa usar PKCE com code_challenge_method=S256.":!oauthRequest.responseTypeValid?"Tipo de resposta não suportado. Use response_type=code.":"";
+  const status=$("oauthStatus");
+  if(problem){status.textContent=problem;status.style.borderColor="var(--warn)";}else if(!oauthApiConfigured()){status.textContent="Solicitação válida. A interface está pronta, mas o servidor OAuth ainda não foi conectado; nenhuma autorização será concedida nesta versão.";status.style.borderColor="var(--line)";}else{status.textContent="Solicitação validada. Revise as permissões antes de continuar.";status.style.borderColor="var(--line)";}
+  const noticeEl=$("oauthNotice");noticeEl.textContent="";noticeEl.className="notice";
+  showView("oauth");
 }
-function finishGaexConnect(outcome){
-  if(!gaexConnectRequest?.valid)return;
-  // O site solicitante valida e apaga o state ao receber o retorno.
-  const target=new URL("https://gaexgames.github.io/pre-registration/");
-  target.searchParams.set("gaexid_connection",outcome);
-  target.searchParams.set("state",gaexConnectRequest.state);
+function oauthReturnWithError(errorCode="access_denied"){
+  if(!oauthRequest.client||!oauthRequest.redirectAllowed){
+    notice($("oauthNotice"),"Solicitação cancelada. O endereço de retorno não foi validado, então permanecemos no GaexID.","info");
+    return;
+  }
+  const target=new URL(oauthRequest.redirectUri);
+  target.searchParams.set("error",errorCode);
+  if(oauthRequest.stateValid) target.searchParams.set("state",oauthRequest.state);
+  else target.searchParams.set("error_description","authorization_request_cancelled");
   window.location.replace(target.href);
 }
-async function authorizePreRegistrationConnection(){
-  if(!currentUser?.emailVerified || !profileReady || !gaexConnectRequest?.valid)return;
-  const button=$("gaexConnectAuthorize");busy(button,true);
-  const ref=doc(db,"users",currentUser.uid,"oauthConnections","pre-registration");
+async function approveOAuthRequest(){
+  const button=$("oauthApprove");
+  if(!currentUser||!currentUser.emailVerified||!profileReady){notice($("oauthNotice"),"Entre em uma conta GaexID com e-mail verificado para continuar.","error");return;}
+  if(button.dataset.requestComplete!=="true"){notice($("oauthNotice"),$("oauthStatus").textContent,"error");return;}
+  if(!oauthApiConfigured()){notice($("oauthNotice"),"A tela de consentimento está pronta, mas a API segura do GAEX OAuth ainda não foi publicada. Nenhuma permissão foi concedida e nenhum código foi emitido.","info");return;}
+  busy(button,true);
   try{
-    const existing=await getDoc(ref);
-    if(existing.exists()){
-      await updateDoc(ref,{status:"authorized",authorizedAt:serverTimestamp(),updatedAt:serverTimestamp(),revokedAt:null});
-    }else{
-      await setDoc(ref,{
-        clientId:"pre-registration",
-        clientName:"Pré-Registros GAEX",
-        status:"authorized",
-        scopes:["preregistrations:read","preregistrations:write"],
-        createdAt:serverTimestamp(),
-        authorizedAt:serverTimestamp(),
-        updatedAt:serverTimestamp(),
-        revokedAt:null
-      });
-    }
-    finishGaexConnect("authorized");
-  }catch(error){
-    console.error("GAEX connection authorization:",error);
-    toast(error?.code==="permission-denied"?"As Rules do Firestore ainda não permitem salvar esta autorização. Publique as Rules atualizadas.":friendly(error));
-    busy(button,false);
-  }
+    const idToken=await getIdToken(currentUser,true);
+    const response=await fetch(`${OAUTH_API_BASE.replace(/\/$/,"")}/oauth/authorize`,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${idToken}`},body:JSON.stringify({approved:true,client_id:oauthRequest.clientId,redirect_uri:oauthRequest.redirectUri,response_type:"code",scope:oauthRequest.requestedScopes.join(" "),state:oauthRequest.state,code_challenge:oauthRequest.codeChallenge,code_challenge_method:"S256"})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.redirect_url)throw new Error(result.error_description||result.error||"O servidor OAuth não conseguiu concluir a autorização.");
+    const target=new URL(result.redirect_url);
+    if(target.origin!==new URL(oauthRequest.redirectUri).origin||target.pathname!==new URL(oauthRequest.redirectUri).pathname)throw new Error("O servidor devolveu um destino diferente do callback cadastrado.");
+    window.location.replace(target.href);
+  }catch(error){notice($("oauthNotice"),error.message||"Falha ao autorizar o aplicativo.","error");}
+  finally{busy(button,false);}
 }
-$("gaexConnectAuthorize").addEventListener("click",authorizePreRegistrationConnection);
-$("gaexConnectDeny").addEventListener("click",()=>finishGaexConnect("denied"));
+$("oauthApprove").addEventListener("click",approveOAuthRequest);
+$("oauthDeny").addEventListener("click",()=>oauthReturnWithError("access_denied"));
+
+function oauthApiConfigured(){return OAUTH_API_BASE.startsWith("https://")&&!OAUTH_API_BASE.includes("COLE-AQUI");}
+async function loadOAuthConnections(){
+  const list=$("oauthConnectionsList"),noticeEl=$("oauthConnectionsNotice");
+  if(!list||!currentUser||!profileReady)return;
+  if(!oauthApiConfigured()){list.textContent="Configure a URL do Worker para carregar os aplicativos conectados.";return;}
+  list.textContent="Carregando conexões...";clearNotice(noticeEl);
+  try{
+    const idToken=await getIdToken(currentUser,true);
+    const response=await fetch(`${OAUTH_API_BASE.replace(/\/$/,"")}/v1/connections`,{headers:{"Authorization":`Bearer ${idToken}`},cache:"no-store"});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error_description||data.error||"Não foi possível carregar as conexões.");
+    const active=(data.connections||[]).filter(item=>item.active);
+    list.replaceChildren();
+    if(!active.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum aplicativo conectado à sua GaexID.";list.append(empty);return;}
+    for(const item of active){
+      const row=document.createElement("div");row.className="activity-item";
+      const icon=document.createElement("div");icon.className="activity-icon";icon.textContent="↗";
+      const copy=document.createElement("div");
+      const title=document.createElement("div");title.className="activity-title";title.textContent=item.app_name||"Aplicativo GAEX";
+      const detail=document.createElement("div");detail.className="activity-detail";detail.textContent=`Permissões: ${(item.scopes||[]).join(", ")||"nenhuma"} · Conectado em ${item.connected_at?new Date(item.connected_at*1000).toLocaleString("pt-BR"):"data indisponível"}`;
+      copy.append(title,detail);
+      const button=document.createElement("button");button.className="btn btn-danger btn-small";button.type="button";button.textContent="Desconectar";
+      button.addEventListener("click",()=>revokeOAuthConnection(item.client_id,button));
+      row.append(icon,copy,button);list.append(row);
+    }
+  }catch(error){list.textContent="Não foi possível carregar os aplicativos conectados.";notice(noticeEl,error.message||"Falha ao carregar conexões.","error");}
+}
+async function revokeOAuthConnection(clientId,button){
+  if(!currentUser||!clientId)return;
+  if(!window.confirm("Desconectar este aplicativo da sua GaexID? Os tokens concedidos a ele serão revogados."))return;
+  busy(button,true);
+  try{
+    const idToken=await getIdToken(currentUser,true);
+    const response=await fetch(`${OAUTH_API_BASE.replace(/\/$/,"")}/v1/connections/revoke`,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${idToken}`},body:JSON.stringify({client_id:clientId})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error_description||data.error||"Não foi possível desconectar o aplicativo.");
+    notice($("oauthConnectionsNotice"),"Aplicativo desconectado. Os tokens existentes foram revogados.","success");
+    await loadOAuthConnections();
+  }catch(error){notice($("oauthConnectionsNotice"),error.message||"Falha ao desconectar.","error");}
+  finally{busy(button,false);}
+}
+$("refreshOAuthConnections").addEventListener("click",loadOAuthConnections);
 function notice(el,msg,type="info"){el.textContent=msg;el.className=`notice show ${type}`;}
 function clearNotice(el){el.textContent="";el.className="notice";}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3500);}
@@ -794,7 +902,7 @@ async function deleteSocialData(){
 
 function showVerify(user){$("verifyEmail").textContent=user.email||"";showView("verify");}
 function showAuth(message=""){profile=null;currentUser=null;showView("auth");if(message)authNotice(message,"info");}
-function showPage(name){document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===`page-${name}`));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="activity")refreshActivity();if(name==="social")refreshFriendRequests();window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
+function showPage(name){document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===`page-${name}`));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="activity")refreshActivity();if(name==="social")refreshFriendRequests();if(name==="security")void loadOAuthConnections();window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
 document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
 document.querySelectorAll("[data-goto]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.goto)));
 $("socialSearchForm").addEventListener("submit",async e=>{e.preventDefault();const handle=safeHandle($("socialSearchInput").value);if(!handle){setSocialNotice("Digite um @username.","error");return;}clearNotice($("socialNotice"));await loadPublicProfileByUsername(handle);});
@@ -862,7 +970,7 @@ $("registerForm").addEventListener("submit",async e=>{
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("loginSubmit");busy(button,true);try{const cred=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);currentUser=cred.user;if(cred.user.emailVerified){void logActivity("login");}else{showVerify(cred.user);notice($("verifyNotice"),t("emailNotVerified"),"info");}}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
 $("googleLogin").addEventListener("click",async()=>{const button=$("googleLogin");busy(button,true);try{const cred=await signInWithPopup(auth,googleProvider);const existingProfile=await getDoc(doc(db,"users",cred.user.uid));const linked=(cred.user.providerData||[]).some(p=>p.providerId==="google.com");if(!existingProfile.exists()||!linked){await signOut(auth);currentUser=null;authNotice("Esta conta Google não está vinculada a uma conta GaexID existente. Entre com e-mail e senha e conecte o Google em Segurança.","error");return;}currentUser=cred.user;if(!cred.user.emailVerified){showVerify(cred.user);}else{void logActivity("google");}}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("loginEmail").value.trim();if(!email){authNotice("Digite seu e-mail no campo acima para receber o link.","info");return;}try{await sendPasswordResetEmail(auth,email,actionCodeSettings);authNotice(t("passwordResetSent"),"success");}catch(error){authNotice(friendly(error),"error");}});
-$("checkVerified").addEventListener("click",async()=>{if(!auth.currentUser){showAuth();return;}try{await reload(auth.currentUser);if(auth.currentUser.emailVerified){await getIdToken(auth.currentUser,true);currentUser=auth.currentUser;registrationPendingUser=null;notice($("verifyNotice"),t("verifySuccess"),"success");void enterApp(currentUser,"account_created");}else{notice($("verifyNotice"),t("emailNotVerified"),"info");}}catch(error){notice($("verifyNotice"),friendly(error),"error");}});
+$("checkVerified").addEventListener("click",async()=>{if(!auth.currentUser){showAuth();return;}try{await reload(auth.currentUser);if(auth.currentUser.emailVerified){await getIdToken(auth.currentUser,true);currentUser=auth.currentUser;registrationPendingUser=null;notice($("verifyNotice"),t("verifySuccess"),"success");await enterApp(currentUser,"account_created");if(oauthRequest.active&&profileReady)showOAuthConsent();}else{notice($("verifyNotice"),t("emailNotVerified"),"info");}}catch(error){notice($("verifyNotice"),friendly(error),"error");}});
 $("resendVerify").addEventListener("click",async()=>{try{if(!auth.currentUser)throw new Error(t("noAccount"));await sendEmailVerification(auth.currentUser,actionCodeSettings);notice($("verifyNotice"),t("emailSent"),"success");}catch(error){notice($("verifyNotice"),friendly(error),"error");}});
 $("verifySignOut").addEventListener("click",async()=>{await signOut(auth);showAuth();});
 $("verifyEditUsername").addEventListener("click",()=>{
@@ -998,7 +1106,7 @@ $("connectGoogle").addEventListener("click",async()=>{
 $("legalGateContinue").addEventListener("click",async()=>{
   if(!currentUser || !$ ("legalGateAccept").checked){notice($("legalGateNotice"),"Marque a caixa para confirmar a aceitação dos documentos.","error");return;}
   const button=$("legalGateContinue");busy(button,true);
-  try{await setDoc(doc(db,"legalAcceptances",currentUser.uid),{uid:currentUser.uid,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),source:"updated-acceptance"});await enterApp(currentUser);}
+  try{await setDoc(doc(db,"legalAcceptances",currentUser.uid),{uid:currentUser.uid,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),source:"updated-acceptance"});await enterApp(currentUser);if(oauthRequest.active&&profileReady)showOAuthConsent();}
   catch(error){notice($("legalGateNotice"),friendly(error),"error");}
   finally{busy(button,false);}
 });
@@ -1007,8 +1115,7 @@ $("legalGateSignOut").addEventListener("click",async()=>{await signOut(auth);sho
 
 onAuthStateChanged(auth,user=>{
   currentUser=user;
-  if(gaexConnectRequest && !gaexConnectRequest.valid){profile=null;profileReady=false;showGaexConnectConsent();return;}
-  if(!user){profile=null;profileReady=false;registrationPendingUser=null;enteringUid=null;enteredUid=null;if(initialProfileHandle){showView("publicProfile");void loadPublicProfileByUsername(initialProfileHandle,"publicProfileContent");}else showView("auth");return;}
+  if(!user){profile=null;profileReady=false;registrationPendingUser=null;enteringUid=null;enteredUid=null;if(initialProfileHandle&&!oauthRequest.active){showView("publicProfile");void loadPublicProfileByUsername(initialProfileHandle,"publicProfileContent");}else{showView("auth");if(oauthRequest.active){authNotice("Entre no GaexID para revisar a solicitação de conexão do Pré-Registros GAEX.","info");}}return;}
   void (async()=>{
     const googleLinked=(user.providerData||[]).some(p=>p.providerId==="google.com");
     if(googleLinked){
@@ -1021,6 +1128,7 @@ onAuthStateChanged(auth,user=>{
     }
     if(!user.emailVerified){showVerify(user);return;}
     await enterApp(user);
+    if(oauthRequest.active && profileReady){showOAuthConsent();return;}
     if(initialProfileHandle && profileReady){showPage("social");$("socialSearchInput").value=`@${initialProfileHandle}`;await loadPublicProfileByUsername(initialProfileHandle,"socialProfileCard");}
   })();
 });
