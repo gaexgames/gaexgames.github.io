@@ -147,34 +147,87 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const GAEXID_URL = "https://gaexgames.github.io/gaexid/";
 const PRE_REGISTRATION_URL = "https://gaexgames.github.io/pre-registration/";
-const GAEX_CONNECTION_STATE_KEY = "gaexid.preRegistration.state";
-function startGaexIDAuthorization() {
-  const bytes = new Uint8Array(24);
-  crypto.getRandomValues(bytes);
-  const state = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
-  sessionStorage.setItem(GAEX_CONNECTION_STATE_KEY, JSON.stringify({ state, createdAt: Date.now() }));
-  const url = new URL(GAEXID_URL);
-  url.searchParams.set("gaexid-connect", "pre-registration");
-  url.searchParams.set("state", state);
-  window.location.assign(url.toString());
+const GAEX_CONNECTION_STATE_KEY = "gaexid.preRegistration.oauthState";
+const GAEX_OAUTH_TOKEN_KEY = "gaexid.preRegistration.oauthToken";
+const GAEX_OAUTH_CLIENT_ID = "gaex-preregistros-web";
+const GAEX_OAUTH_REDIRECT_URI = "https://gaexgames.github.io/pre-registration/";
+const GAEX_OAUTH_API_BASE = "https://gaex-oauth-api.gabrielonofc1.workers.dev";
+function base64url(bytes){let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");}
+function randomVerifier(){const bytes=crypto.getRandomValues(new Uint8Array(32));return base64url(bytes);}
+async function makeChallenge(verifier){const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier));return base64url(new Uint8Array(digest));}
+async function startGaexIDAuthorization() {
+  try{
+    if(GAEX_OAUTH_API_BASE.includes("COLE-AQUI"))throw new Error("A URL da API OAuth ainda não foi configurada.");
+    const state=randomVerifier();
+    const verifier=randomVerifier();
+    const challenge=await makeChallenge(verifier);
+    sessionStorage.setItem(GAEX_CONNECTION_STATE_KEY,JSON.stringify({state,verifier,createdAt:Date.now()}));
+    const url=new URL(GAEXID_URL);
+    url.searchParams.set("oauth","authorize");
+    url.searchParams.set("client_id",GAEX_OAUTH_CLIENT_ID);
+    url.searchParams.set("redirect_uri",GAEX_OAUTH_REDIRECT_URI);
+    url.searchParams.set("response_type","code");
+    url.searchParams.set("scope","openid profile preregistrations:write");
+    url.searchParams.set("state",state);
+    url.searchParams.set("code_challenge",challenge);
+    url.searchParams.set("code_challenge_method","S256");
+    window.location.assign(url.toString());
+  }catch(error){showNotice(error.message||"Não foi possível iniciar a conexão segura.","error");}
 }
 function openGaexIDAccount() {
   window.location.assign(GAEXID_URL);
 }
 function readGaexIDReturn() {
-  const params = new URLSearchParams(window.location.search);
-  const outcome = params.get("gaexid_connection");
-  if (!outcome) return null;
-  const state = params.get("state") || "";
-  let saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem(GAEX_CONNECTION_STATE_KEY) || "null"); } catch {}
-  try { sessionStorage.removeItem(GAEX_CONNECTION_STATE_KEY); } catch {}
-  const fresh = saved && Number.isFinite(saved.createdAt) && Date.now() - saved.createdAt >= 0 && Date.now() - saved.createdAt <= 10 * 60 * 1000;
-  const valid = state && fresh && state === saved.state && ["authorized", "denied"].includes(outcome);
-  history.replaceState({}, document.title, window.location.pathname);
-  return valid ? outcome : "invalid";
+  const params=new URLSearchParams(window.location.search);
+  return {code:params.get("code"),state:params.get("state"),error:params.get("error")};
 }
-const gaexIDReturn = readGaexIDReturn();
+const gaexIDReturn=readGaexIDReturn();
+async function validateOAuthAccessToken(user){
+  const token=sessionStorage.getItem(GAEX_OAUTH_TOKEN_KEY);
+  if(!token||!user)return false;
+  try{
+    const response=await fetch(`${GAEX_OAUTH_API_BASE.replace(/\/$/,"")}/oauth/introspect`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token,client_id:GAEX_OAUTH_CLIENT_ID}),cache:"no-store"});
+    const data=await response.json().catch(()=>({}));
+    return response.ok&&data.active===true&&data.sub===user.uid&&data.client_id===GAEX_OAUTH_CLIENT_ID&&(data.scope||"").split(/\s+/).includes("preregistrations:write");
+  }catch(error){console.warn("OAuth token validation:",error);return false;}
+}
+async function completeGaexIDOAuth(user){
+  if(gaexIDReturn.error){
+    sessionStorage.removeItem(GAEX_CONNECTION_STATE_KEY);
+    history.replaceState({},document.title,window.location.pathname);
+    showNotice("Você recusou ou não concluiu a autorização. Nenhum acesso foi concedido.","info");
+    return false;
+  }
+  if(!gaexIDReturn.code&&!gaexIDReturn.state)return await validateOAuthAccessToken(user);
+  let saved=null;
+  try{saved=JSON.parse(sessionStorage.getItem(GAEX_CONNECTION_STATE_KEY)||"null");}catch{}
+  const fresh=saved&&Number.isFinite(saved.createdAt)&&Date.now()-saved.createdAt>=0&&Date.now()-saved.createdAt<=10*60*1000;
+  if(!gaexIDReturn.code||!gaexIDReturn.state||!fresh||saved.state!==gaexIDReturn.state||!saved.verifier){
+    sessionStorage.removeItem(GAEX_CONNECTION_STATE_KEY);
+    history.replaceState({},document.title,window.location.pathname);
+    showNotice("O retorno OAuth não passou na validação de state. Inicie a conexão novamente.","error");
+    return false;
+  }
+  try{
+    const response=await fetch(`${GAEX_OAUTH_API_BASE.replace(/\/$/,"")}/oauth/token`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({grant_type:"authorization_code",client_id:GAEX_OAUTH_CLIENT_ID,code:gaexIDReturn.code,redirect_uri:GAEX_OAUTH_REDIRECT_URI,code_verifier:saved.verifier}),cache:"no-store"});
+    const tokenData=await response.json().catch(()=>({}));
+    if(!response.ok||!tokenData.access_token)throw new Error(tokenData.error_description||"A troca do código OAuth por token falhou.");
+    sessionStorage.setItem(GAEX_OAUTH_TOKEN_KEY,tokenData.access_token);
+    sessionStorage.removeItem(GAEX_CONNECTION_STATE_KEY);
+    history.replaceState({},document.title,window.location.pathname);
+    const valid=await validateOAuthAccessToken(user);
+    if(!valid){sessionStorage.removeItem(GAEX_OAUTH_TOKEN_KEY);throw new Error("O token não corresponde à conta GaexID conectada ou não possui a permissão necessária.");}
+    showNotice("Conta GaexID autorizada com OAuth 2.0 + PKCE. Agora você pode fazer seus pré-registros.","success");
+    toast("GaexID conectado com segurança! 🚀");
+    return true;
+  }catch(error){
+    sessionStorage.removeItem(GAEX_OAUTH_TOKEN_KEY);
+    sessionStorage.removeItem(GAEX_CONNECTION_STATE_KEY);
+    history.replaceState({},document.title,window.location.pathname);
+    showNotice(error.message||"Falha ao concluir a autorização OAuth.","error");
+    return false;
+  }
+}
 const games = {
   zumbeefps: { name: "ZumbeeFPS" },
   aimbite: { name: "AimBite" }
@@ -244,12 +297,11 @@ async function loadProfile(user) {
 
   try {
     const profilePromise = getDoc(doc(db, "users", user.uid));
-    const connectionPromise = getDoc(doc(db, "users", user.uid, "oauthConnections", "pre-registration"));
     const registrationPromises = Object.keys(games).map(gameId =>
       getDoc(doc(db, "users", user.uid, "preRegistrations", gameId))
     );
-    const [snap, registrations, connectionSnap] = await withTimeout(
-      Promise.all([profilePromise, Promise.all(registrationPromises), connectionPromise]),
+    const [snap, registrations] = await withTimeout(
+      Promise.all([profilePromise, Promise.all(registrationPromises)]),
       12000,
       "Carregamento da conta"
     );
@@ -258,11 +310,7 @@ async function loadProfile(user) {
     if (auth.currentUser?.uid !== user.uid) return;
 
     profile = snap.exists() ? snap.data() : {};
-    connectionAuthorized = connectionSnap.exists()
-      && connectionSnap.data().clientId === "pre-registration"
-      && connectionSnap.data().status === "authorized"
-      && Array.isArray(connectionSnap.data().scopes)
-      && connectionSnap.data().scopes.includes("preregistrations:write");
+    connectionAuthorized = await completeGaexIDOAuth(user);
     profile.preRegistrations = {};
     Object.keys(games).forEach((gameId, index) => {
       profile.preRegistrations[gameId] = registrations[index].exists();
@@ -277,14 +325,7 @@ async function loadProfile(user) {
   if (auth.currentUser?.uid !== user.uid) return;
   updateAccountUI();
   updateButtons();
-  if (gaexIDReturn === "authorized" && connectionAuthorized) {
-    showNotice("Conta GaexID conectada! Agora você pode fazer seus pré-registros.", "success");
-    toast("GaexID conectado com sucesso! 🚀");
-  } else if (gaexIDReturn === "denied") {
-    showNotice("Você escolheu não conectar sua conta GaexID. Nenhum acesso foi concedido.", "info");
-  } else if (gaexIDReturn === "invalid") {
-    showNotice("O retorno da autorização não passou na verificação de segurança. Inicie a conexão novamente.", "error");
-  } else if (currentUser.emailVerified && !connectionAuthorized) {
+  if (currentUser.emailVerified && !connectionAuthorized && !gaexIDReturn.error && !gaexIDReturn.code) {
     showNotice("Sua conta está conectada ao site, mas ainda não autorizou o acesso do Pré-Registros GAEX. Clique em um jogo para conectar.", "info");
   }
 }
@@ -332,8 +373,15 @@ async function toggleRegistration(gameId) {
     showNotice("Seu e-mail do GaexID ainda não foi verificado. Verifique-o antes de fazer o pré-registro.", "error");
     return;
   }
-  if (!connectionAuthorized && !profile?.preRegistrations?.[gameId]) {
+  if (!connectionAuthorized) {
     showNotice("Antes de continuar, autorize o Pré-Registros GAEX na tela segura do GaexID.", "info");
+    startGaexIDAuthorization();
+    return;
+  }
+  if (!await validateOAuthAccessToken(currentUser)) {
+    connectionAuthorized = false;
+    updateAccountUI(); updateButtons();
+    showNotice("A autorização OAuth expirou ou foi revogada. Conecte sua GaexID novamente.", "error");
     startGaexIDAuthorization();
     return;
   }
@@ -448,3 +496,4 @@ refreshAllCounts();
 </script>
 </body>
 </html>
+
