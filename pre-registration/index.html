@@ -147,11 +147,34 @@ const db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const GAEXID_URL = "https://gaexgames.github.io/gaexid/";
 const PRE_REGISTRATION_URL = "https://gaexgames.github.io/pre-registration/";
-function openGaexIDForRegistration() {
+const GAEX_CONNECTION_STATE_KEY = "gaexid.preRegistration.state";
+function startGaexIDAuthorization() {
+  const bytes = new Uint8Array(24);
+  crypto.getRandomValues(bytes);
+  const state = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+  sessionStorage.setItem(GAEX_CONNECTION_STATE_KEY, JSON.stringify({ state, createdAt: Date.now() }));
   const url = new URL(GAEXID_URL);
-  url.searchParams.set("returnTo", PRE_REGISTRATION_URL);
+  url.searchParams.set("gaexid-connect", "pre-registration");
+  url.searchParams.set("state", state);
   window.location.assign(url.toString());
 }
+function openGaexIDAccount() {
+  window.location.assign(GAEXID_URL);
+}
+function readGaexIDReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const outcome = params.get("gaexid_connection");
+  if (!outcome) return null;
+  const state = params.get("state") || "";
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(GAEX_CONNECTION_STATE_KEY) || "null"); } catch {}
+  try { sessionStorage.removeItem(GAEX_CONNECTION_STATE_KEY); } catch {}
+  const fresh = saved && Number.isFinite(saved.createdAt) && Date.now() - saved.createdAt >= 0 && Date.now() - saved.createdAt <= 10 * 60 * 1000;
+  const valid = state && fresh && state === saved.state && ["authorized", "denied"].includes(outcome);
+  history.replaceState({}, document.title, window.location.pathname);
+  return valid ? outcome : "invalid";
+}
+const gaexIDReturn = readGaexIDReturn();
 const games = {
   zumbeefps: { name: "ZumbeeFPS" },
   aimbite: { name: "AimBite" }
@@ -161,6 +184,7 @@ let profile = null;
 let pendingGame = null;
 let busy = false;
 let authResolved = false;
+let connectionAuthorized = false;
 
 function withTimeout(promise, ms, label) {
   let timer;
@@ -198,13 +222,16 @@ function updateAccountUI() {
   $("profileButton").setAttribute("aria-label", currentUser ? `Conta GaexID: ${name}` : "Entrar na conta GaexID");
   $("accountTitle").textContent = currentUser ? name : (authResolved ? "Você está navegando como visitante" : "Conectando ao GaexID...");
   $("accountSub").textContent = currentUser ? `${username} · ${currentUser.email || ""}` : (authResolved ? "Entre com seu GaexID para marcar presença nos jogos." : "Verificando sua sessão. Os jogos já podem ser visualizados.");
-  $("accountStatus").textContent = currentUser ? (currentUser.emailVerified ? "CONECTADO" : "E-MAIL PENDENTE") : (authResolved ? "VISITANTE" : "CONECTANDO");
+  $("accountStatus").textContent = currentUser ? (!currentUser.emailVerified ? "E-MAIL PENDENTE" : (connectionAuthorized ? "CONECTADO" : "NÃO VINCULADO")) : (authResolved ? "VISITANTE" : "CONECTANDO");
+  if (currentUser && currentUser.emailVerified && !connectionAuthorized) {
+    $("accountSub").textContent = `${username} · Autorize o Pré-Registros GAEX para usar sua conta.`;
+  }
 }
 function updateButtons() {
   document.querySelectorAll("[data-register]").forEach(button => {
     const gameId = button.dataset.register;
     const registered = Boolean(profile?.preRegistrations?.[gameId]);
-    button.textContent = registered ? "✓ PRÉ-REGISTRADO · CANCELAR" : "QUERO ME PRÉ-REGISTRAR";
+    button.textContent = registered ? "✓ PRÉ-REGISTRADO · CANCELAR" : (currentUser && currentUser.emailVerified && !connectionAuthorized ? "CONECTAR GAEXID PARA PRÉ-REGISTRAR" : "QUERO ME PRÉ-REGISTRAR");
     button.classList.toggle("registered", registered);
     button.disabled = busy;
   });
@@ -217,11 +244,12 @@ async function loadProfile(user) {
 
   try {
     const profilePromise = getDoc(doc(db, "users", user.uid));
+    const connectionPromise = getDoc(doc(db, "users", user.uid, "oauthConnections", "pre-registration"));
     const registrationPromises = Object.keys(games).map(gameId =>
       getDoc(doc(db, "users", user.uid, "preRegistrations", gameId))
     );
-    const [snap, registrations] = await withTimeout(
-      Promise.all([profilePromise, Promise.all(registrationPromises)]),
+    const [snap, registrations, connectionSnap] = await withTimeout(
+      Promise.all([profilePromise, Promise.all(registrationPromises), connectionPromise]),
       12000,
       "Carregamento da conta"
     );
@@ -230,6 +258,11 @@ async function loadProfile(user) {
     if (auth.currentUser?.uid !== user.uid) return;
 
     profile = snap.exists() ? snap.data() : {};
+    connectionAuthorized = connectionSnap.exists()
+      && connectionSnap.data().clientId === "pre-registration"
+      && connectionSnap.data().status === "authorized"
+      && Array.isArray(connectionSnap.data().scopes)
+      && connectionSnap.data().scopes.includes("preregistrations:write");
     profile.preRegistrations = {};
     Object.keys(games).forEach((gameId, index) => {
       profile.preRegistrations[gameId] = registrations[index].exists();
@@ -237,12 +270,23 @@ async function loadProfile(user) {
   } catch (error) {
     console.error("Carregamento do perfil:", error);
     profile = { preRegistrations: {} };
-    showNotice(`Sua conta conectou, mas não foi possível carregar seus pré-registros. ${error.message || "Confira as Rules e sua conexão."}`, "error");
+    connectionAuthorized = false;
+    showNotice(`Sua conta conectou, mas não foi possível carregar seus pré-registros e a autorização. ${error.message || "Confira as Rules e sua conexão."}`, "error");
   }
 
   if (auth.currentUser?.uid !== user.uid) return;
   updateAccountUI();
   updateButtons();
+  if (gaexIDReturn === "authorized" && connectionAuthorized) {
+    showNotice("Conta GaexID conectada! Agora você pode fazer seus pré-registros.", "success");
+    toast("GaexID conectado com sucesso! 🚀");
+  } else if (gaexIDReturn === "denied") {
+    showNotice("Você escolheu não conectar sua conta GaexID. Nenhum acesso foi concedido.", "info");
+  } else if (gaexIDReturn === "invalid") {
+    showNotice("O retorno da autorização não passou na verificação de segurança. Inicie a conexão novamente.", "error");
+  } else if (currentUser.emailVerified && !connectionAuthorized) {
+    showNotice("Sua conta está conectada ao site, mas ainda não autorizou o acesso do Pré-Registros GAEX. Clique em um jogo para conectar.", "info");
+  }
 }
 
 async function refreshCount(gameId) {
@@ -280,13 +324,17 @@ function closeModal() {
 }
 async function toggleRegistration(gameId) {
   if (!currentUser) {
-    showNotice("Para marcar presença, entre com seu GaexID pelo ícone de perfil no canto superior direito.", "info");
-    showNotice("Você será levado ao GaexID. Depois de entrar e concluir as etapas da conta, voltará automaticamente para esta lista.", "info");
-    openGaexIDForRegistration();
+    showNotice("Entre com seu GaexID e autorize a conexão para fazer seu pré-registro.", "info");
+    startGaexIDAuthorization();
     return;
   }
   if (!currentUser.emailVerified) {
     showNotice("Seu e-mail do GaexID ainda não foi verificado. Verifique-o antes de fazer o pré-registro.", "error");
+    return;
+  }
+  if (!connectionAuthorized && !profile?.preRegistrations?.[gameId]) {
+    showNotice("Antes de continuar, autorize o Pré-Registros GAEX na tela segura do GaexID.", "info");
+    startGaexIDAuthorization();
     return;
   }
   if (busy) return;
@@ -335,9 +383,9 @@ async function toggleRegistration(gameId) {
 }
 
 $("profileButton").addEventListener("click", () => {
-  // O ícone sempre leva à área da conta GaexID; a sessão compartilhada
-  // mantém o usuário autenticado entre os dois sites.
-  openGaexIDForRegistration();
+  // Visitantes e contas ainda não vinculadas entram pelo consentimento GaexID.
+  if (!currentUser || !connectionAuthorized) startGaexIDAuthorization();
+  else openGaexIDAccount();
 });
 document.querySelectorAll("[data-register]").forEach(button => {
   button.addEventListener("click", () => {
@@ -376,6 +424,7 @@ onAuthStateChanged(auth, user => {
     void loadProfile(user);
   } else {
     profile = null;
+    connectionAuthorized = false;
     updateAccountUI();
     updateButtons();
     if (user && !user.emailVerified) {
@@ -388,6 +437,7 @@ onAuthStateChanged(auth, user => {
   authResolved = true;
   currentUser = null;
   profile = null;
+  connectionAuthorized = false;
   updateAccountUI();
   updateButtons();
   showNotice("Não foi possível verificar sua sessão GaexID. Confira sua conexão e atualize a página.", "error");
