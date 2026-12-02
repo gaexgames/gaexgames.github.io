@@ -18,7 +18,7 @@
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,getIdToken} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-const firebaseConfig={apiKey:"AIzaSyDfpHRMRMRdRwDvY-oqtdVxJD5p_oCdmFnA",authDomain:"gaexid.firebaseapp.com",projectId:"gaexid",storageBucket:"gaexid.firebasestorage.app",messagingSenderId:"595011268286",appId:"1:595011268286:web:efb4e33b6afff5c8e9f8ef",measurementId:"G-JQG6D4FFJE"};
+const firebaseConfig={apiKey:"AIzaSyDfpHMRMRdRwDvY-oqtdVxJD5p_oCdmFnA",authDomain:"gaexid.firebaseapp.com",projectId:"gaexid",storageBucket:"gaexid.firebasestorage.app",messagingSenderId:"595011268286",appId:"1:595011268286:web:efb4e33b6afff5c8e9f8ef",measurementId:"G-JQG6D4FFJE"};
 const API_BASE="https://gaex-oauth-api.gabrielonofc1.workers.dev";
 const auth=getAuth(initializeApp(firebaseConfig));const $=id=>document.getElementById(id);let currentUser=null;
 function notice(el,msg,type=""){el.textContent=msg;el.className=`notice show ${type}`;}
