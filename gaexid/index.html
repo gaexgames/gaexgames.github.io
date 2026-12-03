@@ -5,9 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="GaexID — sua identidade digital.">
-<title>GaexID — v6.0.1</title>
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link rel="preconnect" href="https://googleapis.com" crossorigin>
+<!-- Conexões antecipadas aos serviços usados pelo Firebase. -->
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://firebaseappcheck.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://recaptchaenterprise.googleapis.com" crossorigin>
+<link rel="dns-prefetch" href="//www.gstatic.com">
+<script>
+/* Aplica preferências locais antes do CSS e do carregamento dos módulos Firebase. */
+(()=>{
+  try {
+    const root=document.documentElement;
+    const theme=localStorage.getItem("gaexid.theme");
+    const language=localStorage.getItem("gaexid.lang");
+    const reduceMotion=localStorage.getItem("gaexid.reduceMotion");
+    if(theme==="light"||theme==="dark")root.dataset.theme=theme;
+    if(language==="pt-BR"||language==="en-US"||language==="es-ES")root.lang=language;
+    if(reduceMotion==="true")root.dataset.reduceMotion="true";
+  } catch (_) {}
+})();
+</script>
+<title>GaexID — v6.0.2</title>
 <style>
 :root{color-scheme:dark;--bg:#08090b;--surface:#111318;--surface2:#171a20;--surface3:#1d2129;--line:#292e38;--line2:#343b47;--text:#f5f7fa;--muted:#9aa2af;--soft:#737c89;--accent:#f3f5f8;--accentText:#08090b;--good:#9ce6b1;--bad:#ff9d9d;--warn:#f3d38c;--shadow:0 28px 90px #0008;--radius:21px;--ease:cubic-bezier(.2,.75,.25,1)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf2;--line:#e0e4ea;--line2:#cfd5de;--text:#141820;--muted:#626d7c;--soft:#858e9a;--accent:#171b22;--accentText:#fff;--good:#18753a;--bad:#b42323;--warn:#8b5c00;--shadow:0 22px 70px #1a263014}
@@ -292,7 +312,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
         <div class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="session">Sessão atual</h2><p data-i18n="sessionHelp">Encerre a sessão neste navegador.</p></div></div><div id="securityEmail" style="margin-bottom:13px;color:var(--muted);font-size:11px;overflow-wrap:anywhere">—</div><button id="securitySignOut" class="btn btn-secondary" type="button" data-i18n="signOut">Sair da conta</button></div>
         <div class="panel danger" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="deleteAccount">Excluir conta</h2><p data-i18n="deleteWarning">Esta ação é permanente e não pode ser desfeita.</p></div></div><p data-i18n="deleteExplain">A exclusão remove seu usuário do Firebase Authentication, seu perfil, seu username reservado e o histórico criado por este protótipo.</p><button id="openDelete" class="btn btn-danger" type="button" data-i18n="deleteMyAccount">Excluir minha conta</button></div>
       </section>
-      <p class="footer"><strong>GaexID</strong> · v6.0.1 · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração. Cacau+ está em modo simulado.</span></p>
+      <p class="footer"><strong>GaexID</strong> · v6.0.2 · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração. Cacau+ está em modo simulado.</span></p>
     </div>
   </div>
 </main>
@@ -441,7 +461,7 @@ function returnToCallingSite() {
   gaexReturnStarted = true;
   window.location.replace(gaexReturnTo);
 }
-let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, selectedPlan = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null;
+let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, selectedPlan = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null, oauthConnectionsLoadedUid = null;
 const languages = ["pt-BR", "en-US", "es-ES"];
 const text = {
   "pt-BR": {
@@ -529,9 +549,11 @@ $("oauthApprove").addEventListener("click",approveOAuthRequest);
 $("oauthDeny").addEventListener("click",()=>oauthReturnWithError("access_denied"));
 
 function oauthApiConfigured(){return OAUTH_API_BASE.startsWith("https://")&&!OAUTH_API_BASE.includes("COLE-AQUI");}
-async function loadOAuthConnections(){
+async function loadOAuthConnections(force=false){
   const list=$("oauthConnectionsList"),noticeEl=$("oauthConnectionsNotice");
   if(!list||!currentUser||!profileReady)return;
+  const uid=currentUser.uid;
+  if(!force&&oauthConnectionsLoadedUid===uid)return;
   if(!oauthApiConfigured()){list.textContent="Configure a URL do Worker para carregar os aplicativos conectados.";return;}
   list.textContent="Carregando conexões...";clearNotice(noticeEl);
   try{
@@ -541,7 +563,7 @@ async function loadOAuthConnections(){
     if(!response.ok)throw new Error(data.error_description||data.error||"Não foi possível carregar as conexões.");
     const active=(data.connections||[]).filter(item=>item.active);
     list.replaceChildren();
-    if(!active.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum aplicativo conectado à sua GaexID.";list.append(empty);return;}
+    if(!active.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Nenhum aplicativo conectado à sua GaexID.";list.append(empty);oauthConnectionsLoadedUid=uid;return;}
     for(const item of active){
       const row=document.createElement("div");row.className="activity-item";
       const icon=document.createElement("div");icon.className="activity-icon";icon.textContent="↗";
@@ -553,7 +575,8 @@ async function loadOAuthConnections(){
       button.addEventListener("click",()=>revokeOAuthConnection(item.client_id,button));
       row.append(icon,copy,button);list.append(row);
     }
-  }catch(error){list.textContent="Não foi possível carregar os aplicativos conectados.";notice(noticeEl,error.message||"Falha ao carregar conexões.","error");}
+    oauthConnectionsLoadedUid=uid;
+  }catch(error){oauthConnectionsLoadedUid=null;list.textContent="Não foi possível carregar os aplicativos conectados.";notice(noticeEl,error.message||"Falha ao carregar conexões.","error");}
 }
 async function revokeOAuthConnection(clientId,button){
   if(!currentUser||!clientId)return;
@@ -570,11 +593,11 @@ async function revokeOAuthConnection(clientId,button){
       if(connectionSnap.exists())await updateDoc(connectionRef,{status:"revoked",updatedAt:serverTimestamp(),revokedAt:serverTimestamp()});
     }
     notice($("oauthConnectionsNotice"),"Aplicativo desconectado. Os tokens existentes foram revogados.","success");
-    await loadOAuthConnections();
+    await loadOAuthConnections(true);
   }catch(error){notice($("oauthConnectionsNotice"),error.message||"Falha ao desconectar.","error");}
   finally{busy(button,false);}
 }
-$("refreshOAuthConnections").addEventListener("click",loadOAuthConnections);
+$("refreshOAuthConnections").addEventListener("click",()=>loadOAuthConnections(true));
 function notice(el,msg,type="info"){el.textContent=msg;el.className=`notice show ${type}`;}
 function clearNotice(el){el.textContent="";el.className="notice";}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3500);}
@@ -676,8 +699,27 @@ function renderProfile(){if(!profile||!currentUser)return;const name=profile.dis
 function planLabel(plan){return plan==="lifetime"?t("planLifetime"):plan==="monthly"?t("planMonthly"):"Cacau+";}
 async function refreshActivity(){if(!currentUser)return;const list=$("activityList");list.innerHTML=`<div class="empty">${t("loading")}</div>`;try{const q=query(collection(db,"users",currentUser.uid,"activity"),orderBy("createdAt","desc"),limit(40));const snap=await getDocs(q);if(snap.empty){list.innerHTML=`<div class="empty">${t("noActivity")}</div>`;return;}const icons={account_created:"✦",login:"↗",google:"G",google_linked:"G",profile:"◉",photo:"▧",username:"@",password:"⌑",email:"✉",cacau:"✧",logout:"↙",friend_request:"＋",friend_accepted:"◎",follow:"⇢",unfollow:"↶"};list.innerHTML="";snap.forEach(docSnap=>{const d=docSnap.data();const item=document.createElement("article");item.className="activity-item";const icon=document.createElement("div");icon.className="activity-icon";icon.textContent=icons[d.type]||"•";const body=document.createElement("div");const title=document.createElement("div");title.className="activity-title";title.textContent=d.title||t("activityProfile");const detail=document.createElement("div");detail.className="activity-detail";detail.textContent=d.detail||"";body.append(title,detail);const date=document.createElement("div");date.className="activity-date";date.textContent=formatDate(d.createdAt);item.append(icon,body,date);list.append(item);});}catch(error){list.textContent=friendly(error);}}
 function profileCacheKey(user){return `gaexid.profile.v601.${user.uid}`;}
-function readProfileCache(user){try{const raw=localStorage.getItem(profileCacheKey(user));if(!raw)return null;const value=JSON.parse(raw);return value&&value.uid===user.uid?value:null;}catch{return null;}}
-function saveProfileCache(user,value){try{const safe={...value,uid:user.uid,createdAt:value.createdAt?.toDate?.().toISOString?.()||value.createdAt||null,cacauPlusUpdatedAt:value.cacauPlusUpdatedAt?.toDate?.().toISOString?.()||value.cacauPlusUpdatedAt||null};localStorage.setItem(profileCacheKey(user),JSON.stringify(safe));}catch(error){console.warn("Profile cache was not saved:",error);}}
+function isEmbeddedImage(value){return typeof value==="string"&&/^data:image\//i.test(value);}
+function readProfileCache(user){
+  try{
+    const raw=localStorage.getItem(profileCacheKey(user));if(!raw)return null;
+    const value=JSON.parse(raw);if(!value||value.uid!==user.uid)return null;
+    let changed=false;
+    // Imagens Base64 ficam no Firestore; não duplicamos centenas de KB no localStorage.
+    if(isEmbeddedImage(value.photoURL)){value.photoURL="";changed=true;}
+    if(isEmbeddedImage(value.bannerURL)){value.bannerURL="";changed=true;}
+    if(changed)localStorage.setItem(profileCacheKey(user),JSON.stringify(value));
+    return value;
+  }catch{return null;}
+}
+function saveProfileCache(user,value){
+  try{
+    const safe={...value,uid:user.uid,createdAt:value.createdAt?.toDate?.().toISOString?.()||value.createdAt||null,cacauPlusUpdatedAt:value.cacauPlusUpdatedAt?.toDate?.().toISOString?.()||value.cacauPlusUpdatedAt||null};
+    if(isEmbeddedImage(safe.photoURL))safe.photoURL="";
+    if(isEmbeddedImage(safe.bannerURL))safe.bannerURL="";
+    localStorage.setItem(profileCacheKey(user),JSON.stringify(safe));
+  }catch(error){console.warn("Profile cache was not saved:",error);}
+}
 function optimisticProfile(user){return {uid:user.uid,email:user.email||"",displayName:user.displayName||user.email?.split("@")[0]||"GaexID User",username:null,photoURL:user.photoURL||"",createdAt:new Date().toISOString(),theme:localStorage.getItem("gaexid.theme")||"dark",language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null,bio:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true};}
 function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","resetCacau","themeSelect","settingsLanguage","reduceMotion","connectGoogle","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames","bannerInput","removeBanner","accentColor","websiteURL"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle());});document.querySelectorAll("[data-plan]").forEach(el=>el.disabled=!profileReady);}
 async function enterApp(user,activityType=null){
@@ -711,8 +753,12 @@ async function enterApp(user,activityType=null){
     profile=fresh;setProfileReady(true);enteredUid=user.uid;
     applyTheme(profile.theme||"dark",false);applyLanguage(profile.language||lang,false);applyMotion(profile.reduceMotion,false);
     renderProfile();
-    void refreshActivity();
-    void syncAimBiteConnection();
+    // Atividade só consulta o Firestore quando a aba é aberta pelo usuário.
+    // A sincronização pública do AimBite não bloqueia a abertura do painel.
+    const connectedUid=user.uid;
+    scheduleIdleTask(()=>{
+      if(currentUser?.uid===connectedUid&&profileReady)void syncAimBiteConnection();
+    });
     if(!profile.username){toast(t("usernameHelpAvailable"));showPage("profile");}
     returnToCallingSite();
   }catch(error){
@@ -908,14 +954,20 @@ async function refreshFriendRequests(){
     }
   }catch(error){console.error("Friend requests:",error);list.replaceChildren(socialEmpty(friendly(error)));}
 }
+function scheduleIdleTask(callback,timeout=2600){
+  if(typeof window.requestIdleCallback==="function")window.requestIdleCallback(callback,{timeout});
+  else window.setTimeout(callback,900);
+}
 async function syncAimBiteConnection(){
   if(!currentUser||!profileReady)return;
-  const saveRef=doc(db,"users",currentUser.uid,"gameSaves","aimbite"),publicGameRef=doc(db,"publicProfiles",currentUser.uid,"games","aimbite");
+  const uid=currentUser.uid;
+  const saveRef=doc(db,"users",uid,"gameSaves","aimbite"),publicGameRef=doc(db,"publicProfiles",uid,"games","aimbite");
   try{
-    const save=await getDoc(saveRef),existing=await getDoc(publicGameRef);
-    if(save.exists()){
-      await setDoc(publicGameRef,{gameId:"aimbite",name:"AimBite",connectedAt:existing.exists()?existing.data().connectedAt:serverTimestamp(),updatedAt:serverTimestamp()});
-    }else if(existing.exists())await deleteDoc(publicGameRef);
+    const [save,existing]=await Promise.all([getDoc(saveRef),getDoc(publicGameRef)]);
+    // Só grava quando o estado público realmente precisa mudar.
+    if(save.exists()&&!existing.exists()){
+      await setDoc(publicGameRef,{gameId:"aimbite",name:"AimBite",connectedAt:serverTimestamp(),updatedAt:serverTimestamp()});
+    }else if(!save.exists()&&existing.exists())await deleteDoc(publicGameRef);
   }catch(error){console.warn("AimBite public connection sync:",error);}
 }
 async function deleteSocialData(){
@@ -1003,8 +1055,49 @@ $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const butt
 $("googleLogin").addEventListener("click",async()=>{const button=$("googleLogin");busy(button,true);try{const cred=await signInWithPopup(auth,googleProvider);const existingProfile=await getDoc(doc(db,"users",cred.user.uid));const linked=(cred.user.providerData||[]).some(p=>p.providerId==="google.com");if(!existingProfile.exists()||!linked){await signOut(auth);currentUser=null;authNotice("Esta conta Google não está vinculada a uma conta GaexID existente. Crie uma GaexID com e-mail e senha e conecte o Google em Segurança.","error");return;}currentUser=cred.user;await enterApp(cred.user,"google");}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("loginEmail").value.trim();if(!email){authNotice("Digite seu e-mail no campo acima para receber o link.","info");return;}try{await sendPasswordResetEmail(auth,email,actionCodeSettings);authNotice(t("passwordResetSent"),"success");}catch(error){authNotice(friendly(error),"error");}});
 
-async function compressPhoto(file){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error(t("choosePhoto"));if(file.size>5*1024*1024)throw new Error(t("photoTooLarge"));const bitmap=await createImageBitmap(file);const size=420,scale=Math.min(1,size/Math.max(bitmap.width,bitmap.height));const w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,w,h);bitmap.close?.();let quality=.82,result=canvas.toDataURL("image/jpeg",quality);while(result.length>220000&&quality>.48){quality-=.08;result=canvas.toDataURL("image/jpeg",quality);}if(result.length>240000)throw new Error(t("photoTooLarge"));return result;}
-async function compressBanner(file){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("Escolha uma imagem JPG, PNG ou WebP.");if(file.size>5*1024*1024)throw new Error("A imagem não pode passar de 5 MB.");const bitmap=await createImageBitmap(file);const maxW=1200,maxH=380,scale=Math.min(1,maxW/bitmap.width,maxH/bitmap.height);const w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(bitmap,0,0,w,h);bitmap.close?.();let q=.78,out=canvas.toDataURL("image/jpeg",q);while(out.length>190000&&q>.42){q-=.08;out=canvas.toDataURL("image/jpeg",q);}if(out.length>210000)throw new Error("Banner muito grande após compactação.");return out;}
+function encodeJpegUnderLimit(sourceCanvas,maxChars,startQuality=.76,minSide=64){
+  let canvas=sourceCanvas,quality=startQuality;
+  for(let attempt=0;attempt<18;attempt++){
+    const result=canvas.toDataURL("image/jpeg",quality);
+    if(result.length<=maxChars)return result;
+    if(quality>.49){quality=Math.max(.49,quality-.07);continue;}
+    const width=Math.max(1,Math.round(canvas.width*.84));
+    const height=Math.max(1,Math.round(canvas.height*.84));
+    if(Math.min(width,height)<minSide)break;
+    const smaller=document.createElement("canvas");smaller.width=width;smaller.height=height;
+    const context=smaller.getContext("2d");
+    if(!context)break;
+    context.drawImage(canvas,0,0,width,height);
+    canvas=smaller;quality=startQuality;
+  }
+  throw new Error("Não foi possível compactar a imagem o suficiente. Escolha outra imagem.");
+}
+async function compressPhoto(file){
+  if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error(t("choosePhoto"));
+  if(file.size>5*1024*1024)throw new Error(t("photoTooLarge"));
+  const bitmap=await createImageBitmap(file);
+  try{
+    const size=256,scale=Math.min(1,size/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const context=canvas.getContext("2d");if(!context)throw new Error("Não foi possível processar a foto.");
+    context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    // Limite de 40 mil caracteres (aprox. 30 KB), evitando perfis enormes no Firestore.
+    return encodeJpegUnderLimit(canvas,40000,.76,96);
+  }finally{bitmap.close?.();}
+}
+async function compressBanner(file){
+  if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("Escolha uma imagem JPG, PNG ou WebP.");
+  if(file.size>5*1024*1024)throw new Error("A imagem não pode passar de 5 MB.");
+  const bitmap=await createImageBitmap(file);
+  try{
+    const maxW=1100,maxH=350,scale=Math.min(1,maxW/bitmap.width,maxH/bitmap.height);
+    const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const context=canvas.getContext("2d");if(!context)throw new Error("Não foi possível processar o banner.");
+    context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    // Limite de 110 mil caracteres (aprox. 82 KB), mantendo banners legados compatíveis.
+    return encodeJpegUnderLimit(canvas,110000,.74,64);
+  }finally{bitmap.close?.();}
+}
 $("bannerInput").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{selectedBanner=await compressBanner(file);$("bannerPreview").style.backgroundImage=`url("${selectedBanner}")`;toast("Banner atualizado. Salve o perfil para confirmar.");}catch(error){notice($("profileNotice"),error.message,"error");}finally{e.target.value="";}});
 $("removeBanner").addEventListener("click",()=>{selectedBanner="";$("bannerPreview").style.backgroundImage="";toast("Banner removido. Salve o perfil para confirmar.");});
 $("photoInput").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{selectedPhoto=await compressPhoto(file);setAvatar($("profileAvatar"),profile?.displayName,currentUser?.email,selectedPhoto);toast(t("photoSaved"));}catch(error){notice($("profileNotice"),error.message||friendly(error),"error");}finally{e.target.value="";}});
@@ -1173,7 +1266,9 @@ $("forcedPasswordSignOut").addEventListener("click",async()=>{await signOut(auth
 
 onAuthStateChanged(auth,user=>{
   if(registrationFlowActive)return;
+  const previousUid=currentUser?.uid||null;
   currentUser=user;
+  if(previousUid!==(user?.uid||null))oauthConnectionsLoadedUid=null;
   if(!user){profile=null;profileReady=false;enteringUid=null;enteredUid=null;if(initialProfileHandle&&!oauthRequest.active){showView("publicProfile");void loadPublicProfileByUsername(initialProfileHandle,"publicProfileContent");}else{showView("auth");if(oauthRequest.active){authNotice("Entre no GaexID para revisar a solicitação de conexão do Pré-Registros GAEX.","info");}}return;}
   void (async()=>{
     const googleLinked=(user.providerData||[]).some(p=>p.providerId==="google.com");
