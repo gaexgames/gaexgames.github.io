@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <meta name="description" content="GaexID — sua identidade digital.">
-<title>GaexID — v0.6.0 CONTROL + OAuth</title>
+<title>GaexID — v6.0.1</title>
 <style>
 :root{color-scheme:dark;--bg:#08090b;--surface:#111318;--surface2:#171a20;--surface3:#1d2129;--line:#292e38;--line2:#343b47;--text:#f5f7fa;--muted:#9aa2af;--soft:#737c89;--accent:#f3f5f8;--accentText:#08090b;--good:#9ce6b1;--bad:#ff9d9d;--warn:#f3d38c;--shadow:0 28px 90px #0008;--radius:21px;--ease:cubic-bezier(.2,.75,.25,1)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf2;--line:#e0e4ea;--line2:#cfd5de;--text:#141820;--muted:#626d7c;--soft:#858e9a;--accent:#171b22;--accentText:#fff;--good:#18753a;--bad:#b42323;--warn:#8b5c00;--shadow:0 22px 70px #1a263014}
@@ -62,7 +62,7 @@ main{width:min(100% - 36px,1240px);margin:34px auto 70px}.auth-main{max-width:48
 .social-link{color:var(--muted);font-size:10px;overflow-wrap:anywhere}
 @media(max-width:680px){.social-layout{grid-template-columns:1fr}.social-profile-head{align-items:flex-start}.social-avatar{width:64px;height:64px}.social-stats{gap:6px}.social-stat{padding:10px 5px}.social-request{align-items:flex-start;flex-wrap:wrap}.social-request-actions{width:100%;justify-content:flex-start}}
 
-/* GAEXID v0.6.0 — CONTROL UI refresh */
+/* GAEXID v6.0.1 — cadastro direto, política 1.1.0 e migração de senhas */
 :root{--bg:#f3f5f8;--surface:#fff;--surface2:#f7f8fa;--surface3:#edf0f4;--line:#e2e6ec;--line2:#cbd2dc;--text:#171a20;--muted:#606a78;--soft:#87909d;--accent:#14171c;--accentText:#fff;--good:#197344;--bad:#bd3131;--warn:#8c5c0a;--shadow:0 18px 55px #1b27330d;--radius:18px}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#101216;--surface:#171a20;--surface2:#1c2028;--surface3:#242a34;--line:#2d333e;--line2:#3a4350;--text:#f5f6f8;--muted:#b2bac5;--soft:#8993a1;--accent:#f4f6f8;--accentText:#111318;--good:#89dba7;--bad:#ffaaaa;--warn:#efd18d;--shadow:0 22px 70px #0005}
 body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em}
@@ -140,13 +140,13 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
       <button id="googleLogin" class="btn btn-secondary btn-block" type="button"><svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.72 7.18l7.2 5.58c4.2-3.88 6.6-9.6 6.6-17.23z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.89-5.78l-7.2-5.58c-2 1.35-4.55 2.16-8.69 2.16-6.26 0-11.57-4.22-13.46-9.91l-8.04 6.2C6.48 42.62 14.6 48 24 48z"/><path fill="#FBBC05" d="M10.54 28.89A14.5 14.5 0 0 1 9.75 24c0-1.7.29-3.34.79-4.89l-8.04-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.98-5.89z"/></svg><span data-i18n="google">Continuar com Google</span></button>
     </div>
     <div id="registerPanel">
-      <h2 class="form-title" data-i18n="createTitle">Crie sua GaexID</h2><p class="form-sub" data-i18n="createSub">Leva só um instante. Você precisará verificar seu e-mail.</p>
+      <h2 class="form-title" data-i18n="createTitle">Crie sua GaexID</h2><p class="form-sub" data-i18n="createSub">Leva só um instante. Não é necessário verificar o e-mail para ativar a conta.</p>
       <form id="registerForm">
         <label class="field"><span class="label" data-i18n="displayName">Nome de exibição</span><input id="registerName" class="input" type="text" maxlength="50" autocomplete="name" required placeholder="Como quer ser chamado?"></label>
         <label class="field"><span class="label" data-i18n="registerUsernameLabel">Username global (@)</span><input id="registerUsername" class="input" type="text" minlength="3" maxlength="21" autocapitalize="none" autocomplete="username" spellcheck="false" required placeholder="seu_username"><div id="registerUsernameStatus" class="availability" aria-live="polite"></div><div class="field-help" data-i18n="registerUsernameHelp">Esse @ será único e ficará vinculado à sua conta. Você não poderá escolhê-lo no login.</div></label>
         <label class="field"><span class="label" data-i18n="email">E-mail</span><input id="registerEmail" class="input" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
-        <label class="field"><span class="label" data-i18n="password">Senha</span><div class="password-wrap"><input id="registerPassword" class="input" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo de 6 caracteres"><button class="pass-toggle" type="button" data-toggle="registerPassword" data-i18n="show">Mostrar</button></div></label>
-        <label class="legal-inline"><input id="legalAccept" type="checkbox" required><span>Li e aceito os <a href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener">Termos de Uso da GAEX</a> e a <a href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener">Política de Privacidade da GAEX</a>. Os documentos abrem em outra aba.</span></label>
+        <label class="field"><span class="label" data-i18n="password">Senha</span><div class="password-wrap"><input id="registerPassword" class="input" type="password" autocomplete="new-password" required minlength="8" placeholder="8+ caracteres, maiúscula, minúscula e símbolo"><button class="pass-toggle" type="button" data-toggle="registerPassword" data-i18n="show">Mostrar</button></div></label>
+        <label class="legal-inline"><input id="legalAccept" type="checkbox" required><span>Li e aceito os <a href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener">Termos de Uso da GAEX</a> e a <a href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener">Política de Privacidade da GAEX</a>, ambos na versão 1.1.0. Os documentos abrem em outra aba.</span></label>
         <button id="registerSubmit" class="btn btn-primary btn-block" type="submit" data-i18n="createAccount">Criar conta</button>
       </form>
       <p class="auth-foot" data-i18n="registerGoogleLater">Depois de criar sua conta com e-mail e senha, você poderá conectar o Google em Segurança.</p>
@@ -155,26 +155,34 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
   </section>
 </main>
 
-<main id="verifyMain" hidden>
-  <section class="card verify-card">
-    <div class="verify-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6.5 12 13l9-6.5M5 4h14a2 2 0 0 1 2 2v12H3V6a2 2 0 0 1 2-2Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></div>
-    <h1 data-i18n="verifyTitle">Confirme seu e-mail</h1><p data-i18n="verifySub">Enviamos um link de verificação. Abra seu e-mail e confirme o endereço para liberar sua conta.</p>
-    <span id="verifyEmail" class="verify-email"></span><div id="verifyNotice" class="notice" role="status" aria-live="polite"></div>
-    <div class="stack"><button id="checkVerified" class="btn btn-primary btn-block" type="button" data-i18n="checkVerified">Já verifiquei meu e-mail</button><button id="resendVerify" class="btn btn-secondary btn-block" type="button" data-i18n="resend">Reenviar link</button><button id="verifyEditUsername" class="btn btn-quiet btn-block" type="button" data-i18n="verifyEditUsername">Alterar username</button><button id="verifySignOut" class="btn btn-quiet btn-block" type="button" data-i18n="differentAccount">Entrar com outra conta</button></div>
-    <p class="tiny-note" data-i18n="verifyHint">Depois de confirmar, volte aqui e toque no primeiro botão.</p>
-  </section>
-</main>
 
 <main id="legalGateMain" hidden>
   <section class="panel">
     <span class="pill">GAEX · DOCUMENTOS ATUALIZADOS</span>
     <h1 style="font-size:clamp(27px,5vw,38px);letter-spacing:-1.4px;margin:16px 0 8px">Antes de continuar</h1>
-    <p style="color:var(--muted);font-size:13px;line-height:1.7">Os documentos gerais da GAEX foram atualizados. Leia os textos completos e confirme sua aceitação para continuar usando o GaexID.</p>
+    <p style="color:var(--muted);font-size:13px;line-height:1.7">Os documentos gerais da GAEX foram atualizados para a versão 1.1.0. Leia os textos completos e confirme sua aceitação para continuar usando o GaexID.</p>
     <div class="panel-grid" style="margin-top:20px"><a class="btn btn-secondary" href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener">Ler Termos de Uso ↗</a><a class="btn btn-secondary" href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener">Ler Política de Privacidade ↗</a></div>
-    <label class="legal-gate-check"><input id="legalGateAccept" type="checkbox"><span>Confirmo que li e aceito os Termos de Uso e a Política de Privacidade da GAEX, versão 1.0.0.</span></label>
+    <label class="legal-gate-check"><input id="legalGateAccept" type="checkbox"><span>Confirmo que li e aceito os Termos de Uso e a Política de Privacidade da GAEX, versão 1.1.0.</span></label>
     <div id="legalGateNotice" class="notice" role="status" aria-live="polite"></div>
     <button id="legalGateContinue" class="btn btn-primary btn-block" type="button" disabled>ACEITAR E CONTINUAR</button>
     <button id="legalGateSignOut" class="btn btn-quiet btn-block" type="button" style="margin-top:8px">Sair da conta</button>
+  </section>
+</main>
+
+<main id="passwordGateMain" hidden>
+  <section class="card verify-card" style="max-width:500px;text-align:left">
+    <span class="pill">GAEX · SEGURANÇA DA CONTA</span>
+    <h1 style="margin-top:16px">Atualização obrigatória de senha</h1>
+    <p>Para continuar usando o GaexID, atualize sua senha para o novo padrão de segurança. Essa alteração será solicitada uma vez nesta conta.</p>
+    <form id="forcedPasswordForm" style="margin-top:20px">
+      <label id="forcedCurrentPasswordField" class="field"><span class="label">Senha atual</span><input id="forcedCurrentPassword" class="input" type="password" autocomplete="current-password"></label>
+      <label class="field"><span class="label">Nova senha</span><input id="forcedNewPassword" class="input" type="password" minlength="8" autocomplete="new-password" required placeholder="Digite sua nova senha"></label>
+      <label class="field"><span class="label">Confirmar nova senha</span><input id="forcedConfirmPassword" class="input" type="password" minlength="8" autocomplete="new-password" required placeholder="Repita a nova senha"></label>
+      <p class="field-help">Mínimo de 8 caracteres, pelo menos uma letra maiúscula, uma minúscula e um caractere especial.</p>
+      <div id="forcedPasswordNotice" class="notice" role="status" aria-live="polite"></div>
+      <button id="forcedPasswordSubmit" class="btn btn-primary btn-block" type="submit">ATUALIZAR SENHA E CONTINUAR</button>
+    </form>
+    <button id="forcedPasswordSignOut" class="btn btn-quiet btn-block" type="button" style="margin-top:8px">Sair da conta</button>
   </section>
 </main>
 
@@ -192,7 +200,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
 
     <div class="content">
       <section id="page-overview" class="page active">
-        <div class="page-heading"><div><h1 data-i18n="overview">Visão geral</h1><p data-i18n="overviewSub">Um resumo rápido da sua conta GaexID.</p></div><span id="verifiedBadge" class="pill"><i></i><span data-i18n="verified">E-mail verificado</span></span></div>
+        <div class="page-heading"><div><h1 data-i18n="overview">Visão geral</h1><p data-i18n="overviewSub">Um resumo rápido da sua conta GaexID.</p></div><span id="verifiedBadge" class="pill"><i></i><span data-i18n="verified">Conta autenticada</span></span></div>
         <div class="hero"><div class="hero-inner"><span class="pill"><i></i><span data-i18n="accountActive">CONTA ATIVA</span></span><h2><span data-i18n="hello">Olá,</span> <span id="heroName">Gabriel</span>.</h2><p data-i18n="heroCopy">Sua identidade digital está pronta. Gerencie seu perfil, preferências e benefícios em um só lugar.</p><div class="hero-actions"><button class="btn btn-primary" type="button" data-goto="profile" data-i18n="editProfile">Editar perfil</button><button class="btn btn-secondary" type="button" data-goto="cacau" data-i18n="viewCacau">Ver Cacau+</button></div></div></div>
         <div class="stats"><article class="stat"><div class="stat-label" data-i18n="usernameLabel">Username global</div><div id="overviewUsername" class="stat-value">@—</div><div class="stat-help" data-i18n="uniqueHandle">Identificador único da sua conta</div></article><article class="stat"><div class="stat-label" data-i18n="membership">Cacau+</div><div id="overviewCacau" class="stat-value">—</div><div id="overviewCacauHelp" class="stat-help">—</div></article><article class="stat"><div class="stat-label" data-i18n="memberSince">Conta criada</div><div id="overviewCreated" class="stat-value">—</div><div class="stat-help" data-i18n="gaexIdAccount">Sua conta GaexID</div></article></div>
         <div class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="quickAccess">Acesso rápido</h2><p data-i18n="quickAccessSub">Atalhos para gerenciar sua identidade.</p></div></div><div class="panel-grid"><button class="btn btn-secondary" type="button" data-goto="profile" data-i18n="updateProfile">Atualizar perfil</button><button class="btn btn-secondary" type="button" data-goto="activity" data-i18n="viewActivity">Ver atividade recente</button></div></div>
@@ -272,17 +280,17 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
       </section>
 
       <section id="page-security" class="page">
-        <div class="page-heading"><div><h1 data-i18n="security">Segurança</h1><p data-i18n="securitySub">Gerencie o acesso e proteja sua conta.</p></div><span class="pill"><i></i><span data-i18n="verified">E-mail verificado</span></span></div>
+        <div class="page-heading"><div><h1 data-i18n="security">Segurança</h1><p data-i18n="securitySub">Gerencie o acesso e proteja sua conta.</p></div><span class="pill"><i></i><span data-i18n="verified">Conta autenticada</span></span></div>
         <div class="panel provider-panel" style="margin-bottom:13px"><div class="provider-row"><div class="provider-icon"><svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.72 7.18l7.2 5.58c4.2-3.88 6.6-9.6 6.6-17.23z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.89-5.78l-7.2-5.58c-2 1.35-4.55 2.16-8.69 2.16-6.26 0-11.57-4.22-13.46-9.91l-8.04 6.2C6.48 42.62 14.6 48 24 48z"/><path fill="#FBBC05" d="M10.54 28.89A14.5 14.5 0 0 1 9.75 24c0-1.7.29-3.34.79-4.89l-8.04-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.98-5.89z"/></svg></div><div class="provider-copy"><h2 data-i18n="googleConnectTitle">Conectar conta Google</h2><p data-i18n="googleConnectSub">Vincule o Google à sua conta atual para entrar por qualquer um dos dois métodos.</p><span id="googleConnectionState" class="provider-state">Nenhuma conta Google vinculada</span></div><button id="connectGoogle" class="btn btn-secondary" type="button" data-i18n="googleConnect">Conectar com Google</button></div><div id="googleConnectNotice" class="notice" style="margin-top:12px" role="status" aria-live="polite"></div></div>
         <div class="panel" style="margin-bottom:13px"><div class="panel-head"><div><h2>Aplicativos conectados</h2><p>Revise e desconecte sites e serviços que receberam acesso à sua GaexID.</p></div><button id="refreshOAuthConnections" class="btn btn-secondary btn-small" type="button">Atualizar</button></div><div id="oauthConnectionsNotice" class="notice" role="status" aria-live="polite"></div><div id="oauthConnectionsList"><div class="empty">Abra Segurança para carregar suas conexões.</div></div></div>
         <div class="security-grid">
-          <div class="panel"><div class="panel-head"><div><h2 data-i18n="changePassword">Alterar senha</h2><p data-i18n="passwordChangeHelp">Confirme sua senha atual para definir uma nova.</p></div></div><form id="passwordForm"><label class="field"><span class="label" data-i18n="currentPassword">Senha atual</span><input id="currentPassword" class="input" type="password" autocomplete="current-password" required></label><label class="field"><span class="label" data-i18n="newPassword">Nova senha</span><input id="newPassword" class="input" type="password" minlength="6" autocomplete="new-password" required></label><button id="changePasswordButton" class="btn btn-primary btn-block" type="submit" data-i18n="updatePassword">Atualizar senha</button><p id="passwordProviderNote" class="field-help"></p></form><div id="passwordNotice" class="notice" style="margin-top:12px"></div></div>
+          <div class="panel"><div class="panel-head"><div><h2 data-i18n="changePassword">Alterar senha</h2><p data-i18n="passwordChangeHelp">Confirme sua senha atual para definir uma nova.</p></div></div><form id="passwordForm"><label class="field"><span class="label" data-i18n="currentPassword">Senha atual</span><input id="currentPassword" class="input" type="password" autocomplete="current-password" required></label><label class="field"><span class="label" data-i18n="newPassword">Nova senha</span><input id="newPassword" class="input" type="password" minlength="8" autocomplete="new-password" required></label><button id="changePasswordButton" class="btn btn-primary btn-block" type="submit" data-i18n="updatePassword">Atualizar senha</button><p id="passwordProviderNote" class="field-help"></p></form><div id="passwordNotice" class="notice" style="margin-top:12px"></div></div>
           <div class="panel"><div class="panel-head"><div><h2 data-i18n="changeEmail">Alterar e-mail</h2><p data-i18n="emailChangeHelp">Um link de confirmação será enviado ao novo endereço.</p></div></div><form id="emailForm"><label class="field"><span class="label" data-i18n="newEmail">Novo e-mail</span><input id="newEmail" class="input" type="email" autocomplete="email" required></label><label class="field"><span class="label" data-i18n="confirmPassword">Senha atual (se aplicável)</span><input id="emailCurrentPassword" class="input" type="password" autocomplete="current-password"></label><button id="changeEmailButton" class="btn btn-primary btn-block" type="submit" data-i18n="sendConfirmation">Enviar confirmação</button></form><div id="emailNotice" class="notice" style="margin-top:12px"></div></div>
         </div>
         <div class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="session">Sessão atual</h2><p data-i18n="sessionHelp">Encerre a sessão neste navegador.</p></div></div><div id="securityEmail" style="margin-bottom:13px;color:var(--muted);font-size:11px;overflow-wrap:anywhere">—</div><button id="securitySignOut" class="btn btn-secondary" type="button" data-i18n="signOut">Sair da conta</button></div>
         <div class="panel danger" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="deleteAccount">Excluir conta</h2><p data-i18n="deleteWarning">Esta ação é permanente e não pode ser desfeita.</p></div></div><p data-i18n="deleteExplain">A exclusão remove seu usuário do Firebase Authentication, seu perfil, seu username reservado e o histórico criado por este protótipo.</p><button id="openDelete" class="btn btn-danger" type="button" data-i18n="deleteMyAccount">Excluir minha conta</button></div>
       </section>
-      <p class="footer"><strong>GaexID</strong> · v0.6.0 CONTROL · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração. Cacau+ está em modo simulado.</span></p>
+      <p class="footer"><strong>GaexID</strong> · v6.0.1 · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração. Cacau+ está em modo simulado.</span></p>
     </div>
   </div>
 </main>
@@ -335,8 +343,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebas
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
 import {
   getAuth, GoogleAuthProvider, EmailAuthProvider, createUserWithEmailAndPassword,
-  signInWithEmailAndPassword, signInWithPopup, linkWithPopup, sendEmailVerification,
-  sendPasswordResetEmail, reload, getIdToken, updateProfile, updatePassword,
+  signInWithEmailAndPassword, signInWithPopup, linkWithPopup, linkWithCredential, sendPasswordResetEmail,
+  getIdToken, updateProfile, updatePassword,
   verifyBeforeUpdateEmail, signOut, onAuthStateChanged, reauthenticateWithCredential,
   reauthenticateWithPopup, deleteUser
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -380,15 +388,6 @@ async function readOAuthRequest(){
   if(!active) return {active:false};
   const clientId = params.get("client_id") || (legacyMarker ? "gaex-preregistros-web" : "");
   let client = OAUTH_CLIENTS[clientId] || null;
-  if(clientId && OAUTH_API_BASE.startsWith("https://") && !OAUTH_API_BASE.includes("COLE-AQUI")){
-    try{
-      const response = await fetch(`${OAUTH_API_BASE.replace(/\/$/,"")}/v1/client-info?client_id=${encodeURIComponent(clientId)}`, {cache:"no-store"});
-      const info = await response.json().catch(()=>({}));
-      if(response.ok && info.client_id === clientId){
-        client = {name:info.name, origin:(info.redirect_uris||[]).map(uri=>{try{return new URL(uri).origin}catch{return ""}}).find(Boolean)||"Origem não identificada", redirectUris:info.redirect_uris||[], allowedScopes:info.scopes||[]};
-      }else if(!client){ client=null; }
-    }catch(error){ console.warn("GAEX OAuth client metadata:",error); }
-  }
   const redirectRaw = params.get("redirect_uri") || (legacyMarker && client ? client.redirectUris[0] : "");
   let redirectUri = null;
   try { redirectUri = redirectRaw ? new URL(redirectRaw).href : null; } catch {}
@@ -436,15 +435,15 @@ const gaexReturnTo = (() => {
 })();
 let gaexReturnStarted = false;
 function returnToCallingSite() {
-  if (!gaexReturnTo || gaexReturnStarted || !currentUser?.emailVerified || !profileReady) return;
+  if (!gaexReturnTo || gaexReturnStarted || !currentUser || !profileReady) return;
   gaexReturnStarted = true;
   window.location.replace(gaexReturnTo);
 }
-let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, selectedPlan = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, registrationPendingUser = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null;
+let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, selectedPlan = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null;
 const languages = ["pt-BR", "en-US", "es-ES"];
 const text = {
   "pt-BR": {
-    environment:"Ambiente de testes",identity:"IDENTIDADE DIGITAL",welcome:"Sua conta. Seu espaço.",welcomeSub:"Uma identidade para acessar e gerenciar sua experiência GaexID.",login:"Entrar",register:"Criar conta",loginTitle:"Bem-vindo de volta",loginSub:"Entre na sua conta para continuar.",email:"E-mail",password:"Senha",show:"Mostrar",hide:"Ocultar",forgot:"Esqueci minha senha",createTitle:"Crie sua GaexID",createSub:"Leva só um instante. Você precisará verificar seu e-mail.",displayName:"Nome de exibição",createAccount:"Criar conta",orContinue:"OU CONTINUE COM",google:"Continuar com Google",legal:"Ao continuar, você concorda em usar o GaexID de forma responsável.",verifyTitle:"Confirme seu e-mail",verifySub:"Enviamos um link de verificação. Abra seu e-mail e confirme o endereço para liberar sua conta.",checkVerified:"Já verifiquei meu e-mail",resend:"Reenviar link",differentAccount:"Entrar com outra conta",verifyHint:"Depois de confirmar, volte aqui e toque no primeiro botão.",overview:"Visão geral",profile:"Perfil",activity:"Atividade e notificações",cacauSub:"Gerencie seu plano e veja o estado atual da sua conta.",settings:"Preferências",security:"Segurança",workspace:"ESPAÇO PESSOAL",account:"CONTA",signOut:"Sair da conta",overviewSub:"Um resumo rápido da sua conta GaexID.",verified:"E-mail verificado",accountActive:"CONTA ATIVA",hello:"Olá,",heroCopy:"Sua identidade digital está pronta. Gerencie seu perfil, preferências e benefícios em um só lugar.",editProfile:"Editar perfil",viewCacau:"Ver Cacau+",usernameLabel:"Username global",uniqueHandle:"Identificador único da sua conta",membership:"Cacau+",memberSince:"Conta criada",gaexIdAccount:"Sua conta GaexID",quickAccess:"Acesso rápido",quickAccessSub:"Atalhos para gerenciar sua identidade.",updateProfile:"Atualizar perfil",viewActivity:"Ver atividade recente",profileSub:"Seu nome público e seu identificador exclusivo.",photoHint:"JPG, PNG ou WebP. A imagem será compactada antes de salvar.",changePhoto:"Alterar foto",removePhoto:"Remover",globalUsername:"Username global (@)",usernameRules:"3–20 caracteres: letras minúsculas, números e _. O username é único e não diferencia maiúsculas de minúsculas.",publicHandle:"Seu identificador:",saveChanges:"Salvar alterações",discard:"Descartar",accountIdentifier:"Identificador da conta",uidHelp:"UID interno do Firebase. Não é seu username público.",copy:"Copiar",activitySub:"Acompanhe as alterações recentes feitas na sua conta.",refresh:"Atualizar",recentEvents:"Eventos recentes",activityStored:"Histórico armazenado no seu perfil.",loading:"Carregando...",cacauActive:"Cacau+ está ativo nesta conta",simulated:"Simulado",resetSimulation:"Resetar simulação",monthlyPlan:"PLANO FLEXÍVEL",monthlyName:"Cacau+ Mensal",perMonth:"/ mês",monthlyDesc:"Uma demonstração de plano mensal.",benefitOne:"Benefícios Cacau+",benefitTwo:"Vinculado à sua GaexID",simulatedOnly:"Ativação simulada",testMonthly:"Testar plano mensal",lifetimePlan:"PAGAMENTO ÚNICO · DEMO",lifetimeName:"Cacau+ Vitalício",oneTime:"/ único",lifetimeDesc:"Uma demonstração de acesso vitalício.",testLifetime:"Testar plano vitalício",simulationWarningTitle:"Modo de simulação:",simulationWarning:"nenhum pagamento será realizado e nenhum PIX real será gerado. A ativação serve somente para testar a interface. Não use este campo como comprovante de uma compra verdadeira.",settingsSub:"Ajuste a aparência e o comportamento da interface.",appearance:"Aparência e idioma",appearanceSub:"Suas escolhas são sincronizadas com sua conta.",theme:"Tema",themeHelp:"Escolha entre aparência escura e clara.",dark:"Escuro",light:"Claro",language:"Idioma",languageHelp:"Português, inglês ou espanhol.",reduceMotion:"Reduzir animações",reduceMotionHelp:"Diminui transições e movimentos da interface.",securitySub:"Gerencie o acesso e proteja sua conta.",changePassword:"Alterar senha",passwordChangeHelp:"Confirme sua senha atual para definir uma nova.",currentPassword:"Senha atual",newPassword:"Nova senha",updatePassword:"Atualizar senha",changeEmail:"Alterar e-mail",emailChangeHelp:"Um link de confirmação será enviado ao novo endereço.",newEmail:"Novo e-mail",confirmPassword:"Senha atual (se aplicável)",sendConfirmation:"Enviar confirmação",session:"Sessão atual",sessionHelp:"Encerre a sessão neste navegador.",deleteAccount:"Excluir conta",deleteWarning:"Esta ação é permanente e não pode ser desfeita.",deleteExplain:"A exclusão remove seu usuário do Firebase Authentication, seu perfil, seu username reservado e o histórico criado por este protótipo.",deleteMyAccount:"Excluir minha conta",footerText:"Sua identidade digital.",testEnvironment:"Ambiente de demonstração. Cacau+ está em modo simulado.",activateCacau:"Simular ativação do Cacau+",pixSimulation:"PIX · SIMULAÇÃO",noPix:"Nenhum QR Code ou código PIX será criado. Esta etapa é apenas uma demonstração.",noPayment:"Nenhum pagamento será realizado. Ao continuar, seu perfil receberá uma marcação de teste.",cancel:"Cancelar",confirmSimulation:"Confirmar simulação",deleteConfirmTitle:"Excluir sua conta?",deleteConfirmSub:"Esta ação é permanente. Digite DELETE para confirmar e valide sua identidade.",typeDelete:"Digite DELETE para continuar",deletePermanently:"Excluir permanentemente",googleReauth:"O Google abrirá uma janela para confirmar sua identidade novamente.",usernameTaken:"Este username já está sendo usado.",usernameFree:"Username disponível!",usernameInvalid:"Use 3–20 caracteres: a-z, 0-9 ou _.",usernameSame:"Este já é seu username.",saved:"Alterações salvas.",photoSaved:"Foto atualizada.",photoRemoved:"Foto removida. Salve o perfil para confirmar.",choosePhoto:"Escolha uma imagem JPG, PNG ou WebP.",photoTooLarge:"A imagem não pode passar de 5 MB.",usernameChanged:"Username atualizado.",accountCreated:"Conta criada.",loginEvent:"Login realizado.",googleEvent:"Login com Google realizado.",profileEvent:"Perfil atualizado.",photoEvent:"Foto de perfil atualizada.",usernameEvent:"Username atualizado.",passwordEvent:"Senha alterada.",emailEvent:"Solicitação de alteração de e-mail.",cacauEvent:"Cacau+ ativado em modo de simulação.",cacauResetEvent:"Simulação do Cacau+ resetada.",sessionEvent:"Sessão encerrada.",dateUnknown:"Data indisponível",noActivity:"Ainda não há atividades registradas.",copySuccess:"UID copiado.",planMonthly:"Plano mensal",planLifetime:"Plano vitalício",cacauActivated:"Cacau+ ativado em modo de simulação. Nenhum pagamento foi feito.",cacauReset:"Simulação resetada.",resetFail:"Não foi possível resetar a simulação.",emailSent:"Link de verificação enviado.",verifyFirst:"Verifique seu e-mail antes de continuar.",emailNotVerified:"Seu e-mail ainda não foi verificado.",verifySuccess:"E-mail verificado! Sua conta está liberada.",passwordResetSent:"Link de recuperação enviado.",passwordProviderOnly:"Sua conta usa Google. Gerencie a senha na sua conta Google.",passwordChanged:"Senha atualizada com sucesso.",emailChangeSent:"Enviamos uma confirmação para o novo e-mail. A alteração só acontece após a confirmação.",reauthFailed:"Não foi possível confirmar sua identidade. Entre novamente e tente outra vez.",deletePhraseError:"Digite DELETE exatamente para confirmar.",deleteSuccess:"Conta excluída.",working:"Aguarde...",noAccount:"Não há uma conta ativa.",profileLoadError:"Não foi possível carregar seu perfil. Confira as regras do Firestore.",usernameHelpAvailable:"Username disponível para reserva.",emailVerifiedNeeded:"Verifique o e-mail antes de alterar o username.",usernameBadChars:"Username inválido. Use letras minúsculas, números e sublinhado.",activityAccountCreated:"Conta criada",activityLogin:"Login",activityGoogle:"Login com Google",activityProfile:"Perfil atualizado",activityPhoto:"Foto de perfil",activityUsername:"Username alterado",activityPassword:"Senha alterada",activityEmail:"E-mail",activityCacau:"Cacau+",activityLogout:"Sessão encerrada",emailSame:"Este já é seu e-mail atual.",themeSaved:"Tema atualizado.",languageSaved:"Idioma atualizado.",reducedOn:"Animações reduzidas.",reducedOff:"Animações habilitadas.",signedOut:"Você saiu da conta.",profileNoChanges:"Nenhuma alteração para salvar.",registerUsernameLabel:"Username global (@)",registerUsernameHelp:"Esse @ será único e ficará vinculado à sua conta. Você não poderá escolhê-lo no login.",registerUsernameChecking:"Verificando disponibilidade…",registerUsernameAvailable:"Username disponível!",registerUsernameTaken:"Esse username já está em uso. Escolha outro.",registerUsernameInvalid:"Use de 3 a 20 caracteres: letras minúsculas, números ou _.",registerGoogleLater:"Depois de criar sua conta com e-mail e senha, você poderá conectar o Google em Segurança.",googleConnectTitle:"Conectar conta Google",googleConnectSub:"Vincule o Google à sua conta atual para entrar por qualquer um dos dois métodos.",googleConnect:"Conectar com Google",googleConnected:"Google conectado",googleNotConnected:"Nenhuma conta Google vinculada",googleConnectSuccess:"Conta Google conectada com sucesso.",googleConnectAlready:"Sua conta já está conectada ao Google.",googleConnectError:"Não foi possível conectar o Google. Tente novamente.",verifyEditUsername:"Alterar username",syncing:"Sincronizando conta…",syncDelayed:"A conta abriu, mas a sincronização demorou. Confira sua conexão e atualize a página.",cacauIntro:"Escolha uma modalidade para testar a experiência Cacau+. Esta tela não realiza cobranças.",cacauDemoLabel:"AMBIENTE DE DEMONSTRAÇÃO",planValueLabel:"Valor demonstrativo",planNoCharge:"Sem cobrança",cacauBenefits:"O que está sendo testado",cacauBenefitProfile:"Ativação vinculada ao seu perfil GaexID",cacauBenefitStatus:"Estado do plano no painel",cacauBenefitHistory:"Registro da simulação no histórico",activePlanLabel:"Plano selecionado",activatedAtLabel:"Data da simulação",receiptLabel:"Referência de teste",simulationComplete:"Simulação concluída",simulationReference:"Referência",confirmPlan:"Confirmar plano demonstrativo",cacauResetConfirm:"A simulação Cacau+ foi desativada.",cacauDemoNote:"Os valores são apenas exemplos de interface. Nenhuma compra, assinatura ou transferência PIX acontece.",activityGoogleLinked:"Conta Google conectada"
+    environment:"Ambiente de testes",identity:"IDENTIDADE DIGITAL",welcome:"Sua conta. Seu espaço.",welcomeSub:"Uma identidade para acessar e gerenciar sua experiência GaexID.",login:"Entrar",register:"Criar conta",loginTitle:"Bem-vindo de volta",loginSub:"Entre na sua conta para continuar.",email:"E-mail",password:"Senha",show:"Mostrar",hide:"Ocultar",forgot:"Esqueci minha senha",createTitle:"Crie sua GaexID",createSub:"Leva só um instante. Sua conta fica ativa após o cadastro.",displayName:"Nome de exibição",createAccount:"Criar conta",orContinue:"OU CONTINUE COM",google:"Continuar com Google",legal:"Ao continuar, você concorda em usar o GaexID de forma responsável.",verifyTitle:"Confirme seu e-mail",verifySub:"Enviamos um link de verificação. Abra seu e-mail e confirme o endereço para liberar sua conta.",checkVerified:"Já verifiquei meu e-mail",resend:"Reenviar link",differentAccount:"Entrar com outra conta",verifyHint:"Depois de confirmar, volte aqui e toque no primeiro botão.",overview:"Visão geral",profile:"Perfil",activity:"Atividade e notificações",cacauSub:"Gerencie seu plano e veja o estado atual da sua conta.",settings:"Preferências",security:"Segurança",workspace:"ESPAÇO PESSOAL",account:"CONTA",signOut:"Sair da conta",overviewSub:"Um resumo rápido da sua conta GaexID.",verified:"Conta autenticada",accountActive:"CONTA ATIVA",hello:"Olá,",heroCopy:"Sua identidade digital está pronta. Gerencie seu perfil, preferências e benefícios em um só lugar.",editProfile:"Editar perfil",viewCacau:"Ver Cacau+",usernameLabel:"Username global",uniqueHandle:"Identificador único da sua conta",membership:"Cacau+",memberSince:"Conta criada",gaexIdAccount:"Sua conta GaexID",quickAccess:"Acesso rápido",quickAccessSub:"Atalhos para gerenciar sua identidade.",updateProfile:"Atualizar perfil",viewActivity:"Ver atividade recente",profileSub:"Seu nome público e seu identificador exclusivo.",photoHint:"JPG, PNG ou WebP. A imagem será compactada antes de salvar.",changePhoto:"Alterar foto",removePhoto:"Remover",globalUsername:"Username global (@)",usernameRules:"3–20 caracteres: letras minúsculas, números e _. O username é único e não diferencia maiúsculas de minúsculas.",publicHandle:"Seu identificador:",saveChanges:"Salvar alterações",discard:"Descartar",accountIdentifier:"Identificador da conta",uidHelp:"UID interno do Firebase. Não é seu username público.",copy:"Copiar",activitySub:"Acompanhe as alterações recentes feitas na sua conta.",refresh:"Atualizar",recentEvents:"Eventos recentes",activityStored:"Histórico armazenado no seu perfil.",loading:"Carregando...",cacauActive:"Cacau+ está ativo nesta conta",simulated:"Simulado",resetSimulation:"Resetar simulação",monthlyPlan:"PLANO FLEXÍVEL",monthlyName:"Cacau+ Mensal",perMonth:"/ mês",monthlyDesc:"Uma demonstração de plano mensal.",benefitOne:"Benefícios Cacau+",benefitTwo:"Vinculado à sua GaexID",simulatedOnly:"Ativação simulada",testMonthly:"Testar plano mensal",lifetimePlan:"PAGAMENTO ÚNICO · DEMO",lifetimeName:"Cacau+ Vitalício",oneTime:"/ único",lifetimeDesc:"Uma demonstração de acesso vitalício.",testLifetime:"Testar plano vitalício",simulationWarningTitle:"Modo de simulação:",simulationWarning:"nenhum pagamento será realizado e nenhum PIX real será gerado. A ativação serve somente para testar a interface. Não use este campo como comprovante de uma compra verdadeira.",settingsSub:"Ajuste a aparência e o comportamento da interface.",appearance:"Aparência e idioma",appearanceSub:"Suas escolhas são sincronizadas com sua conta.",theme:"Tema",themeHelp:"Escolha entre aparência escura e clara.",dark:"Escuro",light:"Claro",language:"Idioma",languageHelp:"Português, inglês ou espanhol.",reduceMotion:"Reduzir animações",reduceMotionHelp:"Diminui transições e movimentos da interface.",securitySub:"Gerencie o acesso e proteja sua conta.",changePassword:"Alterar senha",passwordChangeHelp:"Confirme sua senha atual para definir uma nova.",currentPassword:"Senha atual",newPassword:"Nova senha",updatePassword:"Atualizar senha",changeEmail:"Alterar e-mail",emailChangeHelp:"Um link de confirmação será enviado ao novo endereço.",newEmail:"Novo e-mail",confirmPassword:"Senha atual (se aplicável)",sendConfirmation:"Enviar confirmação",session:"Sessão atual",sessionHelp:"Encerre a sessão neste navegador.",deleteAccount:"Excluir conta",deleteWarning:"Esta ação é permanente e não pode ser desfeita.",deleteExplain:"A exclusão remove seu usuário do Firebase Authentication, seu perfil, seu username reservado e o histórico criado por este protótipo.",deleteMyAccount:"Excluir minha conta",footerText:"Sua identidade digital.",testEnvironment:"Ambiente de demonstração. Cacau+ está em modo simulado.",activateCacau:"Simular ativação do Cacau+",pixSimulation:"PIX · SIMULAÇÃO",noPix:"Nenhum QR Code ou código PIX será criado. Esta etapa é apenas uma demonstração.",noPayment:"Nenhum pagamento será realizado. Ao continuar, seu perfil receberá uma marcação de teste.",cancel:"Cancelar",confirmSimulation:"Confirmar simulação",deleteConfirmTitle:"Excluir sua conta?",deleteConfirmSub:"Esta ação é permanente. Digite DELETE para confirmar e valide sua identidade.",typeDelete:"Digite DELETE para continuar",deletePermanently:"Excluir permanentemente",googleReauth:"O Google abrirá uma janela para confirmar sua identidade novamente.",usernameTaken:"Este username já está sendo usado.",usernameFree:"Username disponível!",usernameInvalid:"Use 3–20 caracteres: a-z, 0-9 ou _.",usernameSame:"Este já é seu username.",saved:"Alterações salvas.",photoSaved:"Foto atualizada.",photoRemoved:"Foto removida. Salve o perfil para confirmar.",choosePhoto:"Escolha uma imagem JPG, PNG ou WebP.",photoTooLarge:"A imagem não pode passar de 5 MB.",usernameChanged:"Username atualizado.",accountCreated:"Conta criada.",loginEvent:"Login realizado.",googleEvent:"Login com Google realizado.",profileEvent:"Perfil atualizado.",photoEvent:"Foto de perfil atualizada.",usernameEvent:"Username atualizado.",passwordEvent:"Senha alterada.",emailEvent:"Solicitação de alteração de e-mail.",cacauEvent:"Cacau+ ativado em modo de simulação.",cacauResetEvent:"Simulação do Cacau+ resetada.",sessionEvent:"Sessão encerrada.",dateUnknown:"Data indisponível",noActivity:"Ainda não há atividades registradas.",copySuccess:"UID copiado.",planMonthly:"Plano mensal",planLifetime:"Plano vitalício",cacauActivated:"Cacau+ ativado em modo de simulação. Nenhum pagamento foi feito.",cacauReset:"Simulação resetada.",resetFail:"Não foi possível resetar a simulação.",emailSent:"Link de verificação enviado.",verifyFirst:"Verifique seu e-mail antes de continuar.",emailNotVerified:"Seu e-mail ainda não foi verificado.",verifySuccess:"Conta autenticada! Sua conta está liberada.",passwordResetSent:"Link de recuperação enviado.",passwordProviderOnly:"Sua conta usa Google. Gerencie a senha na sua conta Google.",passwordChanged:"Senha atualizada com sucesso.",emailChangeSent:"Enviamos uma confirmação para o novo e-mail. A alteração só acontece após a confirmação.",reauthFailed:"Não foi possível confirmar sua identidade. Entre novamente e tente outra vez.",deletePhraseError:"Digite DELETE exatamente para confirmar.",deleteSuccess:"Conta excluída.",working:"Aguarde...",noAccount:"Não há uma conta ativa.",profileLoadError:"Não foi possível carregar seu perfil. Confira as regras do Firestore.",usernameHelpAvailable:"Username disponível para reserva.",emailVerifiedNeeded:"Verifique o e-mail antes de alterar o username.",usernameBadChars:"Username inválido. Use letras minúsculas, números e sublinhado.",activityAccountCreated:"Conta criada",activityLogin:"Login",activityGoogle:"Login com Google",activityProfile:"Perfil atualizado",activityPhoto:"Foto de perfil",activityUsername:"Username alterado",activityPassword:"Senha alterada",activityEmail:"E-mail",activityCacau:"Cacau+",activityLogout:"Sessão encerrada",emailSame:"Este já é seu e-mail atual.",themeSaved:"Tema atualizado.",languageSaved:"Idioma atualizado.",reducedOn:"Animações reduzidas.",reducedOff:"Animações habilitadas.",signedOut:"Você saiu da conta.",profileNoChanges:"Nenhuma alteração para salvar.",registerUsernameLabel:"Username global (@)",registerUsernameHelp:"Esse @ será único e ficará vinculado à sua conta. Você não poderá escolhê-lo no login.",registerUsernameChecking:"Verificando disponibilidade…",registerUsernameAvailable:"Username disponível!",registerUsernameTaken:"Esse username já está em uso. Escolha outro.",registerUsernameInvalid:"Use de 3 a 20 caracteres: letras minúsculas, números ou _.",registerGoogleLater:"Depois de criar sua conta com e-mail e senha, você poderá conectar o Google em Segurança.",googleConnectTitle:"Conectar conta Google",googleConnectSub:"Vincule o Google à sua conta atual para entrar por qualquer um dos dois métodos.",googleConnect:"Conectar com Google",googleConnected:"Google conectado",googleNotConnected:"Nenhuma conta Google vinculada",googleConnectSuccess:"Conta Google conectada com sucesso.",googleConnectAlready:"Sua conta já está conectada ao Google.",googleConnectError:"Não foi possível conectar o Google. Tente novamente.",verifyEditUsername:"Alterar username",syncing:"Sincronizando conta…",syncDelayed:"A conta abriu, mas a sincronização demorou. Confira sua conexão e atualize a página.",cacauIntro:"Escolha uma modalidade para testar a experiência Cacau+. Esta tela não realiza cobranças.",cacauDemoLabel:"AMBIENTE DE DEMONSTRAÇÃO",planValueLabel:"Valor demonstrativo",planNoCharge:"Sem cobrança",cacauBenefits:"O que está sendo testado",cacauBenefitProfile:"Ativação vinculada ao seu perfil GaexID",cacauBenefitStatus:"Estado do plano no painel",cacauBenefitHistory:"Registro da simulação no histórico",activePlanLabel:"Plano selecionado",activatedAtLabel:"Data da simulação",receiptLabel:"Referência de teste",simulationComplete:"Simulação concluída",simulationReference:"Referência",confirmPlan:"Confirmar plano demonstrativo",cacauResetConfirm:"A simulação Cacau+ foi desativada.",cacauDemoNote:"Os valores são apenas exemplos de interface. Nenhuma compra, assinatura ou transferência PIX acontece.",activityGoogleLinked:"Conta Google conectada"
   },
   "en-US": {
     environment:"Test environment",identity:"DIGITAL IDENTITY",welcome:"Your account. Your space.",welcomeSub:"One identity to access and manage your GaexID experience.",login:"Sign in",register:"Create account",loginTitle:"Welcome back",loginSub:"Sign in to continue.",email:"Email",password:"Password",show:"Show",hide:"Hide",forgot:"Forgot password?",createTitle:"Create your GaexID",createSub:"It only takes a moment. You will need to verify your email.",displayName:"Display name",createAccount:"Create account",orContinue:"OR CONTINUE WITH",google:"Continue with Google",legal:"By continuing, you agree to use GaexID responsibly.",verifyTitle:"Verify your email",verifySub:"We sent you a verification link. Open your inbox and confirm your address to unlock your account.",checkVerified:"I've verified my email",resend:"Resend link",differentAccount:"Use another account",verifyHint:"After confirming, return here and press the first button.",overview:"Overview",profile:"Profile",activity:"Activity & notifications",cacauSub:"Manage your plan and view your account status.",settings:"Preferences",security:"Security",workspace:"PERSONAL SPACE",account:"ACCOUNT",signOut:"Sign out",overviewSub:"A quick summary of your GaexID account.",verified:"Email verified",accountActive:"ACCOUNT ACTIVE",hello:"Hello,",heroCopy:"Your digital identity is ready. Manage your profile, preferences and benefits in one place.",editProfile:"Edit profile",viewCacau:"View Cacau+",usernameLabel:"Global username",uniqueHandle:"Your account's unique identifier",membership:"Cacau+",memberSince:"Account created",gaexIdAccount:"Your GaexID account",quickAccess:"Quick access",quickAccessSub:"Shortcuts to manage your identity.",updateProfile:"Update profile",viewActivity:"View recent activity",profileSub:"Your public name and unique identifier.",photoHint:"JPG, PNG or WebP. The image will be compressed before saving.",changePhoto:"Change photo",removePhoto:"Remove",globalUsername:"Global username (@)",usernameRules:"3–20 characters: lowercase letters, numbers and _. Usernames are unique and case-insensitive.",publicHandle:"Your handle:",saveChanges:"Save changes",discard:"Discard",accountIdentifier:"Account identifier",uidHelp:"Internal Firebase UID. This is not your public username.",copy:"Copy",activitySub:"Track recent changes made to your account.",refresh:"Refresh",recentEvents:"Recent events",activityStored:"Activity history stored in your profile.",loading:"Loading...",cacauActive:"Cacau+ is active on this account",simulated:"Simulated",resetSimulation:"Reset simulation",monthlyPlan:"FLEXIBLE PLAN",monthlyName:"Cacau+ Monthly",perMonth:"/ month",monthlyDesc:"A monthly plan demonstration.",benefitOne:"Cacau+ benefits",benefitTwo:"Linked to your GaexID",simulatedOnly:"Simulated activation",testMonthly:"Test monthly plan",lifetimePlan:"ONE-TIME PAYMENT · DEMO",lifetimeName:"Cacau+ Lifetime",oneTime:"/ one-time",lifetimeDesc:"A lifetime access demonstration.",testLifetime:"Test lifetime plan",simulationWarningTitle:"Simulation mode:",simulationWarning:"no payment will be taken and no real PIX will be generated. Activation is for interface testing only. Do not use this field as proof of a real purchase.",settingsSub:"Adjust the appearance and behavior of the interface.",appearance:"Appearance & language",appearanceSub:"Your choices are synced with your account.",theme:"Theme",themeHelp:"Choose between dark and light appearance.",dark:"Dark",light:"Light",language:"Language",languageHelp:"Portuguese, English or Spanish.",reduceMotion:"Reduce motion",reduceMotionHelp:"Reduces transitions and interface movement.",securitySub:"Manage access and protect your account.",changePassword:"Change password",passwordChangeHelp:"Confirm your current password to set a new one.",currentPassword:"Current password",newPassword:"New password",updatePassword:"Update password",changeEmail:"Change email",emailChangeHelp:"A confirmation link will be sent to the new address.",newEmail:"New email",confirmPassword:"Current password (if applicable)",sendConfirmation:"Send confirmation",session:"Current session",sessionHelp:"Sign out on this browser.",deleteAccount:"Delete account",deleteWarning:"This action is permanent and cannot be undone.",deleteExplain:"Deletion removes your Firebase Authentication user, profile, reserved username and activity history created by this prototype.",deleteMyAccount:"Delete my account",footerText:"Your digital identity.",testEnvironment:"Demo environment. Cacau+ is simulated.",activateCacau:"Simulate Cacau+ activation",pixSimulation:"PIX · SIMULATION",noPix:"No QR Code or PIX code will be created. This is a visual demonstration only.",noPayment:"No payment will be made. Continuing adds a test marker to your profile.",cancel:"Cancel",confirmSimulation:"Confirm simulation",deleteConfirmTitle:"Delete your account?",deleteConfirmSub:"This action is permanent. Type DELETE to confirm and verify your identity.",typeDelete:"Type DELETE to continue",deletePermanently:"Delete permanently",googleReauth:"Google will open a window to verify your identity again.",usernameTaken:"This username is already taken.",usernameFree:"Username available!",usernameInvalid:"Use 3–20 characters: a-z, 0-9 or _.",usernameSame:"This is already your username.",saved:"Changes saved.",photoSaved:"Photo updated.",photoRemoved:"Photo removed. Save your profile to confirm.",choosePhoto:"Choose a JPG, PNG or WebP image.",photoTooLarge:"Image must be 5 MB or smaller.",usernameChanged:"Username updated.",accountCreated:"Account created.",loginEvent:"Signed in.",googleEvent:"Signed in with Google.",profileEvent:"Profile updated.",photoEvent:"Profile photo updated.",usernameEvent:"Username updated.",passwordEvent:"Password changed.",emailEvent:"Email change requested.",cacauEvent:"Cacau+ activated in simulation mode.",cacauResetEvent:"Cacau+ simulation reset.",sessionEvent:"Session ended.",dateUnknown:"Date unavailable",noActivity:"No activity has been recorded yet.",copySuccess:"UID copied.",planMonthly:"Monthly plan",planLifetime:"Lifetime plan",cacauActivated:"Cacau+ activated in simulation mode. No payment was made.",cacauReset:"Simulation reset.",resetFail:"Could not reset simulation.",emailSent:"Verification link sent.",verifyFirst:"Verify your email before continuing.",emailNotVerified:"Your email has not been verified yet.",verifySuccess:"Email verified! Your account is unlocked.",passwordResetSent:"Password reset link sent.",passwordProviderOnly:"Your account uses Google. Manage your password in your Google account.",passwordChanged:"Password updated successfully.",emailChangeSent:"We sent a confirmation to the new email. The change only happens after confirmation.",reauthFailed:"We couldn't verify your identity. Sign in again and try once more.",deletePhraseError:"Type DELETE exactly to confirm.",deleteSuccess:"Account deleted.",working:"Please wait...",noAccount:"No active account.",profileLoadError:"Couldn't load your profile. Check your Firestore rules.",usernameHelpAvailable:"Username is available to reserve.",emailVerifiedNeeded:"Verify your email before changing your username.",usernameBadChars:"Invalid username. Use lowercase letters, numbers and underscores.",activityAccountCreated:"Account created",activityLogin:"Sign-in",activityGoogle:"Google sign-in",activityProfile:"Profile updated",activityPhoto:"Profile photo",activityUsername:"Username changed",activityPassword:"Password changed",activityEmail:"Email",activityCacau:"Cacau+",activityLogout:"Session ended",emailSame:"This is already your current email.",themeSaved:"Theme updated.",languageSaved:"Language updated.",reducedOn:"Reduced motion enabled.",reducedOff:"Animations enabled.",signedOut:"You signed out.",profileNoChanges:"No changes to save.",registerUsernameLabel:"Global username (@)",registerUsernameHelp:"This @ is unique and will be linked to your account. It is not used to sign in.",registerUsernameChecking:"Checking availability…",registerUsernameAvailable:"Username available!",registerUsernameTaken:"That username is already in use. Choose another.",registerUsernameInvalid:"Use 3–20 characters: lowercase letters, numbers or _.",registerGoogleLater:"After creating your account with email and password, you can connect Google in Security.",googleConnectTitle:"Connect Google account",googleConnectSub:"Link Google to this account so you can sign in with either method.",googleConnect:"Connect with Google",googleConnected:"Google connected",googleNotConnected:"No Google account linked",googleConnectSuccess:"Google account connected successfully.",googleConnectAlready:"Your account is already connected to Google.",googleConnectError:"Could not connect Google. Please try again.",verifyEditUsername:"Change username",syncing:"Syncing account…",syncDelayed:"The account opened, but syncing took longer than expected. Check your connection and refresh.",cacauIntro:"Choose an option to test the Cacau+ experience. This screen does not charge you.",cacauDemoLabel:"DEMO ENVIRONMENT",planValueLabel:"Demo value",planNoCharge:"No charge",cacauBenefits:"What is being tested",cacauBenefitProfile:"Activation linked to your GaexID profile",cacauBenefitStatus:"Plan status in the dashboard",cacauBenefitHistory:"Simulation recorded in account activity",activePlanLabel:"Selected plan",activatedAtLabel:"Simulation date",receiptLabel:"Test reference",simulationComplete:"Simulation complete",simulationReference:"Reference",confirmPlan:"Confirm demo plan",cacauResetConfirm:"The Cacau+ simulation has been disabled.",cacauDemoNote:"These values are interface examples only. No purchase, subscription, or PIX transfer takes place.",activityGoogleLinked:"Google account connected"
@@ -459,7 +458,7 @@ function applyLanguage(value, persist=true){lang=languages.includes(value)?value
 function applyTheme(value,persist=true){const theme=value==="light"?"light":"dark";document.documentElement.dataset.theme=theme;localStorage.setItem("gaexid.theme",theme);$("themeSelect").value=theme;if(persist&&currentUser&&profile&&profileReady){updateDoc(userRef(),{theme,updatedAt:serverTimestamp()}).then(()=>{profile.theme=theme;saveProfileCache(currentUser,profile);}).catch(err=>console.warn("Theme sync:",err));}}
 function applyMotion(value,persist=true){document.documentElement.dataset.reduceMotion=String(Boolean(value));$("reduceMotion").checked=Boolean(value);localStorage.setItem("gaexid.reduceMotion",String(Boolean(value)));if(persist&&currentUser&&profile&&profileReady){updateDoc(userRef(),{reduceMotion:Boolean(value),updatedAt:serverTimestamp()}).then(()=>{profile.reduceMotion=Boolean(value);saveProfileCache(currentUser,profile);}).catch(err=>console.warn("Motion preference sync:",err));}}
 applyLanguage(lang,false);applyTheme(localStorage.getItem("gaexid.theme")||"dark",false);applyMotion(localStorage.getItem("gaexid.reduceMotion")==="true",false);
-const views={auth:$ ("authMain"),verify:$ ("verifyMain"),legalGate:$ ("legalGateMain"),app:$ ("appMain"),publicProfile:$ ("publicProfileMain"),oauth:$ ("oauthMain")};
+const views={auth:$ ("authMain"),legalGate:$ ("legalGateMain"),passwordGate:$ ("passwordGateMain"),app:$ ("appMain"),publicProfile:$ ("publicProfileMain"),oauth:$ ("oauthMain")};
 const userRef=(user=currentUser)=>doc(db,"users",user.uid);
 const publicProfileRef=(user=currentUser)=>doc(db,"publicProfiles",user.uid);
 function showView(name){Object.entries(views).forEach(([k,el])=>el.hidden=k!==name);window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
@@ -500,7 +499,7 @@ function oauthReturnWithError(errorCode="access_denied"){
 }
 async function approveOAuthRequest(){
   const button=$("oauthApprove");
-  if(!currentUser||!currentUser.emailVerified||!profileReady){notice($("oauthNotice"),"Entre em uma conta GaexID com e-mail verificado para continuar.","error");return;}
+  if(!currentUser||!profileReady){notice($("oauthNotice"),"Entre em uma conta GaexID para continuar.","error");return;}
   if(button.dataset.requestComplete!=="true"){notice($("oauthNotice"),$("oauthStatus").textContent,"error");return;}
   if(!oauthApiConfigured()){notice($("oauthNotice"),"A tela de consentimento está pronta, mas a API segura do GAEX OAuth ainda não foi publicada. Nenhuma permissão foi concedida e nenhum código foi emitido.","info");return;}
   busy(button,true);
@@ -509,6 +508,15 @@ async function approveOAuthRequest(){
     const response=await fetch(`${OAUTH_API_BASE.replace(/\/$/,"")}/oauth/authorize`,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${idToken}`},body:JSON.stringify({approved:true,client_id:oauthRequest.clientId,redirect_uri:oauthRequest.redirectUri,response_type:"code",scope:oauthRequest.requestedScopes.join(" "),state:oauthRequest.state,code_challenge:oauthRequest.codeChallenge,code_challenge_method:"S256"})});
     const result=await response.json().catch(()=>({}));
     if(!response.ok||!result.redirect_url)throw new Error(result.error_description||result.error||"O servidor OAuth não conseguiu concluir a autorização.");
+    // O OAuth guarda a concessão no D1; este ponteiro Firestore habilita as Rules do pré-registro.
+    const connectionRef=doc(db,"users",currentUser.uid,"oauthConnections","pre-registration");
+    const existingConnection=await getDoc(connectionRef);
+    const connectionScopes=["openid","profile","preregistrations:write"];
+    if(existingConnection.exists()){
+      await updateDoc(connectionRef,{status:"authorized",authorizedAt:serverTimestamp(),updatedAt:serverTimestamp(),revokedAt:null});
+    }else{
+      await setDoc(connectionRef,{clientId:"pre-registration",clientName:"Pré-Registros GAEX",status:"authorized",scopes:connectionScopes,createdAt:serverTimestamp(),authorizedAt:serverTimestamp(),updatedAt:serverTimestamp(),revokedAt:null});
+    }
     const target=new URL(result.redirect_url);
     if(target.origin!==new URL(oauthRequest.redirectUri).origin||target.pathname!==new URL(oauthRequest.redirectUri).pathname)throw new Error("O servidor devolveu um destino diferente do callback cadastrado.");
     window.location.replace(target.href);
@@ -554,6 +562,11 @@ async function revokeOAuthConnection(clientId,button){
     const response=await fetch(`${OAUTH_API_BASE.replace(/\/$/,"")}/v1/connections/revoke`,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${idToken}`},body:JSON.stringify({client_id:clientId})});
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.error_description||data.error||"Não foi possível desconectar o aplicativo.");
+    if(clientId==="gaex-preregistros-web"){
+      const connectionRef=doc(db,"users",currentUser.uid,"oauthConnections","pre-registration");
+      const connectionSnap=await getDoc(connectionRef);
+      if(connectionSnap.exists())await updateDoc(connectionRef,{status:"revoked",updatedAt:serverTimestamp(),revokedAt:serverTimestamp()});
+    }
     notice($("oauthConnectionsNotice"),"Aplicativo desconectado. Os tokens existentes foram revogados.","success");
     await loadOAuthConnections();
   }catch(error){notice($("oauthConnectionsNotice"),error.message||"Falha ao desconectar.","error");}
@@ -565,7 +578,7 @@ function clearNotice(el){el.textContent="";el.className="notice";}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3500);}
 function busy(button,on){if(!button)return;if(on){button.dataset.original=button.textContent;button.disabled=true;button.innerHTML=`<span class="loading"><i class="spinner"></i>${t("working")}</span>`;}else{button.disabled=false;if(button.dataset.original){button.textContent=button.dataset.original;delete button.dataset.original;}}}
 function authNotice(msg,type="info"){notice($("authNotice"),msg,type);}
-function friendly(error){const c=error?.code||"";const map={"auth/email-already-in-use":"Este e-mail já possui uma conta.","auth/invalid-email":"Digite um e-mail válido.","auth/weak-password":"Use uma senha com pelo menos 6 caracteres.","auth/user-not-found":"Conta não encontrada.","auth/wrong-password":"E-mail ou senha incorretos.","auth/invalid-credential":"Credenciais incorretas. Confira seus dados.","auth/too-many-requests":"Muitas tentativas. Aguarde um pouco.","auth/popup-closed-by-user":"A janela do Google foi fechada.","auth/popup-blocked":"O navegador bloqueou a janela do Google.","auth/unauthorized-domain":"Este domínio não está autorizado no Firebase.","auth/network-request-failed":"Falha de conexão. Confira sua internet.","auth/operation-not-allowed":"Este método de acesso não está ativado.","auth/requires-recent-login":t("reauthFailed"),"auth/requires-recent-login":"Sua sessão precisa ser confirmada novamente.","permission-denied":t("profileLoadError"),"unavailable":"Firebase indisponível. Tente novamente.","auth/invalid-login-credentials":"E-mail ou senha incorretos.","auth/email-already-exists":"Este e-mail já está em uso.","auth/requires-recent-login":"Confirme sua identidade e tente novamente."};if(map[c])return map[c];if(c.includes("permission-denied"))return t("profileLoadError");return error?.message||"Não foi possível concluir. Tente novamente.";}
+function friendly(error){const c=error?.code||"";const map={"auth/email-already-in-use":"Este e-mail já possui uma conta.","auth/invalid-email":"Digite um e-mail válido.","auth/weak-password":"Use uma senha com pelo menos 8 caracteres, maiúscula, minúscula e caractere especial.","auth/user-not-found":"Conta não encontrada.","auth/wrong-password":"E-mail ou senha incorretos.","auth/invalid-credential":"Credenciais incorretas. Confira seus dados.","auth/too-many-requests":"Muitas tentativas. Aguarde um pouco.","auth/popup-closed-by-user":"A janela do Google foi fechada.","auth/popup-blocked":"O navegador bloqueou a janela do Google.","auth/unauthorized-domain":"Este domínio não está autorizado no Firebase.","auth/network-request-failed":"Falha de conexão. Confira sua internet.","auth/operation-not-allowed":"Este método de acesso não está ativado.","auth/requires-recent-login":t("reauthFailed"),"auth/requires-recent-login":"Sua sessão precisa ser confirmada novamente.","permission-denied":t("profileLoadError"),"unavailable":"Firebase indisponível. Tente novamente.","auth/invalid-login-credentials":"E-mail ou senha incorretos.","auth/email-already-exists":"Este e-mail já está em uso.","auth/requires-recent-login":"Confirme sua identidade e tente novamente."};if(map[c])return map[c];if(c.includes("permission-denied"))return t("profileLoadError");return error?.message||"Não foi possível concluir. Tente novamente.";}
 function initials(name,email){return (name||email||"G").trim().charAt(0).toUpperCase();}
 function setAvatar(el,name,email,photo){el.innerHTML="";if(photo&&typeof photo==="string"){const img=document.createElement("img");img.src=photo;img.alt="";el.append(img);}else{el.textContent=initials(name,email);}}
 function isGoogle(user=currentUser){return (user?.providerData||[]).some(p=>p.providerId==="google.com");}
@@ -574,6 +587,12 @@ function formatDate(value){if(!value)return t("dateUnknown");const d=value.toDat
 function safeHandle(value){return String(value||"").trim().replace(/^@/,"").toLowerCase();}
 const reservedHandles = new Set(["admin","administrator","support","help","root","system","gaex","gaexid","official","team","moderator","moderation","security","null","undefined"]);
 function validHandle(value){return /^[a-z0-9_]{3,20}$/.test(value)&&!reservedHandles.has(value);}
+const CURRENT_PASSWORD_POLICY="1.1.0";
+function validGaexPassword(value){
+  if(typeof value!=="string"||value.length<8||!/[a-z]/.test(value)||!/[A-Z]/.test(value))return false;
+  // Símbolo ASCII de pontuação; espaços e letras acentuadas não contam como caractere especial.
+  return [...value].some(char=>{const code=char.codePointAt(0);return (code>=33&&code<=47)||(code>=58&&code<=64)||(code>=91&&code<=96)||(code>=123&&code<=126);});
+}
 function makePublicProfileData(uid,data){
   return {uid,username:data.username||null,displayName:data.displayName||"GaexID User",photoURL:data.photoURL||"",bannerURL:data.bannerURL||"",accentColor:data.accentColor||"graphite",websiteURL:data.websiteURL||"",bio:String(data.bio||"").slice(0,160),createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp(),profileVisibility:data.profileVisibility==="private"?"private":"public",showFriends:data.showFriends!==false,showFollowers:data.showFollowers!==false,showFollowing:data.showFollowing!==false,showGames:data.showGames!==false};
 }
@@ -583,32 +602,39 @@ function publicProfileUrl(handle){const path=location.pathname.replace(/\/@[^/]+
 function routeProfileHandle(){const pathMatch=location.pathname.match(/\/@([a-z0-9_]{3,20})\/?$/i);const params=new URLSearchParams(location.search);const queryHandle=params.get("profile")||params.get("u");const hashMatch=location.hash.match(/^#\/?@?([a-z0-9_]{3,20})$/i);return safeHandle(pathMatch?.[1]||queryHandle||hashMatch?.[1]||"");}
 const initialProfileHandle=routeProfileHandle();
 
-async function ensureUserDocument(user){
-  const ref=userRef(user), pendingRef=doc(db,"pendingRegistrations",user.uid);
+async function ensureUserDocument(user,registration=null){
+  const ref=userRef(user),pendingRef=doc(db,"pendingRegistrations",user.uid);
+  let draft=registration;
+  if(!draft){
+    try{const saved=JSON.parse(localStorage.getItem(`gaexid.registrationDraft.${user.uid}`)||"null");if(saved&&saved.uid===user.uid)draft=saved;}catch{}
+  }
   const defaultTheme=localStorage.getItem("gaexid.theme")||"dark";
   let result=null;
   await runTransaction(db,async tx=>{
     const userSnap=await tx.get(ref);
-    const pendingSnap=await tx.get(pendingRef);
-    const pending=pendingSnap.exists()?pendingSnap.data():null;
-    const pendingUsername=typeof pending?.username==="string"?pending.username:null;
-    let nameRef=null,nameSnap=null;
-    if(pendingUsername){nameRef=doc(db,"usernames",pendingUsername);nameSnap=await tx.get(nameRef);}
-
-    const canClaimPending=Boolean(pendingUsername&&nameSnap?.exists()&&nameSnap.data().uid===user.uid&&nameSnap.data().status==="pending"&&nameSnap.data().expiresAt?.toMillis?.()>Date.now());
-    const existingData=userSnap.exists()?userSnap.data():null;
-    const claimedUsername=canClaimPending?pendingUsername:(existingData?.username||null);
-    if(canClaimPending){
-      tx.set(nameRef,{uid:user.uid,status:"active",createdAt:nameSnap.data().createdAt||serverTimestamp()});
+    // Só consulta a coleção antiga quando o perfil ativo ainda não existe.
+    const pendingSnap=userSnap.exists()?null:await tx.get(pendingRef);
+    const legacy=pendingSnap?.exists()?pendingSnap.data():null;
+    const existing=userSnap.exists()?userSnap.data():null;
+    const seed=draft||legacy||null;
+    const requestedUsername=(typeof existing?.username==="string"&&existing.username)?existing.username:(typeof seed?.username==="string"?seed.username:null);
+    let nameRef=null,nameSnap=null,reservation=null;
+    if(requestedUsername){nameRef=doc(db,"usernames",requestedUsername);nameSnap=await tx.get(nameRef);reservation=nameSnap.exists()?nameSnap.data():null;}
+    const expiredPending=reservation?.status==="pending"&&reservation?.expiresAt?.toMillis?.()<=Date.now();
+    const reservationAvailable=!reservation||reservation.uid===user.uid||expiredPending;
+    if(draft&&requestedUsername&&!reservationAvailable)throw new Error("gaex/username-taken");
+    const finalUsername=requestedUsername&&reservationAvailable?requestedUsername:(existing?.username||null);
+    if(nameRef&&reservationAvailable){
+      tx.set(nameRef,{uid:user.uid,status:"active",createdAt:reservation?.uid===user.uid?(reservation.createdAt||serverTimestamp()):serverTimestamp()});
     }
-
     if(!userSnap.exists()){
-      const fresh={uid:user.uid,email:user.email||"",displayName:pending?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User",username:claimedUsername,photoURL:user.photoURL||"",bio:"",bannerURL:"",accentColor:"graphite",websiteURL:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true,createdAt:Timestamp.now(),updatedAt:Timestamp.now(),theme:defaultTheme,language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};
+      const fresh={uid:user.uid,email:user.email||"",displayName:seed?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User",username:finalUsername,photoURL:user.photoURL||"",bio:"",bannerURL:"",accentColor:"graphite",websiteURL:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true,createdAt:Timestamp.now(),updatedAt:Timestamp.now(),theme:defaultTheme,language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};
+      if(draft?.legalAccepted===true)fresh.passwordPolicyVersion="1.1.0";
       tx.set(ref,fresh);
-      result={...fresh};
+      result=fresh;
     }else{
-      const data=existingData,patch={};
-      if(typeof data.displayName!=="string"||!data.displayName.trim())patch.displayName=pending?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User";
+      const data=existing,patch={};
+      if(typeof data.displayName!=="string"||!data.displayName.trim())patch.displayName=seed?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User";
       if(typeof data.photoURL!=="string")patch.photoURL=user.photoURL||"";
       if(typeof data.bio!=="string")patch.bio="";
       if(typeof data.bannerURL!=="string")patch.bannerURL="";
@@ -619,8 +645,7 @@ async function ensureUserDocument(user){
       if(typeof data.showFollowers!=="boolean")patch.showFollowers=true;
       if(typeof data.showFollowing!=="boolean")patch.showFollowing=true;
       if(typeof data.showGames!=="boolean")patch.showGames=true;
-      if(typeof data.username==="undefined")patch.username=claimedUsername;
-      else if(!data.username&&canClaimPending)patch.username=pendingUsername;
+      if(typeof data.username==="undefined"||(!data.username&&finalUsername))patch.username=finalUsername;
       if(typeof data.theme!=="string")patch.theme=defaultTheme;
       if(typeof data.language!=="string")patch.language=lang;
       if(typeof data.reduceMotion!=="boolean")patch.reduceMotion=false;
@@ -635,18 +660,20 @@ async function ensureUserDocument(user){
       result={...data,...patch};
     }
     tx.set(publicProfileRef(user),makePublicProfileData(user.uid,result));
-    if(pendingSnap.exists() && pending?.termsVersion === "1.0.0" && pending?.policyVersion === "1.0.0"){
-      tx.set(doc(db,"legalAcceptances",user.uid),{uid:user.uid,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),source:"registration"});
+    if(draft?.legalAccepted===true){
+      tx.set(doc(db,"legalAcceptances",user.uid),{uid:user.uid,termsVersion:"1.1.0",policyVersion:"1.1.0",acceptedAt:serverTimestamp(),source:"registration"});
     }
-    if(pendingSnap.exists())tx.delete(pendingRef);
+    // Remove documentos pendentes antigos depois de promover a conta para o perfil ativo.
+    if(pendingSnap?.exists())tx.delete(pendingRef);
   });
+  try{localStorage.removeItem(`gaexid.registrationDraft.${user.uid}`);}catch{}
   return result;
 }
 async function logActivity(type,detail=""){if(!currentUser)return;const titles={account_created:"activityAccountCreated",login:"activityLogin",google:"activityGoogle",google_linked:"activityGoogleLinked",profile:"activityProfile",photo:"activityPhoto",username:"activityUsername",password:"activityPassword",email:"activityEmail",cacau:"activityCacau",logout:"activityLogout",friend_request:"Solicitação de amizade enviada",friend_accepted:"Amizade aceita",follow:"Novo perfil seguido",unfollow:"Perfil deixado de seguir"};try{await addDoc(collection(db,"users",currentUser.uid,"activity"),{type,title:t(titles[type]||"activityProfile"),detail:String(detail||"").slice(0,180),createdAt:serverTimestamp()});}catch(err){console.warn("Activity log was not saved:",err);}}
 function renderProfile(){if(!profile||!currentUser)return;const name=profile.displayName||currentUser.displayName||currentUser.email?.split("@")[0]||"GaexID";const handle=profile.username?`@${profile.username}`:"@—";$("sideName").textContent=name;$("sideHandle").textContent=handle;setAvatar($("sideAvatar"),name,currentUser.email,profile.photoURL);setAvatar($("profileAvatar"),name,currentUser.email,selectedPhoto===null?profile.photoURL:selectedPhoto);$("heroName").textContent=name;$("overviewUsername").textContent=handle;$("overviewCacau").textContent=profile.cacauPlus?"Ativo":"Inativo";$("overviewCacauHelp").textContent=profile.cacauPlus?`${planLabel(profile.cacauPlusPlan)} · simulação`:"Nenhuma ativação de teste";$("overviewCreated").textContent=formatDate(profile.createdAt);$("cacauActive").hidden=!profile.cacauPlus;$("cacauPlans").hidden=Boolean(profile.cacauPlus);$("cacauActiveDesc").textContent=`${planLabel(profile.cacauPlusPlan)} · modo de simulação`;$("cacauPlanLabel").textContent=planLabel(profile.cacauPlusPlan);$("cacauActivatedAt").textContent=formatDate(profile.cacauPlusUpdatedAt);$("cacauReceipt").textContent=profile.cacauPlusReceipt||"—";$("profileDisplayName").value=name;$("profileUsername").value=profile.username||"";$("profileBio").value=profile.bio||"";$("accentColor").value=profile.accentColor||"graphite";const accentMap={graphite:"#717b8b",blue:"#3b82f6",violet:"#8b5cf6",green:"#16a36a",orange:"#ea8a2c"};document.documentElement.style.setProperty("--profile-accent",accentMap[profile.accentColor]||accentMap.graphite);$("websiteURL").value=profile.websiteURL||"";$("bannerPreview").style.backgroundImage=profile.bannerURL?`url("${profile.bannerURL}")`:"";$("profileVisibility").value=profile.profileVisibility||"public";$("showFriends").checked=profile.showFriends!==false;$("showFollowers").checked=profile.showFollowers!==false;$("showFollowing").checked=profile.showFollowing!==false;$("showGames").checked=profile.showGames!==false;$("handlePreview").textContent=handle;$("userUid").textContent=currentUser.uid;$("securityEmail").textContent=currentUser.email||"";$("themeSelect").value=profile.theme||"dark";$("settingsLanguage").value=profile.language||lang;$("reduceMotion").checked=Boolean(profile.reduceMotion);$("passwordProviderNote").textContent=hasPassword()?"":"";$("passwordForm").querySelectorAll("input,button").forEach(el=>el.disabled=!hasPassword());$("passwordProviderNote").textContent=hasPassword()?"":t("passwordProviderOnly");$("deletePasswordWrap").hidden=!hasPassword();$("deleteGoogleNote").hidden=hasPassword();$("googleConnectionState").textContent=isGoogle()?t("googleConnected"):t("googleNotConnected");$("connectGoogle").disabled=isGoogle()||!hasPassword();$("connectGoogle").textContent=isGoogle()?t("googleConnected"):t("googleConnect");if(profileReady)saveProfileCache(currentUser,profile);}
 function planLabel(plan){return plan==="lifetime"?t("planLifetime"):plan==="monthly"?t("planMonthly"):"Cacau+";}
 async function refreshActivity(){if(!currentUser)return;const list=$("activityList");list.innerHTML=`<div class="empty">${t("loading")}</div>`;try{const q=query(collection(db,"users",currentUser.uid,"activity"),orderBy("createdAt","desc"),limit(40));const snap=await getDocs(q);if(snap.empty){list.innerHTML=`<div class="empty">${t("noActivity")}</div>`;return;}const icons={account_created:"✦",login:"↗",google:"G",google_linked:"G",profile:"◉",photo:"▧",username:"@",password:"⌑",email:"✉",cacau:"✧",logout:"↙",friend_request:"＋",friend_accepted:"◎",follow:"⇢",unfollow:"↶"};list.innerHTML="";snap.forEach(docSnap=>{const d=docSnap.data();const item=document.createElement("article");item.className="activity-item";const icon=document.createElement("div");icon.className="activity-icon";icon.textContent=icons[d.type]||"•";const body=document.createElement("div");const title=document.createElement("div");title.className="activity-title";title.textContent=d.title||t("activityProfile");const detail=document.createElement("div");detail.className="activity-detail";detail.textContent=d.detail||"";body.append(title,detail);const date=document.createElement("div");date.className="activity-date";date.textContent=formatDate(d.createdAt);item.append(icon,body,date);list.append(item);});}catch(error){list.textContent=friendly(error);}}
-function profileCacheKey(user){return `gaexid.profile.v060.${user.uid}`;}
+function profileCacheKey(user){return `gaexid.profile.v601.${user.uid}`;}
 function readProfileCache(user){try{const raw=localStorage.getItem(profileCacheKey(user));if(!raw)return null;const value=JSON.parse(raw);return value&&value.uid===user.uid?value:null;}catch{return null;}}
 function saveProfileCache(user,value){try{const safe={...value,uid:user.uid,createdAt:value.createdAt?.toDate?.().toISOString?.()||value.createdAt||null,cacauPlusUpdatedAt:value.cacauPlusUpdatedAt?.toDate?.().toISOString?.()||value.cacauPlusUpdatedAt||null};localStorage.setItem(profileCacheKey(user),JSON.stringify(safe));}catch(error){console.warn("Profile cache was not saved:",error);}}
 function optimisticProfile(user){return {uid:user.uid,email:user.email||"",displayName:user.displayName||user.email?.split("@")[0]||"GaexID User",username:null,photoURL:user.photoURL||"",createdAt:new Date().toISOString(),theme:localStorage.getItem("gaexid.theme")||"dark",language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null,bio:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true};}
@@ -662,7 +689,6 @@ async function enterApp(user,activityType=null){
   applyTheme(profile.theme||"dark",false);applyLanguage(profile.language||lang,false);applyMotion(profile.reduceMotion,false);
   renderProfile();showView("app");showPage("overview");
   if(activityType)void logActivity(activityType);
-  void refreshActivity();
   try{
     const moderationSnap=await getDoc(doc(db,"moderation",user.uid));
     if(moderationSnap.exists() && moderationSnap.data().active===true && ["suspended","banned"].includes(moderationSnap.data().status) && (!moderationSnap.data().expiresAt || moderationSnap.data().expiresAt.toMillis()>Date.now())){
@@ -670,12 +696,20 @@ async function enterApp(user,activityType=null){
     }
     const fresh=await ensureUserDocument(user);
     const legalSnap=await getDoc(doc(db,"legalAcceptances",user.uid));
-    if(!legalSnap.exists() || legalSnap.data().termsVersion!=="1.0.0" || legalSnap.data().policyVersion!=="1.0.0"){
+    if(!legalSnap.exists() || legalSnap.data().termsVersion!=="1.1.0" || legalSnap.data().policyVersion!=="1.1.0"){
       profile=fresh;setProfileReady(false);showView("legalGate");return;
+    }
+    if(fresh.passwordPolicyVersion!==CURRENT_PASSWORD_POLICY){
+      profile=fresh;setProfileReady(false);
+      $("forcedCurrentPasswordField").hidden=!hasPassword(user);
+      $("forcedCurrentPassword").required=hasPassword(user);
+      notice($("forcedPasswordNotice"),"Esta conta ainda precisa aderir ao novo padrão de senha.","info");
+      showView("passwordGate");return;
     }
     profile=fresh;setProfileReady(true);enteredUid=user.uid;
     applyTheme(profile.theme||"dark",false);applyLanguage(profile.language||lang,false);applyMotion(profile.reduceMotion,false);
     renderProfile();
+    void refreshActivity();
     void syncAimBiteConnection();
     if(!profile.username){toast(t("usernameHelpAvailable"));showPage("profile");}
     returnToCallingSite();
@@ -804,7 +838,7 @@ async function reportProfile(targetUid){
   catch(error){toast("Não foi possível enviar a denúncia: "+friendly(error));}
 }
 async function sendFriendRequest(targetUid){
-  if(!currentUser||!currentUser.emailVerified)throw new Error("Entre com uma conta verificada.");
+  if(!currentUser)throw new Error("Entre na sua conta GaexID.");
   if(targetUid===currentUser.uid)throw new Error("Você não pode adicionar a si mesmo.");
   const ref=doc(db,"friendRequests",socialRequestId(currentUser.uid,targetUid));
   const reverseRef=doc(db,"friendRequests",socialRequestId(targetUid,currentUser.uid));
@@ -900,7 +934,6 @@ async function deleteSocialData(){
   await deleteDoc(publicProfileRef());
 }
 
-function showVerify(user){$("verifyEmail").textContent=user.email||"";showView("verify");}
 function showAuth(message=""){profile=null;currentUser=null;showView("auth");if(message)authNotice(message,"info");}
 function showPage(name){document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===`page-${name}`));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="activity")refreshActivity();if(name==="social")refreshFriendRequests();if(name==="security")void loadOAuthConnections();window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
 document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
@@ -933,51 +966,40 @@ $("registerUsername").addEventListener("input",()=>{
     }catch(error){status.textContent=friendly(error);status.className="availability no";}
   },320);
 });
-async function createPendingRegistration(user,displayName,username){
-  const nameRef=doc(db,"usernames",username),pendingRef=doc(db,"pendingRegistrations",user.uid);
-  await runTransaction(db,async tx=>{
-    const nameSnap=await tx.get(nameRef);
-    const pendingSnap=await tx.get(pendingRef);
-    const data=nameSnap.exists()?nameSnap.data():null;
-    const expired=data?.status==="pending"&&data.expiresAt?.toMillis?.()<=Date.now();
-    if(data&&data.uid!==user.uid&&!expired)throw new Error("gaex/username-taken");
-    tx.set(nameRef,{uid:user.uid,status:"pending",createdAt:serverTimestamp(),expiresAt:Timestamp.fromMillis(Date.now()+24*60*60*1000)});
-    tx.set(pendingRef,{uid:user.uid,displayName,username,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),createdAt:pendingSnap.exists()?pendingSnap.data().createdAt:serverTimestamp()});
-  });
-}
+let registrationFlowActive=false;
 $("registerForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const button=$("registerSubmit"),name=$("registerName").value.trim(),email=$("registerEmail").value.trim().toLowerCase(),password=$("registerPassword").value,username=safeHandle($("registerUsername").value);
   if(name.length<2||name.length>50){authNotice("O nome precisa ter entre 2 e 50 caracteres.","error");return;}
   if(!validHandle(username)){authNotice(t("registerUsernameInvalid"),"error");return;}
-  if(!$ ("legalAccept").checked){authNotice("Para criar a conta, é necessário aceitar os Termos de Uso e a Política de Privacidade da GAEX.","error");return;}
-  busy(button,true);
+  if(!validGaexPassword(password)){authNotice("A senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, uma minúscula e um caractere especial.","error");return;}
+  if(!$("legalAccept").checked){authNotice("Para criar a conta, aceite os Termos de Uso e a Política de Privacidade da GAEX, versão 1.1.0.","error");return;}
+  busy(button,true);registrationFlowActive=true;
   try{
-    let user=registrationPendingUser;
-    if(!user&&auth.currentUser&&!auth.currentUser.emailVerified&&auth.currentUser.email?.toLowerCase()===email)user=auth.currentUser;
-    if(!user){const cred=await createUserWithEmailAndPassword(auth,email,password);user=cred.user;registrationPendingUser=user;currentUser=user;await updateProfile(user,{displayName:name});}
-    else if(user.displayName!==name)await updateProfile(user,{displayName:name});
-    await createPendingRegistration(user,name,username);
-    registrationPendingUser=user;currentUser=user;
-    saveProfileCache(user,{...optimisticProfile(user),displayName:name,username});
-    await sendEmailVerification(user,actionCodeSettings);
-    showVerify(user);notice($("verifyNotice"),t("emailSent"),"success");
+    const cred=await createUserWithEmailAndPassword(auth,email,password);
+    const user=cred.user;
+    const draft={uid:user.uid,displayName:name,username,legalAccepted:true};
+    localStorage.setItem(`gaexid.registrationDraft.${user.uid}`,JSON.stringify(draft));
+    await updateProfile(user,{displayName:name});
+    currentUser=user;
+    const opening=enterApp(user,"account_created");
+    registrationFlowActive=false;
+    await opening;
+    if(oauthRequest.active && profileReady) showOAuthConsent();
   }catch(error){
-    if(error?.code==="gaex/username-taken"){authNotice(t("registerUsernameTaken"),"error");}
-    else{authNotice(friendly(error),"error");}
-  }finally{busy(button,false);}
+    registrationFlowActive=false;
+    if(error?.message==="gaex/username-taken"){
+      // A reserva pode ser tomada entre a checagem e a gravação. Mantém a conta
+      // criada, mas deixa o username vazio para o usuário escolher outro no perfil.
+      try{const key=`gaexid.registrationDraft.${auth.currentUser?.uid}`;const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved){saved.username=null;localStorage.setItem(key,JSON.stringify(saved));}}catch{}
+      authNotice("Esse username acabou de ser reservado por outra pessoa. Sua conta foi criada; escolha outro username no seu perfil.","info");
+    }else{authNotice(friendly(error),"error");}
+    if(auth.currentUser){currentUser=auth.currentUser;try{await enterApp(auth.currentUser);if(profileReady&&!profile?.username)showPage("profile");}catch{}}
+  }finally{registrationFlowActive=false;busy(button,false);}
 });
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("loginSubmit");busy(button,true);try{const cred=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);currentUser=cred.user;if(cred.user.emailVerified){void logActivity("login");}else{showVerify(cred.user);notice($("verifyNotice"),t("emailNotVerified"),"info");}}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
-$("googleLogin").addEventListener("click",async()=>{const button=$("googleLogin");busy(button,true);try{const cred=await signInWithPopup(auth,googleProvider);const existingProfile=await getDoc(doc(db,"users",cred.user.uid));const linked=(cred.user.providerData||[]).some(p=>p.providerId==="google.com");if(!existingProfile.exists()||!linked){await signOut(auth);currentUser=null;authNotice("Esta conta Google não está vinculada a uma conta GaexID existente. Entre com e-mail e senha e conecte o Google em Segurança.","error");return;}currentUser=cred.user;if(!cred.user.emailVerified){showVerify(cred.user);}else{void logActivity("google");}}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const button=$("loginSubmit");busy(button,true);try{const cred=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);currentUser=cred.user;await enterApp(cred.user,"login");}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
+$("googleLogin").addEventListener("click",async()=>{const button=$("googleLogin");busy(button,true);try{const cred=await signInWithPopup(auth,googleProvider);const existingProfile=await getDoc(doc(db,"users",cred.user.uid));const linked=(cred.user.providerData||[]).some(p=>p.providerId==="google.com");if(!existingProfile.exists()||!linked){await signOut(auth);currentUser=null;authNotice("Esta conta Google não está vinculada a uma conta GaexID existente. Crie uma GaexID com e-mail e senha e conecte o Google em Segurança.","error");return;}currentUser=cred.user;await enterApp(cred.user,"google");}catch(error){authNotice(friendly(error),"error");}finally{busy(button,false);}});
 $("forgotPassword").addEventListener("click",async()=>{const email=$("loginEmail").value.trim();if(!email){authNotice("Digite seu e-mail no campo acima para receber o link.","info");return;}try{await sendPasswordResetEmail(auth,email,actionCodeSettings);authNotice(t("passwordResetSent"),"success");}catch(error){authNotice(friendly(error),"error");}});
-$("checkVerified").addEventListener("click",async()=>{if(!auth.currentUser){showAuth();return;}try{await reload(auth.currentUser);if(auth.currentUser.emailVerified){await getIdToken(auth.currentUser,true);currentUser=auth.currentUser;registrationPendingUser=null;notice($("verifyNotice"),t("verifySuccess"),"success");await enterApp(currentUser,"account_created");if(oauthRequest.active&&profileReady)showOAuthConsent();}else{notice($("verifyNotice"),t("emailNotVerified"),"info");}}catch(error){notice($("verifyNotice"),friendly(error),"error");}});
-$("resendVerify").addEventListener("click",async()=>{try{if(!auth.currentUser)throw new Error(t("noAccount"));await sendEmailVerification(auth.currentUser,actionCodeSettings);notice($("verifyNotice"),t("emailSent"),"success");}catch(error){notice($("verifyNotice"),friendly(error),"error");}});
-$("verifySignOut").addEventListener("click",async()=>{await signOut(auth);showAuth();});
-$("verifyEditUsername").addEventListener("click",()=>{
-  const user=auth.currentUser;if(!user){showAuth();return;}
-  $("registerName").value=user.displayName||"";$("registerEmail").value=user.email||"";$("registerPassword").value="";
-  $("registerUsername").focus();$("registerTab").click();authNotice(t("registerUsernameHelp"),"info");
-});
 
 async function compressPhoto(file){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error(t("choosePhoto"));if(file.size>5*1024*1024)throw new Error(t("photoTooLarge"));const bitmap=await createImageBitmap(file);const size=420,scale=Math.min(1,size/Math.max(bitmap.width,bitmap.height));const w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");ctx.drawImage(bitmap,0,0,w,h);bitmap.close?.();let quality=.82,result=canvas.toDataURL("image/jpeg",quality);while(result.length>220000&&quality>.48){quality-=.08;result=canvas.toDataURL("image/jpeg",quality);}if(result.length>240000)throw new Error(t("photoTooLarge"));return result;}
 async function compressBanner(file){if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("Escolha uma imagem JPG, PNG ou WebP.");if(file.size>5*1024*1024)throw new Error("A imagem não pode passar de 5 MB.");const bitmap=await createImageBitmap(file);const maxW=1200,maxH=380,scale=Math.min(1,maxW/bitmap.width,maxH/bitmap.height);const w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(bitmap,0,0,w,h);bitmap.close?.();let q=.78,out=canvas.toDataURL("image/jpeg",q);while(out.length>190000&&q>.42){q-=.08;out=canvas.toDataURL("image/jpeg",q);}if(out.length>210000)throw new Error("Banner muito grande após compactação.");return out;}
@@ -988,7 +1010,7 @@ $("removePhoto").addEventListener("click",()=>{selectedPhoto="";setAvatar($("pro
 $("discardProfile").addEventListener("click",()=>{selectedPhoto=null;selectedBanner=null;renderProfile();clearNotice($("profileNotice"));});
 $("profileUsername").addEventListener("input",()=>{const value=safeHandle($("profileUsername").value);$("handlePreview").textContent=value?`@${value}`:"@—";usernameAvailable=null;const status=$("usernameStatus");status.className="availability";if(!value){status.textContent="";return;}if(!validHandle(value)){status.textContent=t("usernameInvalid");status.className="availability no";return;}if(value===profile?.username){status.textContent=t("usernameSame");status.className="availability";return;}status.textContent="";clearTimeout(usernameCheckTimer);usernameCheckTimer=setTimeout(async()=>{try{const snap=await getDoc(doc(db,"usernames",value));if($("profileUsername").value.trim().toLowerCase()!==value)return;usernameAvailable=!snap.exists()||snap.data().uid===currentUser.uid;status.textContent=usernameAvailable?t("usernameFree"):t("usernameTaken");status.className=`availability ${usernameAvailable?"ok":"no"}`;}catch(error){status.textContent=friendly(error);status.className="availability no";}},450);});
 async function reserveUsername(raw){
-  const username=safeHandle(raw);if(!validHandle(username))throw new Error(t("usernameInvalid"));if(!currentUser.emailVerified)throw new Error(t("emailVerifiedNeeded"));
+  const username=safeHandle(raw);if(!validHandle(username))throw new Error(t("usernameInvalid"));
   const uRef=userRef(),newRef=doc(db,"usernames",username);
   await runTransaction(db,async tx=>{
     const userSnap=await tx.get(uRef),newSnap=await tx.get(newRef);
@@ -1075,7 +1097,7 @@ $("resetCacau").addEventListener("click",async()=>{
 });
 
 async function reauthenticate(password){if(!currentUser)throw new Error(t("noAccount"));if(hasPassword()){if(!password)throw new Error(t("reauthFailed"));const credential=EmailAuthProvider.credential(currentUser.email,password);await reauthenticateWithCredential(currentUser,credential);}else if(isGoogle()){await reauthenticateWithPopup(currentUser,googleProvider);}else{throw new Error(t("reauthFailed"));}}
-$("passwordForm").addEventListener("submit",async e=>{e.preventDefault();if(!hasPassword()){notice($("passwordNotice"),t("passwordProviderOnly"),"info");return;}const oldPass=$("currentPassword").value,newPass=$("newPassword").value;if(newPass.length<6){notice($("passwordNotice"),"A nova senha precisa ter pelo menos 6 caracteres.","error");return;}const btn=$("changePasswordButton");busy(btn,true);try{await reauthenticate(oldPass);await updatePassword(currentUser,newPass);$("passwordForm").reset();await logActivity("password");notice($("passwordNotice"),t("passwordChanged"),"success");}catch(error){notice($("passwordNotice"),friendly(error),"error");}finally{busy(btn,false);}});
+$("passwordForm").addEventListener("submit",async e=>{e.preventDefault();if(!hasPassword()){notice($("passwordNotice"),t("passwordProviderOnly"),"info");return;}const oldPass=$("currentPassword").value,newPass=$("newPassword").value;if(!validGaexPassword(newPass)){notice($("passwordNotice"),"A senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, uma minúscula e um caractere especial.","error");return;}const btn=$("changePasswordButton");busy(btn,true);try{await reauthenticate(oldPass);await updatePassword(currentUser,newPass);$("passwordForm").reset();await logActivity("password");notice($("passwordNotice"),t("passwordChanged"),"success");}catch(error){notice($("passwordNotice"),friendly(error),"error");}finally{busy(btn,false);}});
 $("emailForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("newEmail").value.trim();if(!email||email===currentUser.email){notice($("emailNotice"),t("emailSame"),"error");return;}const btn=$("changeEmailButton");busy(btn,true);try{if(hasPassword())await reauthenticate($("emailCurrentPassword").value);else await reauthenticate("");await verifyBeforeUpdateEmail(currentUser,email,actionCodeSettings);await logActivity("email",email);$("emailForm").reset();notice($("emailNotice"),t("emailChangeSent"),"success");}catch(error){notice($("emailNotice"),friendly(error),"error");}finally{busy(btn,false);}});
 $("refreshActivity").addEventListener("click",refreshActivity);
 
@@ -1106,16 +1128,51 @@ $("connectGoogle").addEventListener("click",async()=>{
 $("legalGateContinue").addEventListener("click",async()=>{
   if(!currentUser || !$ ("legalGateAccept").checked){notice($("legalGateNotice"),"Marque a caixa para confirmar a aceitação dos documentos.","error");return;}
   const button=$("legalGateContinue");busy(button,true);
-  try{await setDoc(doc(db,"legalAcceptances",currentUser.uid),{uid:currentUser.uid,termsVersion:"1.0.0",policyVersion:"1.0.0",acceptedAt:serverTimestamp(),source:"updated-acceptance"});await enterApp(currentUser);if(oauthRequest.active&&profileReady)showOAuthConsent();}
+  try{await setDoc(doc(db,"legalAcceptances",currentUser.uid),{uid:currentUser.uid,termsVersion:"1.1.0",policyVersion:"1.1.0",acceptedAt:serverTimestamp(),source:"updated-acceptance"});await enterApp(currentUser);if(oauthRequest.active&&profileReady)showOAuthConsent();}
   catch(error){notice($("legalGateNotice"),friendly(error),"error");}
   finally{busy(button,false);}
 });
 $("legalGateAccept").addEventListener("change",e=>$("legalGateContinue").disabled=!e.target.checked);
 $("legalGateSignOut").addEventListener("click",async()=>{await signOut(auth);showAuth("Você saiu da conta.");});
 
+
+$("forcedPasswordForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!currentUser||!profile)return;
+  const current=$("forcedCurrentPassword").value;
+  const next=$("forcedNewPassword").value;
+  const confirm=$("forcedConfirmPassword").value;
+  if(!validGaexPassword(next)){notice($("forcedPasswordNotice"),"A senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, uma minúscula e um caractere especial.","error");return;}
+  if(next!==confirm){notice($("forcedPasswordNotice"),"As senhas novas não coincidem.","error");return;}
+  const button=$("forcedPasswordSubmit");busy(button,true);
+  try{
+    if(hasPassword()){
+      await reauthenticate(current);
+      await updatePassword(currentUser,next);
+    }else if(isGoogle()&&currentUser.email){
+      const linked=await linkWithCredential(currentUser,EmailAuthProvider.credential(currentUser.email,next));
+      currentUser=linked.user;
+    }else{
+      throw new Error("Este provedor não permite adicionar uma senha GaexID por esta tela.");
+    }
+    await updateDoc(userRef(),{passwordPolicyVersion:CURRENT_PASSWORD_POLICY,updatedAt:serverTimestamp()});
+    profile={...profile,passwordPolicyVersion:CURRENT_PASSWORD_POLICY};
+    saveProfileCache(currentUser,profile);
+    await logActivity("password","Senha atualizada para a política 1.1.0");
+    $("forcedPasswordForm").reset();
+    notice($("forcedPasswordNotice"),"Senha atualizada. Sua conta está pronta.","success");
+    enteredUid=null;
+    await enterApp(currentUser);
+    if(oauthRequest.active && profileReady) showOAuthConsent();
+  }catch(error){notice($("forcedPasswordNotice"),friendly(error),"error");}
+  finally{busy(button,false);}
+});
+$("forcedPasswordSignOut").addEventListener("click",async()=>{await signOut(auth);showAuth("Você saiu da conta.");});
+
 onAuthStateChanged(auth,user=>{
+  if(registrationFlowActive)return;
   currentUser=user;
-  if(!user){profile=null;profileReady=false;registrationPendingUser=null;enteringUid=null;enteredUid=null;if(initialProfileHandle&&!oauthRequest.active){showView("publicProfile");void loadPublicProfileByUsername(initialProfileHandle,"publicProfileContent");}else{showView("auth");if(oauthRequest.active){authNotice("Entre no GaexID para revisar a solicitação de conexão do Pré-Registros GAEX.","info");}}return;}
+  if(!user){profile=null;profileReady=false;enteringUid=null;enteredUid=null;if(initialProfileHandle&&!oauthRequest.active){showView("publicProfile");void loadPublicProfileByUsername(initialProfileHandle,"publicProfileContent");}else{showView("auth");if(oauthRequest.active){authNotice("Entre no GaexID para revisar a solicitação de conexão do Pré-Registros GAEX.","info");}}return;}
   void (async()=>{
     const googleLinked=(user.providerData||[]).some(p=>p.providerId==="google.com");
     if(googleLinked){
@@ -1126,7 +1183,6 @@ onAuthStateChanged(auth,user=>{
         }
       }catch(error){console.warn("Google account lookup:",error);}
     }
-    if(!user.emailVerified){showVerify(user);return;}
     await enterApp(user);
     if(oauthRequest.active && profileReady){showOAuthConsent();return;}
     if(initialProfileHandle && profileReady){showPage("social");$("socialSearchInput").value=`@${initialProfileHandle}`;await loadPublicProfileByUsername(initialProfileHandle,"socialProfileCard");}
