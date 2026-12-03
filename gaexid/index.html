@@ -27,7 +27,7 @@
   } catch (_) {}
 })();
 </script>
-<title>GaexID — v6.0.2</title>
+<title>GaexID — v6.0.3</title>
 <style>
 :root{color-scheme:dark;--bg:#08090b;--surface:#111318;--surface2:#171a20;--surface3:#1d2129;--line:#292e38;--line2:#343b47;--text:#f5f7fa;--muted:#9aa2af;--soft:#737c89;--accent:#f3f5f8;--accentText:#08090b;--good:#9ce6b1;--bad:#ff9d9d;--warn:#f3d38c;--shadow:0 28px 90px #0008;--radius:21px;--ease:cubic-bezier(.2,.75,.25,1)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf2;--line:#e0e4ea;--line2:#cfd5de;--text:#141820;--muted:#626d7c;--soft:#858e9a;--accent:#171b22;--accentText:#fff;--good:#18753a;--bad:#b42323;--warn:#8b5c00;--shadow:0 22px 70px #1a263014}
@@ -130,6 +130,16 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
 .oauth-state{margin-top:14px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:var(--surface2);font-size:10px;line-height:1.6}
 @media(max-width:520px){.oauth-shell{margin-top:24px}.oauth-actions{grid-template-columns:1fr}.oauth-actions .btn:first-child{order:0}}
 
+
+/* Recursos de perfil Cacau+ — ativados somente quando a associação simulada está ativa. */
+@keyframes cacauAccentFlow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.social-profile .social-profile-name h2.cacau-premium-text{display:inline-block;text-decoration:none;background-image:var(--profile-accent-gradient);background-size:200% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cacauAccentFlow 5s linear infinite}
+.social-profile .social-avatar.cacau-premium-avatar{border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--profile-accent-gradient) border-box;animation:cacauAccentFlow 5s linear infinite;background-size:auto,200% 100%}
+.profile-banner-preview.cacau-premium-border{border:2px solid transparent;background-clip:padding-box;outline:1px solid var(--profile-accent);box-shadow:0 0 18px color-mix(in srgb,var(--profile-accent) 28%,transparent)}
+:root.cacau-premium-accent .profile-banner-preview{outline-color:var(--profile-accent);box-shadow:0 0 15px color-mix(in srgb,var(--profile-accent) 22%,transparent)}
+:root[data-reduceMotion="true"] .social-profile .social-profile-name h2.cacau-premium-text,:root[data-reduceMotion="true"] .social-profile .social-avatar.cacau-premium-avatar{animation:none!important}
+@media(prefers-reduced-motion:reduce){.social-profile .social-profile-name h2.cacau-premium-text,.social-profile .social-avatar.cacau-premium-avatar{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -209,12 +219,12 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
 </main>
 
 <main id="appMain" hidden>
-  <nav class="mobile-nav" aria-label="Navegação"><button class="nav-btn active" data-page="overview" type="button">⌂ <span data-i18n="overview">Visão geral</span></button><button class="nav-btn" data-page="profile" type="button">◉ <span data-i18n="profile">Perfil</span></button><button class="nav-btn" data-page="social" type="button">◎ <span>Comunidade</span></button><button class="nav-btn" data-page="activity" type="button">◷ <span data-i18n="activity">Atividade</span></button><button class="nav-btn" data-page="cacau" type="button">✦ <span>Cacau+</span></button><button class="nav-btn" data-page="settings" type="button">⚙ <span data-i18n="settings">Preferências</span></button><button class="nav-btn" data-page="security" type="button">⬡ <span data-i18n="security">Segurança</span></button></nav>
+  <nav class="mobile-nav" aria-label="Navegação"><button class="nav-btn active" data-page="overview" type="button">⌂ <span data-i18n="overview">Visão geral</span></button><button class="nav-btn" data-page="profile" type="button">◉ <span data-i18n="profile">Perfil</span></button><button class="nav-btn" data-page="social" type="button">◎ <span>Comunidade</span></button><button class="nav-btn" data-page="activity" type="button">◷ <span data-i18n="activity">Atividade</span></button><button class="nav-btn" data-page="settings" type="button">⚙ <span data-i18n="settings">Preferências</span></button><button class="nav-btn" data-page="security" type="button">⬡ <span data-i18n="security">Segurança</span></button></nav>
   <div class="app-layout">
     <aside class="card sidebar">
       <div class="side-user"><div id="sideAvatar" class="avatar">G</div><div class="side-user-meta"><div id="sideName" class="side-user-name">GaexID User</div><div id="sideHandle" class="side-user-handle">@username</div></div></div>
       <div class="nav-label" data-i18n="workspace">ESPAÇO PESSOAL</div>
-      <nav class="side-nav"><button class="nav-btn active" data-page="overview" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span data-i18n="overview">Visão geral</span></button><button class="nav-btn" data-page="profile" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="profile">Perfil</span></button><button class="nav-btn" data-page="social" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 16a5 5 0 0 1 6 4"/></svg><span>Comunidade</span></button><button class="nav-btn" data-page="activity" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="activity">Atividade e notificações</span></button><button class="nav-btn" data-page="cacau" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c-4 3-6 6-6 10a6 6 0 0 0 12 0c0-4-2-7-6-10Z"/><path d="M9 14c.5 1.5 1.5 2.2 3 2.5"/></svg><span>Cacau+</span></button></nav>
+      <nav class="side-nav"><button class="nav-btn active" data-page="overview" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span data-i18n="overview">Visão geral</span></button><button class="nav-btn" data-page="profile" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i18n="profile">Perfil</span></button><button class="nav-btn" data-page="social" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 16a5 5 0 0 1 6 4"/></svg><span>Comunidade</span></button><button class="nav-btn" data-page="activity" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="activity">Atividade e notificações</span></button></nav>
       <div class="nav-label" data-i18n="account">CONTA</div>
       <nav class="side-nav"><button class="nav-btn" data-page="settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.4-.8l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.4.8l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.8Z"/></svg><span data-i18n="settings">Preferências</span></button><button class="nav-btn" data-page="security" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="security">Segurança</span></button></nav>
       <div class="side-bottom"><button id="sideSignOut" class="btn btn-quiet btn-block" type="button" data-i18n="signOut">Sair da conta</button></div>
@@ -223,8 +233,8 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
     <div class="content">
       <section id="page-overview" class="page active">
         <div class="page-heading"><div><h1 data-i18n="overview">Visão geral</h1><p data-i18n="overviewSub">Um resumo rápido da sua conta GaexID.</p></div><span id="verifiedBadge" class="pill"><i></i><span data-i18n="verified">Conta autenticada</span></span></div>
-        <div class="hero"><div class="hero-inner"><span class="pill"><i></i><span data-i18n="accountActive">CONTA ATIVA</span></span><h2><span data-i18n="hello">Olá,</span> <span id="heroName">Gabriel</span>.</h2><p data-i18n="heroCopy">Sua identidade digital está pronta. Gerencie seu perfil, preferências e benefícios em um só lugar.</p><div class="hero-actions"><button class="btn btn-primary" type="button" data-goto="profile" data-i18n="editProfile">Editar perfil</button><button class="btn btn-secondary" type="button" data-goto="cacau" data-i18n="viewCacau">Ver Cacau+</button></div></div></div>
-        <div class="stats"><article class="stat"><div class="stat-label" data-i18n="usernameLabel">Username global</div><div id="overviewUsername" class="stat-value">@—</div><div class="stat-help" data-i18n="uniqueHandle">Identificador único da sua conta</div></article><article class="stat"><div class="stat-label" data-i18n="membership">Cacau+</div><div id="overviewCacau" class="stat-value">—</div><div id="overviewCacauHelp" class="stat-help">—</div></article><article class="stat"><div class="stat-label" data-i18n="memberSince">Conta criada</div><div id="overviewCreated" class="stat-value">—</div><div class="stat-help" data-i18n="gaexIdAccount">Sua conta GaexID</div></article></div>
+        <div class="hero"><div class="hero-inner"><span class="pill"><i></i><span data-i18n="accountActive">CONTA ATIVA</span></span><h2><span data-i18n="hello">Olá,</span> <span id="heroName">Gabriel</span>.</h2><p data-i18n="heroCopy">Sua identidade digital está pronta. Gerencie seu perfil, preferências e benefícios em um só lugar.</p><div class="hero-actions"><button class="btn btn-primary" type="button" data-goto="profile" data-i18n="editProfile">Editar perfil</button></div></div></div>
+        <div class="stats"><article class="stat"><div class="stat-label" data-i18n="usernameLabel">Username global</div><div id="overviewUsername" class="stat-value">@—</div><div class="stat-help" data-i18n="uniqueHandle">Identificador único da sua conta</div></article><article class="stat"><div class="stat-label" data-i18n="memberSince">Conta criada</div><div id="overviewCreated" class="stat-value">—</div><div class="stat-help" data-i18n="gaexIdAccount">Sua conta GaexID</div></article></div>
         <div class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="quickAccess">Acesso rápido</h2><p data-i18n="quickAccessSub">Atalhos para gerenciar sua identidade.</p></div></div><div class="panel-grid"><button class="btn btn-secondary" type="button" data-goto="profile" data-i18n="updateProfile">Atualizar perfil</button><button class="btn btn-secondary" type="button" data-goto="activity" data-i18n="viewActivity">Ver atividade recente</button></div></div>
       </section>
 
@@ -242,8 +252,8 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
               <strong style="font-size:11px">Personalização do perfil</strong>
               <div id="bannerPreview" class="profile-banner-preview"></div>
               <div class="profile-extra-grid">
-                <label class="field"><span class="label">Banner</span><input id="bannerInput" class="input" type="file" accept="image/png,image/jpeg,image/webp"><small class="field-help">Imagem horizontal, até 5 MB.</small><button id="removeBanner" class="btn btn-quiet btn-small" type="button">Remover banner</button></label>
-                <label class="field"><span class="label">Cor de destaque</span><select id="accentColor" class="select"><option value="graphite">Grafite</option><option value="blue">Azul</option><option value="violet">Violeta</option><option value="green">Verde</option><option value="orange">Laranja</option></select><small class="field-help">Personaliza detalhes visuais do perfil.</small></label>
+                <label class="field"><span class="label">Banner</span><input id="bannerInput" class="input" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small class="field-help">Imagem horizontal. GIF animado (até 2 MB) é exclusivo Cacau+.</small><button id="removeBanner" class="btn btn-quiet btn-small" type="button">Remover banner</button></label>
+                <label class="field"><span class="label">Cor de destaque</span><select id="accentColor" class="select"><option value="graphite">Grafite</option><option value="blue">Azul</option><option value="violet">Violeta</option><option value="green">Verde</option><option value="orange">Laranja</option><option value="cacao-gold" data-premium-accent="true" disabled>Cacau Gold · animado (Cacau+)</option><option value="cacao-aurora" data-premium-accent="true" disabled>Aurora · animado (Cacau+)</option><option value="cacao-nebula" data-premium-accent="true" disabled>Nebula · animado (Cacau+)</option><option value="cacao-flame" data-premium-accent="true" disabled>Flame · animado (Cacau+)</option></select><small class="field-help">Personaliza detalhes visuais do perfil.</small><small id="premiumProfileNote" class="field-help">Cores animadas e banners GIF são benefícios Cacau+.</small></label>
                 <label class="field" style="grid-column:1/-1"><span class="label">Site ou link público</span><input id="websiteURL" class="input" type="url" maxlength="300" placeholder="https://exemplo.com"><small class="field-help">Não inclua telefone, endereço ou informações privadas.</small></label>
               </div>
             </div>
@@ -279,20 +289,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
         <div class="page-heading"><div><h1 data-i18n="activity">Atividade e notificações</h1><p data-i18n="activitySub">Acompanhe as alterações recentes feitas na sua conta.</p></div><button id="refreshActivity" class="btn btn-secondary btn-small" type="button" data-i18n="refresh">Atualizar</button></div>
         <div class="panel"><div class="panel-head"><div><h2 data-i18n="recentEvents">Eventos recentes</h2><p data-i18n="activityStored">Histórico armazenado no seu perfil.</p></div></div><div id="activityList" class="activity-list"><div class="empty" data-i18n="loading">Carregando...</div></div></div>
       </section>
-
-      <section id="page-cacau" class="page">
-        <div class="page-heading"><div><h1>Cacau+</h1><p data-i18n="cacauSub">Gerencie seu plano e veja o estado atual da sua conta.</p></div><span class="pill">✦ PREMIUM · DEMO</span></div>
-        <div class="cacau-hero"><div class="cacau-hero-mark">✦</div><div class="cacau-hero-copy"><span class="cacau-kicker" data-i18n="cacauDemoLabel">AMBIENTE DE DEMONSTRAÇÃO</span><h2>Cacau+</h2><p data-i18n="cacauIntro">Escolha uma modalidade para testar a experiência Cacau+. Esta tela não realiza cobranças.</p></div><div class="cacau-hero-orbit" aria-hidden="true">C+</div></div>
-        <div id="cacauActive" class="active-plan active-plan-v2" hidden><div class="active-plan-content"><div class="active-title-line"><strong data-i18n="simulationComplete">Simulação concluída</strong><span class="pill"><i></i><span data-i18n="simulated">Simulado</span></span></div><div class="active-plan-meta"><div><small data-i18n="activePlanLabel">Plano selecionado</small><strong id="cacauPlanLabel">—</strong></div><div><small data-i18n="activatedAtLabel">Data da simulação</small><strong id="cacauActivatedAt">—</strong></div><div><small data-i18n="receiptLabel">Referência de teste</small><strong id="cacauReceipt">—</strong></div></div><span id="cacauActiveDesc" class="active-plan-note">Ativação demonstrativa vinculada à sua conta.</span></div><div class="active-actions"><button id="resetCacau" class="btn btn-secondary btn-small" type="button" data-i18n="resetSimulation">Resetar simulação</button></div></div>
-        <div id="cacauPlans" class="plan-grid">
-          <article class="plan"><span class="plan-tag" data-i18n="monthlyPlan">PLANO FLEXÍVEL</span><h2 data-i18n="monthlyName">Cacau+ Mensal</h2><div class="plan-price">R$ 4,90 <small data-i18n="perMonth">/ mês</small></div><p data-i18n="monthlyDesc">Uma demonstração de plano mensal.</p><ul><li data-i18n="benefitOne">Benefícios Cacau+</li><li data-i18n="cacauBenefitProfile">Ativação vinculada ao seu perfil GaexID</li><li data-i18n="cacauBenefitHistory">Registro da simulação no histórico</li></ul><div class="plan-footnote"><span data-i18n="planValueLabel">Valor demonstrativo</span><strong data-i18n="planNoCharge">Sem cobrança</strong></div><button class="btn btn-secondary btn-block" type="button" data-plan="monthly" data-i18n="testMonthly">Testar plano mensal</button></article>
-          <article class="plan featured"><span class="plan-tag" data-i18n="lifetimePlan">PAGAMENTO ÚNICO · DEMO</span><h2 data-i18n="lifetimeName">Cacau+ Vitalício</h2><div class="plan-price">R$ 19,90 <small data-i18n="oneTime">/ único</small></div><p data-i18n="lifetimeDesc">Uma demonstração de acesso vitalício.</p><ul><li data-i18n="benefitOne">Benefícios Cacau+</li><li data-i18n="cacauBenefitProfile">Ativação vinculada ao seu perfil GaexID</li><li data-i18n="cacauBenefitHistory">Registro da simulação no histórico</li></ul><div class="plan-footnote"><span data-i18n="planValueLabel">Valor demonstrativo</span><strong data-i18n="planNoCharge">Sem cobrança</strong></div><button class="btn btn-primary btn-block" type="button" data-plan="lifetime" data-i18n="testLifetime">Testar plano vitalício</button></article>
-        </div>
-        <div class="cacau-benefits"><h3 data-i18n="cacauBenefits">O que está sendo testado</h3><div><span>01</span><p data-i18n="cacauBenefitProfile">Ativação vinculada ao seu perfil GaexID</p></div><div><span>02</span><p data-i18n="cacauBenefitStatus">Estado do plano no painel</p></div><div><span>03</span><p data-i18n="cacauBenefitHistory">Registro da simulação no histórico</p></div></div>
-        <div class="warning"><strong data-i18n="simulationWarningTitle">Modo de simulação:</strong> <span data-i18n="cacauDemoNote">Os valores são apenas exemplos de interface. Nenhuma compra, assinatura ou transferência PIX acontece.</span></div><div id="cacauNotice" class="notice" style="margin-top:13px" role="status" aria-live="polite"></div>
-      </section>
-
-      <section id="page-settings" class="page">
+<section id="page-settings" class="page">
         <div class="page-heading"><div><h1 data-i18n="settings">Preferências</h1><p data-i18n="settingsSub">Ajuste a aparência e o comportamento da interface.</p></div></div>
         <div class="panel"><div class="panel-head"><div><h2 data-i18n="appearance">Aparência e idioma</h2><p data-i18n="appearanceSub">Suas escolhas são sincronizadas com sua conta.</p></div></div>
           <div class="settings-row"><div><strong data-i18n="theme">Tema</strong><small data-i18n="themeHelp">Escolha entre aparência escura e clara.</small></div><select id="themeSelect" class="select" style="width:auto;min-width:125px"><option value="dark" data-i18n="dark">Escuro</option><option value="light" data-i18n="light">Claro</option></select></div>
@@ -312,7 +309,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
         <div class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="session">Sessão atual</h2><p data-i18n="sessionHelp">Encerre a sessão neste navegador.</p></div></div><div id="securityEmail" style="margin-bottom:13px;color:var(--muted);font-size:11px;overflow-wrap:anywhere">—</div><button id="securitySignOut" class="btn btn-secondary" type="button" data-i18n="signOut">Sair da conta</button></div>
         <div class="panel danger" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="deleteAccount">Excluir conta</h2><p data-i18n="deleteWarning">Esta ação é permanente e não pode ser desfeita.</p></div></div><p data-i18n="deleteExplain">A exclusão remove seu usuário do Firebase Authentication, seu perfil, seu username reservado e o histórico criado por este protótipo.</p><button id="openDelete" class="btn btn-danger" type="button" data-i18n="deleteMyAccount">Excluir minha conta</button></div>
       </section>
-      <p class="footer"><strong>GaexID</strong> · v6.0.2 · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração. Cacau+ está em modo simulado.</span></p>
+      <p class="footer"><strong>GaexID</strong> · v6.0.3 · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração.</span></p>
     </div>
   </div>
 </main>
@@ -355,8 +352,6 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
     </section>
   </div>
 </main>
-
-<div id="purchaseModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="purchaseTitle"><div class="modal"><span class="cacau-kicker" data-i18n="cacauDemoLabel">AMBIENTE DE DEMONSTRAÇÃO</span><h2 id="purchaseTitle" data-i18n="activateCacau">Simular ativação do Cacau+</h2><p id="purchaseCopy" class="modal-copy"></p><div class="simulation-summary"><div><span data-i18n="activePlanLabel">Plano selecionado</span><strong id="purchasePlan">—</strong></div><div><span data-i18n="planValueLabel">Valor demonstrativo</span><strong id="purchasePrice">—</strong></div></div><div class="simulation-steps"><div><i>1</i><span>Revisar modalidade</span></div><div><i>2</i><span>Confirmar simulação</span></div><div><i>3</i><span>Atualizar seu painel</span></div></div><div class="warning"><span data-i18n="cacauDemoNote">Os valores são apenas exemplos de interface. Nenhuma compra, assinatura ou transferência PIX acontece.</span></div><div class="modal-actions"><button id="cancelPurchase" class="btn btn-secondary" type="button" data-i18n="cancel">Cancelar</button><button id="confirmPurchase" class="btn btn-primary" type="button" data-i18n="confirmPlan">Confirmar plano demonstrativo</button></div></div></div>
 <div id="deleteModal" class="modal-bg" hidden role="dialog" aria-modal="true" aria-labelledby="deleteTitle"><div class="modal"><h2 id="deleteTitle" data-i18n="deleteConfirmTitle">Excluir sua conta?</h2><p class="modal-copy" data-i18n="deleteConfirmSub">Esta ação é permanente. Digite DELETE para confirmar e valide sua identidade.</p><div id="deleteNotice" class="notice"></div><label class="field"><span class="label" data-i18n="typeDelete">Digite DELETE para continuar</span><input id="deletePhrase" class="input" type="text" autocomplete="off"></label><label id="deletePasswordWrap" class="field"><span class="label" data-i18n="currentPassword">Senha atual</span><input id="deletePassword" class="input" type="password" autocomplete="current-password"></label><p id="deleteGoogleNote" class="tiny-note" hidden data-i18n="googleReauth">O Google abrirá uma janela para confirmar sua identidade novamente.</p><div class="modal-actions"><button id="cancelDelete" class="btn btn-secondary" type="button" data-i18n="cancel">Cancelar</button><button id="confirmDelete" class="btn btn-danger" type="button" data-i18n="deletePermanently">Excluir permanentemente</button></div></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -372,8 +367,9 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp,
-  runTransaction, collection, addDoc, getDocs, getCountFromServer, query, where, orderBy, limit, writeBatch
+  runTransaction, collection, addDoc, getDocs, getCountFromServer, query, where, orderBy, limit, writeBatch, onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getStorage, ref as storageRef, refFromURL, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDfpHMRMRdRwDvY-oqtdVxJD5p_oCdmFnA",
@@ -438,6 +434,7 @@ try {
 }
 const auth = getAuth(app);
 const db = getFirestore(app);
+const storage = getStorage(app);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 const actionCodeSettings = { url: "https://gaexgames.github.io/gaexid/", handleCodeInApp: false };
@@ -449,7 +446,7 @@ const gaexReturnTo = (() => {
     const raw = new URLSearchParams(window.location.search).get("returnTo");
     if (!raw) return null;
     const target = new URL(raw, window.location.origin);
-    const validPath = target.pathname === "/pre-registration" || target.pathname === "/pre-registration/";
+    const validPath = ["/pre-registration", "/pre-registration/", "/cacau+", "/cacau+/"].includes(target.pathname);
     return target.origin === "https://gaexgames.github.io" && validPath ? target.href : null;
   } catch {
     return null;
@@ -461,7 +458,7 @@ function returnToCallingSite() {
   gaexReturnStarted = true;
   window.location.replace(gaexReturnTo);
 }
-let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, selectedPlan = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null, oauthConnectionsLoadedUid = null;
+let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, selectedBannerIsGif = false, cacauMembership = null, cacauMembershipUnsubscribe = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null, oauthConnectionsLoadedUid = null;
 const languages = ["pt-BR", "en-US", "es-ES"];
 const text = {
   "pt-BR": {
@@ -695,8 +692,81 @@ async function ensureUserDocument(user,registration=null){
   return result;
 }
 async function logActivity(type,detail=""){if(!currentUser)return;const titles={account_created:"activityAccountCreated",login:"activityLogin",google:"activityGoogle",google_linked:"activityGoogleLinked",profile:"activityProfile",photo:"activityPhoto",username:"activityUsername",password:"activityPassword",email:"activityEmail",cacau:"activityCacau",logout:"activityLogout",friend_request:"Solicitação de amizade enviada",friend_accepted:"Amizade aceita",follow:"Novo perfil seguido",unfollow:"Perfil deixado de seguir"};try{await addDoc(collection(db,"users",currentUser.uid,"activity"),{type,title:t(titles[type]||"activityProfile"),detail:String(detail||"").slice(0,180),createdAt:serverTimestamp()});}catch(err){console.warn("Activity log was not saved:",err);}}
-function renderProfile(){if(!profile||!currentUser)return;const name=profile.displayName||currentUser.displayName||currentUser.email?.split("@")[0]||"GaexID";const handle=profile.username?`@${profile.username}`:"@—";$("sideName").textContent=name;$("sideHandle").textContent=handle;setAvatar($("sideAvatar"),name,currentUser.email,profile.photoURL);setAvatar($("profileAvatar"),name,currentUser.email,selectedPhoto===null?profile.photoURL:selectedPhoto);$("heroName").textContent=name;$("overviewUsername").textContent=handle;$("overviewCacau").textContent=profile.cacauPlus?"Ativo":"Inativo";$("overviewCacauHelp").textContent=profile.cacauPlus?`${planLabel(profile.cacauPlusPlan)} · simulação`:"Nenhuma ativação de teste";$("overviewCreated").textContent=formatDate(profile.createdAt);$("cacauActive").hidden=!profile.cacauPlus;$("cacauPlans").hidden=Boolean(profile.cacauPlus);$("cacauActiveDesc").textContent=`${planLabel(profile.cacauPlusPlan)} · modo de simulação`;$("cacauPlanLabel").textContent=planLabel(profile.cacauPlusPlan);$("cacauActivatedAt").textContent=formatDate(profile.cacauPlusUpdatedAt);$("cacauReceipt").textContent=profile.cacauPlusReceipt||"—";$("profileDisplayName").value=name;$("profileUsername").value=profile.username||"";$("profileBio").value=profile.bio||"";$("accentColor").value=profile.accentColor||"graphite";const accentMap={graphite:"#717b8b",blue:"#3b82f6",violet:"#8b5cf6",green:"#16a36a",orange:"#ea8a2c"};document.documentElement.style.setProperty("--profile-accent",accentMap[profile.accentColor]||accentMap.graphite);$("websiteURL").value=profile.websiteURL||"";$("bannerPreview").style.backgroundImage=profile.bannerURL?`url("${profile.bannerURL}")`:"";$("profileVisibility").value=profile.profileVisibility||"public";$("showFriends").checked=profile.showFriends!==false;$("showFollowers").checked=profile.showFollowers!==false;$("showFollowing").checked=profile.showFollowing!==false;$("showGames").checked=profile.showGames!==false;$("handlePreview").textContent=handle;$("userUid").textContent=currentUser.uid;$("securityEmail").textContent=currentUser.email||"";$("themeSelect").value=profile.theme||"dark";$("settingsLanguage").value=profile.language||lang;$("reduceMotion").checked=Boolean(profile.reduceMotion);$("passwordProviderNote").textContent=hasPassword()?"":"";$("passwordForm").querySelectorAll("input,button").forEach(el=>el.disabled=!hasPassword());$("passwordProviderNote").textContent=hasPassword()?"":t("passwordProviderOnly");$("deletePasswordWrap").hidden=!hasPassword();$("deleteGoogleNote").hidden=hasPassword();$("googleConnectionState").textContent=isGoogle()?t("googleConnected"):t("googleNotConnected");$("connectGoogle").disabled=isGoogle()||!hasPassword();$("connectGoogle").textContent=isGoogle()?t("googleConnected"):t("googleConnect");if(profileReady)saveProfileCache(currentUser,profile);}
-function planLabel(plan){return plan==="lifetime"?t("planLifetime"):plan==="monthly"?t("planMonthly"):"Cacau+";}
+const PREMIUM_ACCENTS={
+  "cacao-gold":{color:"#d6ad62",gradient:"linear-gradient(90deg,#8f5b25,#f4d78c,#fff0c3,#bb8338,#8f5b25)"},
+  "cacao-aurora":{color:"#54c7b2",gradient:"linear-gradient(90deg,#287e8b,#62d6b6,#b8a5ff,#5aa8e8,#287e8b)"},
+  "cacao-nebula":{color:"#a78bfa",gradient:"linear-gradient(90deg,#5434a4,#b68cff,#f1a7db,#6c7be8,#5434a4)"},
+  "cacao-flame":{color:"#ef8b4a",gradient:"linear-gradient(90deg,#9c352e,#ef8b4a,#ffd16b,#e64b38,#9c352e)"}
+};
+function isCacauPlusActive(){
+  if(!cacauMembership||cacauMembership.status!=="active"||cacauMembership.mode!=="simulation")return false;
+  if(cacauMembership.expiresAt==null)return true;
+  const expiry=typeof cacauMembership.expiresAt.toMillis==="function"?cacauMembership.expiresAt.toMillis():new Date(cacauMembership.expiresAt).getTime();
+  return Number.isFinite(expiry)&&expiry>Date.now();
+}
+function applyAccentStyle(target,value){
+  if(!target)return;
+  const standard={graphite:{color:"#717b8b",gradient:"linear-gradient(90deg,#717b8b,#a6afbc,#717b8b)"},blue:{color:"#3b82f6",gradient:"linear-gradient(90deg,#2563eb,#60a5fa,#2563eb)"},violet:{color:"#8b5cf6",gradient:"linear-gradient(90deg,#7c3aed,#c4b5fd,#7c3aed)"},green:{color:"#16a36a",gradient:"linear-gradient(90deg,#15803d,#4ade80,#15803d)"},orange:{color:"#ea8a2c",gradient:"linear-gradient(90deg,#c2410c,#fdba74,#c2410c)"}};
+  const chosen=PREMIUM_ACCENTS[value]||standard[value]||standard.graphite;
+  target.style.setProperty("--profile-accent",chosen.color);
+  target.style.setProperty("--profile-accent-gradient",chosen.gradient);
+  target.classList.toggle("cacau-premium-accent",Boolean(PREMIUM_ACCENTS[value]));
+}
+async function downgradeExpiredAccent(user){
+  if(!profile||!PREMIUM_ACCENTS[profile.accentColor]||currentUser?.uid!==user.uid)return;
+  const next={...profile,accentColor:"graphite"};
+  try{
+    const batch=writeBatch(db);
+    batch.update(userRef(user),{accentColor:"graphite",updatedAt:serverTimestamp()});
+    batch.set(publicProfileRef(user),makePublicProfileData(user.uid,{...next,createdAt:profile.createdAt||new Date()}));
+    await batch.commit();profile=next;saveProfileCache(user,profile);renderProfile();
+    toast("A cor animada foi revertida porque a simulação Cacau+ não está ativa.");
+  }catch(error){console.warn("Premium accent fallback:",error);}
+}
+function watchCacauMembership(user){
+  if(cacauMembershipUnsubscribe){cacauMembershipUnsubscribe();cacauMembershipUnsubscribe=null;}
+  cacauMembership=null;
+  if(!user)return;
+  cacauMembershipUnsubscribe=onSnapshot(doc(db,"cacauPlusDemo",user.uid),snap=>{
+    cacauMembership=snap.exists()?snap.data():null;
+    if(currentUser?.uid===user.uid&&profileReady){
+      if(!isCacauPlusActive()&&profile&&PREMIUM_ACCENTS[profile.accentColor])void downgradeExpiredAccent(user);
+      renderProfile();
+    }
+  },error=>{console.warn("Cacau+ status unavailable:",error);cacauMembership=null;if(currentUser?.uid===user.uid&&profileReady)renderProfile();});
+}
+async function deleteStoredBanner(url){
+  if(typeof url!=="string"||!url.startsWith("https://firebasestorage.googleapis.com/"))return;
+  try{await deleteObject(refFromURL(storage,url));}catch(error){console.warn("Old profile banner cleanup:",error);}
+}
+function renderProfile(){
+  if(!profile||!currentUser)return;
+  const name=profile.displayName||currentUser.displayName||currentUser.email?.split("@")[0]||"GaexID";
+  const handle=profile.username?`@${profile.username}`:"@—";
+  const premium=isCacauPlusActive();
+  $("sideName").textContent=name;$("sideHandle").textContent=handle;
+  setAvatar($("sideAvatar"),name,currentUser.email,profile.photoURL);
+  setAvatar($("profileAvatar"),name,currentUser.email,selectedPhoto===null?profile.photoURL:selectedPhoto);
+  $("heroName").textContent=name;$("overviewUsername").textContent=handle;$("overviewCreated").textContent=formatDate(profile.createdAt);
+  $("profileDisplayName").value=name;$("profileUsername").value=profile.username||"";$("profileBio").value=profile.bio||"";
+  $("accentColor").value=profile.accentColor||"graphite";
+  document.querySelectorAll("[data-premium-accent]").forEach(option=>option.disabled=!premium);
+  $("premiumProfileNote").textContent=premium?"Cacau+ ativo: cores animadas e banners GIF estão liberados.":"Cores animadas e banners GIF são exclusivos Cacau+. A associação atual é consultada pelo site Cacau+.";
+  applyAccentStyle(document.documentElement,profile.accentColor||"graphite");
+  $("websiteURL").value=profile.websiteURL||"";
+  const bannerPreviewUrl=selectedBanner===null?(profile.bannerURL||""):selectedBanner;$("bannerPreview").style.backgroundImage=bannerPreviewUrl?`url("${bannerPreviewUrl}")`:"";
+  $("bannerPreview").classList.toggle("cacau-premium-border",premium&&Boolean(profile.bannerURL));
+  $("profileVisibility").value=profile.profileVisibility||"public";
+  $("showFriends").checked=profile.showFriends!==false;$("showFollowers").checked=profile.showFollowers!==false;$("showFollowing").checked=profile.showFollowing!==false;$("showGames").checked=profile.showGames!==false;
+  $("handlePreview").textContent=handle;$("userUid").textContent=currentUser.uid;$("securityEmail").textContent=currentUser.email||"";
+  $("themeSelect").value=profile.theme||"dark";$("settingsLanguage").value=profile.language||lang;$("reduceMotion").checked=Boolean(profile.reduceMotion);
+  $("passwordProviderNote").textContent=hasPassword()?"":t("passwordProviderOnly");
+  $("passwordForm").querySelectorAll("input,button").forEach(el=>el.disabled=!hasPassword());
+  $("deletePasswordWrap").hidden=!hasPassword();$("deleteGoogleNote").hidden=hasPassword();
+  $("googleConnectionState").textContent=isGoogle()?t("googleConnected"):t("googleNotConnected");
+  $("connectGoogle").disabled=isGoogle()||!hasPassword();$("connectGoogle").textContent=isGoogle()?t("googleConnected"):t("googleConnect");
+  if(profileReady)saveProfileCache(currentUser,profile);
+}
 async function refreshActivity(){if(!currentUser)return;const list=$("activityList");list.innerHTML=`<div class="empty">${t("loading")}</div>`;try{const q=query(collection(db,"users",currentUser.uid,"activity"),orderBy("createdAt","desc"),limit(40));const snap=await getDocs(q);if(snap.empty){list.innerHTML=`<div class="empty">${t("noActivity")}</div>`;return;}const icons={account_created:"✦",login:"↗",google:"G",google_linked:"G",profile:"◉",photo:"▧",username:"@",password:"⌑",email:"✉",cacau:"✧",logout:"↙",friend_request:"＋",friend_accepted:"◎",follow:"⇢",unfollow:"↶"};list.innerHTML="";snap.forEach(docSnap=>{const d=docSnap.data();const item=document.createElement("article");item.className="activity-item";const icon=document.createElement("div");icon.className="activity-icon";icon.textContent=icons[d.type]||"•";const body=document.createElement("div");const title=document.createElement("div");title.className="activity-title";title.textContent=d.title||t("activityProfile");const detail=document.createElement("div");detail.className="activity-detail";detail.textContent=d.detail||"";body.append(title,detail);const date=document.createElement("div");date.className="activity-date";date.textContent=formatDate(d.createdAt);item.append(icon,body,date);list.append(item);});}catch(error){list.textContent=friendly(error);}}
 function profileCacheKey(user){return `gaexid.profile.v601.${user.uid}`;}
 function isEmbeddedImage(value){return typeof value==="string"&&/^data:image\//i.test(value);}
@@ -721,7 +791,7 @@ function saveProfileCache(user,value){
   }catch(error){console.warn("Profile cache was not saved:",error);}
 }
 function optimisticProfile(user){return {uid:user.uid,email:user.email||"",displayName:user.displayName||user.email?.split("@")[0]||"GaexID User",username:null,photoURL:user.photoURL||"",createdAt:new Date().toISOString(),theme:localStorage.getItem("gaexid.theme")||"dark",language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null,bio:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true};}
-function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","resetCacau","themeSelect","settingsLanguage","reduceMotion","connectGoogle","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames","bannerInput","removeBanner","accentColor","websiteURL"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle());});document.querySelectorAll("[data-plan]").forEach(el=>el.disabled=!profileReady);}
+function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","themeSelect","settingsLanguage","reduceMotion","connectGoogle","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames","bannerInput","removeBanner","accentColor","websiteURL"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle());});}
 async function enterApp(user,activityType=null){
   if(enteringUid===user.uid)return;
   if(enteredUid===user.uid&&profileReady){returnToCallingSite();return;}
@@ -750,7 +820,7 @@ async function enterApp(user,activityType=null){
       notice($("forcedPasswordNotice"),"Esta conta ainda precisa aderir ao novo padrão de senha.","info");
       showView("passwordGate");return;
     }
-    profile=fresh;setProfileReady(true);enteredUid=user.uid;
+    profile=fresh;setProfileReady(true);enteredUid=user.uid;watchCacauMembership(user);
     applyTheme(profile.theme||"dark",false);applyLanguage(profile.language||lang,false);applyMotion(profile.reduceMotion,false);
     renderProfile();
     // Atividade só consulta o Firestore quando a aba é aberta pelo usuário.
@@ -829,12 +899,12 @@ let activePublicProfileData=null,activePublicProfileUid=null;
 async function renderPublicProfile(uid,data,container){
   activePublicProfileUid=uid;activePublicProfileData=data;
   container.replaceChildren();
-  const wrap=document.createElement("div");wrap.className="social-profile";const accentMap={graphite:"#717b8b",blue:"#3b82f6",violet:"#8b5cf6",green:"#16a36a",orange:"#ea8a2c"};wrap.style.setProperty("--profile-accent",accentMap[data.accentColor]||accentMap.graphite);
+  const wrap=document.createElement("div");wrap.className="social-profile";applyAccentStyle(wrap,data.accentColor||"graphite");
   const banner=document.createElement("div");banner.className="public-banner";if(data.bannerURL)banner.style.backgroundImage=`url("${data.bannerURL}")`;wrap.append(banner);
   const header=document.createElement("div");header.className="social-profile-head";
-  const avatar=document.createElement("div");avatar.className="social-avatar";setAvatar(avatar,data.displayName,"",data.photoURL);
+  const avatar=document.createElement("div");avatar.className="social-avatar";if(PREMIUM_ACCENTS[data.accentColor])avatar.classList.add("cacau-premium-avatar");setAvatar(avatar,data.displayName,"",data.photoURL);
   const identity=document.createElement("div");identity.className="social-profile-name";
-  const name=document.createElement("h2");name.textContent=data.displayName||"Usuário GaexID";
+  const name=document.createElement("h2");name.textContent=data.displayName||"Usuário GaexID";name.classList.toggle("cacau-premium-text",Boolean(PREMIUM_ACCENTS[data.accentColor]));
   const handle=document.createElement("div");handle.className="social-handle";handle.textContent=data.username?`@${data.username}`:"Username não definido";
   identity.append(name,handle);header.append(avatar,identity);wrap.append(header);
   const bio=document.createElement("p");bio.className="social-bio";bio.textContent=data.bio||"Este usuário ainda não adicionou uma biografia.";wrap.append(bio);
@@ -988,7 +1058,7 @@ async function deleteSocialData(){
   await deleteDoc(publicProfileRef());
 }
 
-function showAuth(message=""){profile=null;currentUser=null;showView("auth");if(message)authNotice(message,"info");}
+function showAuth(message=""){if(cacauMembershipUnsubscribe){cacauMembershipUnsubscribe();cacauMembershipUnsubscribe=null;}cacauMembership=null;profile=null;currentUser=null;showView("auth");if(message)authNotice(message,"info");}
 function showPage(name){document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===`page-${name}`));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="activity")refreshActivity();if(name==="social")refreshFriendRequests();if(name==="security")void loadOAuthConnections();window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
 document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
 document.querySelectorAll("[data-goto]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.goto)));
@@ -1098,11 +1168,31 @@ async function compressBanner(file){
     return encodeJpegUnderLimit(canvas,110000,.74,64);
   }finally{bitmap.close?.();}
 }
-$("bannerInput").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{selectedBanner=await compressBanner(file);$("bannerPreview").style.backgroundImage=`url("${selectedBanner}")`;toast("Banner atualizado. Salve o perfil para confirmar.");}catch(error){notice($("profileNotice"),error.message,"error");}finally{e.target.value="";}});
-$("removeBanner").addEventListener("click",()=>{selectedBanner="";$("bannerPreview").style.backgroundImage="";toast("Banner removido. Salve o perfil para confirmar.");});
+$("bannerInput").addEventListener("change",async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+    const previouslySelectedGif=selectedBannerIsGif&&selectedBanner&&selectedBanner!==profile?.bannerURL?selectedBanner:null;
+    if(file.type==="image/gif"){
+      if(!isCacauPlusActive())throw new Error("Banners GIF animados são exclusivos do Cacau+.");
+      if(file.size>2*1024*1024)throw new Error("O GIF pode ter no máximo 2 MB.");
+      const path=`profileBanners/${currentUser.uid}/${Date.now()}-${Math.random().toString(36).slice(2,9)}.gif`;
+      const objectRef=storageRef(storage,path);
+      await uploadBytes(objectRef,file,{contentType:"image/gif",cacheControl:"public,max-age=3600"});
+      selectedBanner=await getDownloadURL(objectRef);selectedBannerIsGif=true;
+    }else{
+      selectedBanner=await compressBanner(file);selectedBannerIsGif=false;
+    }
+    if(previouslySelectedGif)void deleteStoredBanner(previouslySelectedGif);
+    $("bannerPreview").style.backgroundImage=`url("${selectedBanner}")`;
+    $("bannerPreview").classList.toggle("cacau-premium-border",isCacauPlusActive());
+    toast("Banner atualizado. Salve o perfil para confirmar.");
+  }catch(error){notice($("profileNotice"),error.message||friendly(error),"error");}
+  finally{e.target.value="";}
+});
+$("removeBanner").addEventListener("click",async()=>{if(selectedBannerIsGif&&selectedBanner&&selectedBanner!==profile?.bannerURL)await deleteStoredBanner(selectedBanner);selectedBanner="";selectedBannerIsGif=false;$("bannerPreview").style.backgroundImage="";toast("Banner removido. Salve o perfil para confirmar.");});
 $("photoInput").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{selectedPhoto=await compressPhoto(file);setAvatar($("profileAvatar"),profile?.displayName,currentUser?.email,selectedPhoto);toast(t("photoSaved"));}catch(error){notice($("profileNotice"),error.message||friendly(error),"error");}finally{e.target.value="";}});
 $("removePhoto").addEventListener("click",()=>{selectedPhoto="";setAvatar($("profileAvatar"),profile?.displayName,currentUser?.email,"");toast(t("photoRemoved"));});
-$("discardProfile").addEventListener("click",()=>{selectedPhoto=null;selectedBanner=null;renderProfile();clearNotice($("profileNotice"));});
+$("discardProfile").addEventListener("click",async()=>{if(selectedBannerIsGif&&selectedBanner&&selectedBanner!==profile?.bannerURL)await deleteStoredBanner(selectedBanner);selectedPhoto=null;selectedBanner=null;selectedBannerIsGif=false;renderProfile();clearNotice($("profileNotice"));});
 $("profileUsername").addEventListener("input",()=>{const value=safeHandle($("profileUsername").value);$("handlePreview").textContent=value?`@${value}`:"@—";usernameAvailable=null;const status=$("usernameStatus");status.className="availability";if(!value){status.textContent="";return;}if(!validHandle(value)){status.textContent=t("usernameInvalid");status.className="availability no";return;}if(value===profile?.username){status.textContent=t("usernameSame");status.className="availability";return;}status.textContent="";clearTimeout(usernameCheckTimer);usernameCheckTimer=setTimeout(async()=>{try{const snap=await getDoc(doc(db,"usernames",value));if($("profileUsername").value.trim().toLowerCase()!==value)return;usernameAvailable=!snap.exists()||snap.data().uid===currentUser.uid;status.textContent=usernameAvailable?t("usernameFree"):t("usernameTaken");status.className=`availability ${usernameAvailable?"ok":"no"}`;}catch(error){status.textContent=friendly(error);status.className="availability no";}},450);});
 async function reserveUsername(raw){
   const username=safeHandle(raw);if(!validHandle(username))throw new Error(t("usernameInvalid"));
@@ -1134,7 +1224,7 @@ $("profileForm").addEventListener("submit",async e=>{
   if(bio.length>160){notice($("profileNotice"),"A biografia pode ter no máximo 160 caracteres.","error");return;}
   if(wanted&&!validHandle(wanted)){notice($("profileNotice"),t("usernameInvalid"),"error");return;}
   if(!["public","private"].includes(visibility)){notice($("profileNotice"),"Visibilidade inválida.","error");return;}
-  if(!["graphite","blue","violet","green","orange"].includes(accentColor)){notice($("profileNotice"),"Cor de destaque inválida.","error");return;}
+  if(!["graphite","blue","violet","green","orange",...Object.keys(PREMIUM_ACCENTS)].includes(accentColor)){notice($("profileNotice"),"Cor de destaque inválida.","error");return;}if(PREMIUM_ACCENTS[accentColor]&&!isCacauPlusActive()){notice($("profileNotice"),"Esta cor animada exige Cacau+ ativo.","error");return;}
   if(websiteURL && (!/^https:\/\//i.test(websiteURL)||websiteURL.length>300)){notice($("profileNotice"),"Use um endereço HTTPS válido.","error");return;}
   busy(button,true);
   try{
@@ -1146,7 +1236,7 @@ $("profileForm").addEventListener("submit",async e=>{
     batch.set(publicProfileRef(),makePublicProfileData(currentUser.uid,{...next,createdAt:profile.createdAt||new Date()}));
     await batch.commit();
     await updateProfile(currentUser,{displayName:name});
-    profile=next;selectedPhoto=null;selectedBanner=null;saveProfileCache(currentUser,profile);renderProfile();
+    const previousBanner=profile.bannerURL||"";profile=next;selectedPhoto=null;selectedBanner=null;selectedBannerIsGif=false;saveProfileCache(currentUser,profile);if(previousBanner&&previousBanner!==banner)void deleteStoredBanner(previousBanner);renderProfile();
     await logActivity("profile");if(usernameChanged)await logActivity("username",`@${wanted}`);if(photoChanged)await logActivity("photo");
     notice($("profileNotice"),t("saved"),"success");
   }catch(error){console.error(error);notice($("profileNotice"),friendly(error),"error");}
@@ -1159,37 +1249,6 @@ $("themeSelect").addEventListener("change",e=>{applyTheme(e.target.value);toast(
 $("languageSelect").addEventListener("change",e=>{applyLanguage(e.target.value);toast(t("languageSaved"));});
 $("settingsLanguage").addEventListener("change",e=>{applyLanguage(e.target.value);toast(t("languageSaved"));});
 $("reduceMotion").addEventListener("change",e=>{applyMotion(e.target.checked);toast(t(e.target.checked?"reducedOn":"reducedOff"));});
-
-let selectedCacauPlan=null;
-function cacauPrice(plan){return plan==="monthly"?"R$ 4,90 / mês":"R$ 19,90 / único";}
-document.querySelectorAll("[data-plan]").forEach(btn=>btn.addEventListener("click",()=>{
-  if(!profileReady){toast(t("syncing"));return;}
-  selectedCacauPlan=btn.dataset.plan;
-  $("purchaseCopy").textContent=selectedCacauPlan==="monthly"?t("monthlyDesc"):t("lifetimeDesc");
-  $("purchasePlan").textContent=planLabel(selectedCacauPlan);
-  $("purchasePrice").textContent=cacauPrice(selectedCacauPlan);
-  $("purchaseModal").hidden=false;
-}));
-$("cancelPurchase").addEventListener("click",()=>{$("purchaseModal").hidden=true;selectedCacauPlan=null;});
-$("confirmPurchase").addEventListener("click",async()=>{
-  if(!currentUser||!selectedCacauPlan||!profileReady)return;
-  const button=$("confirmPurchase");busy(button,true);
-  const receipt=`DEMO-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
-  try{
-    await updateDoc(userRef(),{cacauPlus:true,cacauPlusStatus:"active",cacauPlusMode:"simulation",cacauPlusPlan:selectedCacauPlan,cacauPlusUpdatedAt:serverTimestamp(),cacauPlusReceipt:receipt,updatedAt:serverTimestamp()});
-    profile={...profile,cacauPlus:true,cacauPlusStatus:"active",cacauPlusMode:"simulation",cacauPlusPlan:selectedCacauPlan,cacauPlusUpdatedAt:new Date().toISOString(),cacauPlusReceipt:receipt};
-    saveProfileCache(currentUser,profile);await logActivity("cacau",`${planLabel(selectedCacauPlan)} · ${receipt}`);renderProfile();$("purchaseModal").hidden=true;notice($("cacauNotice"),`${t("cacauActivated")} · ${receipt}`,"success");
-  }catch(error){notice($("cacauNotice"),friendly(error),"error");}
-  finally{busy(button,false);selectedCacauPlan=null;}
-});
-$("resetCacau").addEventListener("click",async()=>{
-  if(!currentUser||!profile?.cacauPlus||!profileReady)return;
-  try{
-    await updateDoc(userRef(),{cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null,updatedAt:serverTimestamp()});
-    profile={...profile,cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};saveProfileCache(currentUser,profile);
-    await logActivity("cacau",t("cacauResetEvent"));renderProfile();notice($("cacauNotice"),t("cacauResetConfirm"),"success");
-  }catch(error){notice($("cacauNotice"),friendly(error),"error");}
-});
 
 async function reauthenticate(password){if(!currentUser)throw new Error(t("noAccount"));if(hasPassword()){if(!password)throw new Error(t("reauthFailed"));const credential=EmailAuthProvider.credential(currentUser.email,password);await reauthenticateWithCredential(currentUser,credential);}else if(isGoogle()){await reauthenticateWithPopup(currentUser,googleProvider);}else{throw new Error(t("reauthFailed"));}}
 $("passwordForm").addEventListener("submit",async e=>{e.preventDefault();if(!hasPassword()){notice($("passwordNotice"),t("passwordProviderOnly"),"info");return;}const oldPass=$("currentPassword").value,newPass=$("newPassword").value;if(!validGaexPassword(newPass)){notice($("passwordNotice"),"A senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, uma minúscula e um caractere especial.","error");return;}const btn=$("changePasswordButton");busy(btn,true);try{await reauthenticate(oldPass);await updatePassword(currentUser,newPass);$("passwordForm").reset();await logActivity("password");notice($("passwordNotice"),t("passwordChanged"),"success");}catch(error){notice($("passwordNotice"),friendly(error),"error");}finally{busy(btn,false);}});
@@ -1269,7 +1328,7 @@ onAuthStateChanged(auth,user=>{
   const previousUid=currentUser?.uid||null;
   currentUser=user;
   if(previousUid!==(user?.uid||null))oauthConnectionsLoadedUid=null;
-  if(!user){profile=null;profileReady=false;enteringUid=null;enteredUid=null;if(initialProfileHandle&&!oauthRequest.active){showView("publicProfile");void loadPublicProfileByUsername(initialProfileHandle,"publicProfileContent");}else{showView("auth");if(oauthRequest.active){authNotice("Entre no GaexID para revisar a solicitação de conexão do Pré-Registros GAEX.","info");}}return;}
+  if(!user){if(cacauMembershipUnsubscribe){cacauMembershipUnsubscribe();cacauMembershipUnsubscribe=null;}cacauMembership=null;profile=null;profileReady=false;enteringUid=null;enteredUid=null;if(initialProfileHandle&&!oauthRequest.active){showView("publicProfile");void loadPublicProfileByUsername(initialProfileHandle,"publicProfileContent");}else{showView("auth");if(oauthRequest.active){authNotice("Entre no GaexID para revisar a solicitação de conexão do Pré-Registros GAEX.","info");}}return;}
   void (async()=>{
     const googleLinked=(user.providerData||[]).some(p=>p.providerId==="google.com");
     if(googleLinked){
