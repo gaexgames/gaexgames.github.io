@@ -27,7 +27,7 @@
   } catch (_) {}
 })();
 </script>
-<title>GaexID — v6.0.3</title>
+<title>GaexID — v0.6.3</title>
 <style>
 :root{color-scheme:dark;--bg:#08090b;--surface:#111318;--surface2:#171a20;--surface3:#1d2129;--line:#292e38;--line2:#343b47;--text:#f5f7fa;--muted:#9aa2af;--soft:#737c89;--accent:#f3f5f8;--accentText:#08090b;--good:#9ce6b1;--bad:#ff9d9d;--warn:#f3d38c;--shadow:0 28px 90px #0008;--radius:21px;--ease:cubic-bezier(.2,.75,.25,1)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf2;--line:#e0e4ea;--line2:#cfd5de;--text:#141820;--muted:#626d7c;--soft:#858e9a;--accent:#171b22;--accentText:#fff;--good:#18753a;--bad:#b42323;--warn:#8b5c00;--shadow:0 22px 70px #1a263014}
@@ -252,7 +252,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
               <strong style="font-size:11px">Personalização do perfil</strong>
               <div id="bannerPreview" class="profile-banner-preview"></div>
               <div class="profile-extra-grid">
-                <label class="field"><span class="label">Banner</span><input id="bannerInput" class="input" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small class="field-help">Imagem horizontal. GIF animado (até 2 MB) é exclusivo Cacau+.</small><button id="removeBanner" class="btn btn-quiet btn-small" type="button">Remover banner</button></label>
+                <label class="field"><span class="label">Banner</span><input id="bannerInput" class="input" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small class="field-help">Imagem horizontal. GIF animado de até 150 KB é exclusivo Cacau+ e fica salvo no Firestore.</small><button id="removeBanner" class="btn btn-quiet btn-small" type="button">Remover banner</button></label>
                 <label class="field"><span class="label">Cor de destaque</span><select id="accentColor" class="select"><option value="graphite">Grafite</option><option value="blue">Azul</option><option value="violet">Violeta</option><option value="green">Verde</option><option value="orange">Laranja</option><option value="cacao-gold" data-premium-accent="true" disabled>Cacau Gold · animado (Cacau+)</option><option value="cacao-aurora" data-premium-accent="true" disabled>Aurora · animado (Cacau+)</option><option value="cacao-nebula" data-premium-accent="true" disabled>Nebula · animado (Cacau+)</option><option value="cacao-flame" data-premium-accent="true" disabled>Flame · animado (Cacau+)</option></select><small class="field-help">Personaliza detalhes visuais do perfil.</small><small id="premiumProfileNote" class="field-help">Cores animadas e banners GIF são benefícios Cacau+.</small></label>
                 <label class="field" style="grid-column:1/-1"><span class="label">Site ou link público</span><input id="websiteURL" class="input" type="url" maxlength="300" placeholder="https://exemplo.com"><small class="field-help">Não inclua telefone, endereço ou informações privadas.</small></label>
               </div>
@@ -369,13 +369,11 @@ import {
   getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp,
   runTransaction, collection, addDoc, getDocs, getCountFromServer, query, where, orderBy, limit, writeBatch, onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { getStorage, ref as storageRef, refFromURL, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDfpHMRMRdRwDvY-oqtdVxJD5p_oCdmFnA",
   authDomain: "gaexid.firebaseapp.com",
   projectId: "gaexid",
-  storageBucket: "gaexid.firebasestorage.app",
   messagingSenderId: "595011268286",
   appId: "1:595011268286:web:efb4e33b6afff5c8e9f8ef",
   measurementId: "G-JQG6D4FFJE"
@@ -434,7 +432,6 @@ try {
 }
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 const actionCodeSettings = { url: "https://gaexgames.github.io/gaexid/", handleCodeInApp: false };
@@ -458,7 +455,7 @@ function returnToCallingSite() {
   gaexReturnStarted = true;
   window.location.replace(gaexReturnTo);
 }
-let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, selectedBannerIsGif = false, cacauMembership = null, cacauMembershipUnsubscribe = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null, oauthConnectionsLoadedUid = null;
+let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, cacauMembership = null, cacauMembershipUnsubscribe = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null, oauthConnectionsLoadedUid = null;
 const languages = ["pt-BR", "en-US", "es-ES"];
 const text = {
   "pt-BR": {
@@ -713,15 +710,18 @@ function applyAccentStyle(target,value){
   target.classList.toggle("cacau-premium-accent",Boolean(PREMIUM_ACCENTS[value]));
 }
 async function downgradeExpiredAccent(user){
-  if(!profile||!PREMIUM_ACCENTS[profile.accentColor]||currentUser?.uid!==user.uid)return;
-  const next={...profile,accentColor:"graphite"};
+  if(!profile||currentUser?.uid!==user.uid)return;
+  const removePremiumAccent=Boolean(PREMIUM_ACCENTS[profile.accentColor]);
+  const removePremiumGif=typeof profile.bannerURL==="string"&&profile.bannerURL.startsWith("data:image/gif;base64,");
+  if(!removePremiumAccent&&!removePremiumGif)return;
+  const next={...profile,accentColor:removePremiumAccent?"graphite":profile.accentColor,bannerURL:removePremiumGif?"":profile.bannerURL};
   try{
     const batch=writeBatch(db);
-    batch.update(userRef(user),{accentColor:"graphite",updatedAt:serverTimestamp()});
+    batch.update(userRef(user),{accentColor:next.accentColor,bannerURL:next.bannerURL,updatedAt:serverTimestamp()});
     batch.set(publicProfileRef(user),makePublicProfileData(user.uid,{...next,createdAt:profile.createdAt||new Date()}));
     await batch.commit();profile=next;saveProfileCache(user,profile);renderProfile();
-    toast("A cor animada foi revertida porque a simulação Cacau+ não está ativa.");
-  }catch(error){console.warn("Premium accent fallback:",error);}
+    toast("Os recursos visuais Cacau+ foram revertidos porque a simulação não está ativa.");
+  }catch(error){console.warn("Premium profile fallback:",error);}
 }
 function watchCacauMembership(user){
   if(cacauMembershipUnsubscribe){cacauMembershipUnsubscribe();cacauMembershipUnsubscribe=null;}
@@ -730,14 +730,10 @@ function watchCacauMembership(user){
   cacauMembershipUnsubscribe=onSnapshot(doc(db,"cacauPlusDemo",user.uid),snap=>{
     cacauMembership=snap.exists()?snap.data():null;
     if(currentUser?.uid===user.uid&&profileReady){
-      if(!isCacauPlusActive()&&profile&&PREMIUM_ACCENTS[profile.accentColor])void downgradeExpiredAccent(user);
+      if(!isCacauPlusActive()&&profile&&(PREMIUM_ACCENTS[profile.accentColor]||(typeof profile.bannerURL==="string"&&profile.bannerURL.startsWith("data:image/gif;base64,"))))void downgradeExpiredAccent(user);
       renderProfile();
     }
   },error=>{console.warn("Cacau+ status unavailable:",error);cacauMembership=null;if(currentUser?.uid===user.uid&&profileReady)renderProfile();});
-}
-async function deleteStoredBanner(url){
-  if(typeof url!=="string"||!url.startsWith("https://firebasestorage.googleapis.com/"))return;
-  try{await deleteObject(refFromURL(storage,url));}catch(error){console.warn("Old profile banner cleanup:",error);}
 }
 function renderProfile(){
   if(!profile||!currentUser)return;
@@ -1168,31 +1164,35 @@ async function compressBanner(file){
     return encodeJpegUnderLimit(canvas,110000,.74,64);
   }finally{bitmap.close?.();}
 }
+function readFileAsDataURL(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>typeof reader.result==="string"?resolve(reader.result):reject(new Error("Não foi possível ler o arquivo."));
+    reader.onerror=()=>reject(new Error("Falha ao ler o banner."));
+    reader.readAsDataURL(file);
+  });
+}
 $("bannerInput").addEventListener("change",async e=>{
   const file=e.target.files?.[0];if(!file)return;
   try{
-    const previouslySelectedGif=selectedBannerIsGif&&selectedBanner&&selectedBanner!==profile?.bannerURL?selectedBanner:null;
     if(file.type==="image/gif"){
       if(!isCacauPlusActive())throw new Error("Banners GIF animados são exclusivos do Cacau+.");
-      if(file.size>2*1024*1024)throw new Error("O GIF pode ter no máximo 2 MB.");
-      const path=`profileBanners/${currentUser.uid}/${Date.now()}-${Math.random().toString(36).slice(2,9)}.gif`;
-      const objectRef=storageRef(storage,path);
-      await uploadBytes(objectRef,file,{contentType:"image/gif",cacheControl:"public,max-age=3600"});
-      selectedBanner=await getDownloadURL(objectRef);selectedBannerIsGif=true;
+      if(file.size>150*1024)throw new Error("O GIF pode ter no máximo 150 KB nesta versão. Ele será salvo diretamente no Firestore.");
+      selectedBanner=await readFileAsDataURL(file);
+      if(selectedBanner.length>210000)throw new Error("O GIF excedeu o limite permitido para o perfil.");
     }else{
-      selectedBanner=await compressBanner(file);selectedBannerIsGif=false;
+      selectedBanner=await compressBanner(file);
     }
-    if(previouslySelectedGif)void deleteStoredBanner(previouslySelectedGif);
     $("bannerPreview").style.backgroundImage=`url("${selectedBanner}")`;
     $("bannerPreview").classList.toggle("cacau-premium-border",isCacauPlusActive());
     toast("Banner atualizado. Salve o perfil para confirmar.");
   }catch(error){notice($("profileNotice"),error.message||friendly(error),"error");}
   finally{e.target.value="";}
 });
-$("removeBanner").addEventListener("click",async()=>{if(selectedBannerIsGif&&selectedBanner&&selectedBanner!==profile?.bannerURL)await deleteStoredBanner(selectedBanner);selectedBanner="";selectedBannerIsGif=false;$("bannerPreview").style.backgroundImage="";toast("Banner removido. Salve o perfil para confirmar.");});
+$("removeBanner").addEventListener("click",()=>{selectedBanner="";$("bannerPreview").style.backgroundImage="";toast("Banner removido. Salve o perfil para confirmar.");});
 $("photoInput").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;try{selectedPhoto=await compressPhoto(file);setAvatar($("profileAvatar"),profile?.displayName,currentUser?.email,selectedPhoto);toast(t("photoSaved"));}catch(error){notice($("profileNotice"),error.message||friendly(error),"error");}finally{e.target.value="";}});
 $("removePhoto").addEventListener("click",()=>{selectedPhoto="";setAvatar($("profileAvatar"),profile?.displayName,currentUser?.email,"");toast(t("photoRemoved"));});
-$("discardProfile").addEventListener("click",async()=>{if(selectedBannerIsGif&&selectedBanner&&selectedBanner!==profile?.bannerURL)await deleteStoredBanner(selectedBanner);selectedPhoto=null;selectedBanner=null;selectedBannerIsGif=false;renderProfile();clearNotice($("profileNotice"));});
+$("discardProfile").addEventListener("click",()=>{selectedPhoto=null;selectedBanner=null;renderProfile();clearNotice($("profileNotice"));});
 $("profileUsername").addEventListener("input",()=>{const value=safeHandle($("profileUsername").value);$("handlePreview").textContent=value?`@${value}`:"@—";usernameAvailable=null;const status=$("usernameStatus");status.className="availability";if(!value){status.textContent="";return;}if(!validHandle(value)){status.textContent=t("usernameInvalid");status.className="availability no";return;}if(value===profile?.username){status.textContent=t("usernameSame");status.className="availability";return;}status.textContent="";clearTimeout(usernameCheckTimer);usernameCheckTimer=setTimeout(async()=>{try{const snap=await getDoc(doc(db,"usernames",value));if($("profileUsername").value.trim().toLowerCase()!==value)return;usernameAvailable=!snap.exists()||snap.data().uid===currentUser.uid;status.textContent=usernameAvailable?t("usernameFree"):t("usernameTaken");status.className=`availability ${usernameAvailable?"ok":"no"}`;}catch(error){status.textContent=friendly(error);status.className="availability no";}},450);});
 async function reserveUsername(raw){
   const username=safeHandle(raw);if(!validHandle(username))throw new Error(t("usernameInvalid"));
@@ -1219,6 +1219,7 @@ $("profileForm").addEventListener("submit",async e=>{
   const button=$("saveProfile"),name=$("profileDisplayName").value.trim(),wanted=safeHandle($("profileUsername").value),photo=selectedPhoto===null?(profile.photoURL||""):selectedPhoto,bio=$("profileBio").value.trim(),visibility=$("profileVisibility").value;
   const banner=selectedBanner===null?(profile.bannerURL||""):selectedBanner,accentColor=$("accentColor").value,websiteURL=$("websiteURL").value.trim();
   const next={...profile,displayName:name,photoURL:photo,username:wanted||profile.username,bio,bannerURL:banner,accentColor,websiteURL,profileVisibility:visibility,showFriends:$("showFriends").checked,showFollowers:$("showFollowers").checked,showFollowing:$("showFollowing").checked,showGames:$("showGames").checked};
+  if(banner.startsWith("data:image/gif;base64,")&&(!isCacauPlusActive()||banner.length>210000)){notice($("profileNotice"),"O banner GIF exige Cacau+ ativo e deve respeitar o limite de 210 mil caracteres.","error");return;}
   const photoChanged=photo!==(profile.photoURL||"");
   if(name.length<2||name.length>50){notice($("profileNotice"),"O nome precisa ter entre 2 e 50 caracteres.","error");return;}
   if(bio.length>160){notice($("profileNotice"),"A biografia pode ter no máximo 160 caracteres.","error");return;}
@@ -1236,7 +1237,7 @@ $("profileForm").addEventListener("submit",async e=>{
     batch.set(publicProfileRef(),makePublicProfileData(currentUser.uid,{...next,createdAt:profile.createdAt||new Date()}));
     await batch.commit();
     await updateProfile(currentUser,{displayName:name});
-    const previousBanner=profile.bannerURL||"";profile=next;selectedPhoto=null;selectedBanner=null;selectedBannerIsGif=false;saveProfileCache(currentUser,profile);if(previousBanner&&previousBanner!==banner)void deleteStoredBanner(previousBanner);renderProfile();
+    profile=next;selectedPhoto=null;selectedBanner=null;saveProfileCache(currentUser,profile);renderProfile();
     await logActivity("profile");if(usernameChanged)await logActivity("username",`@${wanted}`);if(photoChanged)await logActivity("photo");
     notice($("profileNotice"),t("saved"),"success");
   }catch(error){console.error(error);notice($("profileNotice"),friendly(error),"error");}
