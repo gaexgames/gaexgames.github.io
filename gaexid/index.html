@@ -27,7 +27,7 @@
   } catch (_) {}
 })();
 </script>
-<title>GaexID — v0.6.4</title>
+<title>GaexID — v0.6.4.1</title>
 <style>
 :root{color-scheme:dark;--bg:#08090b;--surface:#111318;--surface2:#171a20;--surface3:#1d2129;--line:#292e38;--line2:#343b47;--text:#f5f7fa;--muted:#9aa2af;--soft:#737c89;--accent:#f3f5f8;--accentText:#08090b;--good:#9ce6b1;--bad:#ff9d9d;--warn:#f3d38c;--shadow:0 28px 90px #0008;--radius:21px;--ease:cubic-bezier(.2,.75,.25,1)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf2;--line:#e0e4ea;--line2:#cfd5de;--text:#141820;--muted:#626d7c;--soft:#858e9a;--accent:#171b22;--accentText:#fff;--good:#18753a;--bad:#b42323;--warn:#8b5c00;--shadow:0 22px 70px #1a263014}
@@ -133,25 +133,25 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
 
 /* Sistema de efeitos Cacau+: camadas reais de nebulosa, estrelas, brilho e movimento. */
 @keyframes cacauAccentFlow{0%{background-position:0% 50%;filter:hue-rotate(0deg) saturate(1)}50%{background-position:100% 50%;filter:hue-rotate(45deg) saturate(1.55)}100%{background-position:200% 50%;filter:hue-rotate(0deg) saturate(1)}}
-@keyframes cacauGradientDrift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:200% 50%}}
-@keyframes cacauNebulaPulse{0%{filter:blur(30px) hue-rotate(0deg) saturate(1.3) brightness(.9)}100%{filter:blur(24px) hue-rotate(65deg) saturate(1.95) brightness(1.3)}}
+@keyframes cacauGradientDrift{0%{background-position:0% 50%}50%{background-position:150% 50%}100%{background-position:300% 50%}}
+@keyframes cacauNebulaPulse{0%,100%{opacity:.58}50%{opacity:.94}}
 @keyframes cacauNebulaDrift{0%{transform:translate3d(-7%,-5%,0) rotate(0deg) scale(1)}50%{transform:translate3d(7%,5%,0) rotate(180deg) scale(1.18)}100%{transform:translate3d(-7%,-5%,0) rotate(360deg) scale(1)}}
-@keyframes cacauStarTravel{0%{transform:translate3d(0,0,0);background-position:0 0,0 0,0 0}100%{transform:translate3d(-5%,4%,0);background-position:210px 170px,-190px 230px,100% 100%}}
+@keyframes cacauStarTravel{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-5%,4%,0)}}
 @keyframes cacauEdgePulse{0%,100%{box-shadow:0 0 0 1px #8b5cf677,0 0 16px #8b5cf633,0 0 34px #0ea5e933}50%{box-shadow:0 0 0 2px #22d3eeaa,0 0 28px #8b5cf677,0 0 58px #ec489955}}
 @keyframes cacauAvatarOrbit{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-.cacau-gradient-bg{position:relative!important;isolation:isolate;overflow:hidden;background-size:300% 300%!important;animation:cacauGradientDrift var(--cacau-duration,24s) ease-in-out infinite!important;--cacau-intensity:.78;--cacau-duration:24s;--cacau-star-duration:19s}
-.cacau-gradient-bg:before,.cacau-gradient-bg:after{content:"";position:absolute;inset:-32%;z-index:0;pointer-events:none;border-radius:inherit}
-.cacau-gradient-bg:before{opacity:var(--cacau-intensity);filter:blur(30px) saturate(1.55);mix-blend-mode:screen;transform-origin:center;animation:cacauNebulaDrift var(--cacau-duration) ease-in-out infinite,cacauNebulaPulse 8s ease-in-out infinite alternate}
-.cacau-gradient-bg:after{inset:0;opacity:calc(var(--cacau-intensity)*.92);mix-blend-mode:screen;background-image:radial-gradient(2px 2px at 22px 31px,#fff 65%,transparent 100%),radial-gradient(1.5px 1.5px at 91px 117px,#a5f3fc 60%,transparent 100%),linear-gradient(118deg,transparent 44%,#ffffff00 48%,#ffffffa8 49%,#ffffff00 50%,transparent 54%);background-size:173px 151px,239px 211px,100% 100%;animation:cacauStarTravel var(--cacau-star-duration) linear infinite}
+.cacau-gradient-bg{position:relative!important;isolation:isolate;overflow:hidden;background-size:300% 300%!important;background-position:0% 50%;--cacau-intensity:.78;--cacau-duration:24s;--cacau-star-duration:19s}
+.cacau-gradient-bg:before,.cacau-gradient-bg:after{content:"";position:absolute;inset:-14%;z-index:0;pointer-events:none;border-radius:inherit}
+.cacau-gradient-bg:before{opacity:var(--cacau-intensity);filter:blur(18px) saturate(1.35);transform-origin:center;animation:cacauNebulaDrift var(--cacau-duration) ease-in-out infinite,cacauNebulaPulse 8s ease-in-out infinite}
+.cacau-gradient-bg:after{inset:0;opacity:calc(var(--cacau-intensity)*.92);background-image:radial-gradient(2px 2px at 22px 31px,#fff 65%,transparent 100%),radial-gradient(1.5px 1.5px at 91px 117px,#a5f3fc 60%,transparent 100%),linear-gradient(118deg,transparent 44%,#ffffff00 48%,#ffffffa8 49%,#ffffff00 50%,transparent 54%);background-size:173px 151px,239px 211px,100% 100%;animation:cacauStarTravel var(--cacau-star-duration) linear infinite}
 .cacau-gradient-bg>*{position:relative;z-index:1}
 .social-profile.cacau-gradient-bg{padding:15px;border:1px solid color-mix(in srgb,var(--profile-accent) 42%,var(--line));border-radius:18px}
 .cacau-effect-aurora:before{background:radial-gradient(ellipse at 18% 35%,#22d3eeaa,transparent 43%),radial-gradient(ellipse at 78% 30%,#8b5cf6aa,transparent 47%),radial-gradient(ellipse at 52% 85%,#34d39999,transparent 42%),conic-gradient(from 45deg at 50% 50%,#0e7490,#6d28d9,#047857,#0e7490)}
 .cacau-effect-sunset:before{background:radial-gradient(ellipse at 20% 80%,#fb923cbb,transparent 45%),radial-gradient(ellipse at 72% 24%,#f472b6aa,transparent 48%),radial-gradient(ellipse at 50% 50%,#7c3aed99,transparent 58%),conic-gradient(from 20deg,#7c2d12,#be185d,#7c3aed,#7c2d12)}
 .cacau-effect-nebula:before{background:radial-gradient(ellipse at 22% 28%,#7c3aedcc,transparent 44%),radial-gradient(ellipse at 75% 64%,#db2777aa,transparent 43%),radial-gradient(ellipse at 42% 85%,#2563ebaa,transparent 46%),conic-gradient(from 90deg,#312e81,#86198f,#1d4ed8,#312e81)}
 .cacau-effect-cacao:before{background:radial-gradient(ellipse at 15% 30%,#fbbf24bb,transparent 42%),radial-gradient(ellipse at 82% 70%,#b45309bb,transparent 44%),radial-gradient(ellipse at 45% 50%,#78350faa,transparent 55%),conic-gradient(from 70deg,#29160d,#a16207,#5b2615,#29160d)}
-.cacau-effect-cosmic:before{inset:-48%;background:radial-gradient(ellipse at 17% 23%,#22d3eeef,transparent 38%),radial-gradient(ellipse at 82% 27%,#a855f7ed,transparent 42%),radial-gradient(ellipse at 68% 82%,#ec4899d9,transparent 38%),radial-gradient(ellipse at 28% 78%,#2563ebd9,transparent 40%),conic-gradient(from 0deg at 50% 50%,#082f49,#6d28d9,#be185d,#0e7490,#082f49);filter:blur(24px) saturate(1.85)}
+.cacau-effect-cosmic:before{inset:-18%;background:radial-gradient(ellipse at 17% 23%,#22d3eeef,transparent 38%),radial-gradient(ellipse at 82% 27%,#a855f7ed,transparent 42%),radial-gradient(ellipse at 68% 82%,#ec4899d9,transparent 38%),radial-gradient(ellipse at 28% 78%,#2563ebd9,transparent 40%),conic-gradient(from 0deg at 50% 50%,#082f49,#6d28d9,#be185d,#0e7490,#082f49);filter:blur(16px) saturate(1.45)}
 .cacau-effect-cosmic:after{inset:-8%;background-image:radial-gradient(2px 2px at 22px 31px,#fff 65%,transparent 100%),radial-gradient(1.5px 1.5px at 91px 117px,#a5f3fc 60%,transparent 100%),radial-gradient(1px 1px at 147px 59px,#f0abfc 60%,transparent 100%),linear-gradient(118deg,transparent 43%,#ffffff00 48%,#ffffffc9 49%,#ffffff00 50%,transparent 56%);background-size:173px 151px,239px 211px,197px 183px,100% 100%;filter:drop-shadow(0 0 7px #67e8f9);animation:cacauStarTravel var(--cacau-star-duration) linear infinite}
-.cacau-effect-cosmic{border-color:#9f7aea!important;box-shadow:0 0 0 1px #8b5cf677,0 0 24px #8b5cf644,0 0 52px #0ea5e922;animation:cacauGradientDrift var(--cacau-duration) ease-in-out infinite,cacauEdgePulse 3.2s ease-in-out infinite!important}
+.cacau-effect-cosmic{border-color:#9f7aea!important;box-shadow:0 0 0 1px #8b5cf677,0 0 20px #8b5cf633,0 0 38px #0ea5e91c}
 .profile-grid.cacau-gradient-bg{background-size:300% 300%!important}
 :root.cacau-premium-accent .avatar-xl{border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--profile-accent-gradient) border-box;animation:cacauAccentFlow 4s linear infinite;background-size:auto,300% 100%}
 :root.cacau-premium-accent .profile-grid{border-color:color-mix(in srgb,var(--profile-accent) 55%,var(--line));box-shadow:0 12px 45px color-mix(in srgb,var(--profile-accent) 18%,transparent)}
@@ -163,16 +163,58 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
 .social-profile .social-avatar.cacau-premium-avatar:before{content:"";position:absolute;inset:-7px;border:2px solid transparent;border-top-color:#67e8f9;border-right-color:#c084fc;border-radius:50%;pointer-events:none;animation:cacauAvatarOrbit 3.8s linear infinite;filter:drop-shadow(0 0 5px #67e8f9)}
 .social-profile.cacau-effect-cosmic .social-profile-name h2.cacau-premium-text{background-image:linear-gradient(90deg,#22d3ee,#c084fc,#f0abfc,#fbbf24,#22d3ee);background-size:350% 100%}
 .social-profile.cacau-effect-cosmic .public-banner{position:relative;overflow:hidden;border-color:#67e8f9aa;box-shadow:0 0 22px #8b5cf655,0 0 42px #0ea5e933}
-.social-profile.cacau-effect-cosmic .public-banner:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 25px 35px,#fff 65%,transparent 100%),radial-gradient(1px 1px at 100px 80px,#a5f3fc 65%,transparent 100%),linear-gradient(120deg,transparent 46%,#ffffff00 49%,#ffffff88 50%,transparent 52%);background-size:155px 130px,220px 185px,100% 100%;animation:cacauStarTravel 12s linear infinite;mix-blend-mode:screen}
+.social-profile.cacau-effect-cosmic .public-banner:after{content:"";position:absolute;inset:0;pointer-events:none;will-change:transform;background-image:radial-gradient(2px 2px at 25px 35px,#fff 65%,transparent 100%),radial-gradient(1px 1px at 100px 80px,#a5f3fc 65%,transparent 100%),linear-gradient(120deg,transparent 46%,#ffffff00 49%,#ffffff88 50%,transparent 52%);background-size:155px 130px,220px 185px,100% 100%;animation:cacauStarTravel 12s linear infinite;mix-blend-mode:screen}
 .profile-banner-preview.cacau-premium-border{border:2px solid transparent;background-clip:padding-box;outline:1px solid var(--profile-accent);box-shadow:0 0 18px color-mix(in srgb,var(--profile-accent) 35%,transparent)}
 :root.cacau-premium-accent .profile-banner-preview{outline-color:var(--profile-accent);box-shadow:0 0 15px color-mix(in srgb,var(--profile-accent) 30%,transparent)}
 :root[data-reduce-motion="true"] .social-profile .social-profile-name h2.cacau-premium-text,:root[data-reduce-motion="true"] .social-profile .social-avatar.cacau-premium-avatar,:root[data-reduce-motion="true"] .cacau-gradient-bg,:root[data-reduce-motion="true"] .cacau-gradient-bg:before,:root[data-reduce-motion="true"] .cacau-gradient-bg:after,:root[data-reduce-motion="true"] .avatar-xl{animation:none!important}
-@media(prefers-reduced-motion:reduce){.social-profile .social-profile-name h2.cacau-premium-text,.social-profile .social-avatar.cacau-premium-avatar,.social-profile .social-avatar.cacau-premium-avatar:before,.social-profile.cacau-effect-cosmic .public-banner:after,.cacau-gradient-bg,.cacau-gradient-bg:before,.cacau-gradient-bg:after,:root.cacau-premium-accent .avatar-xl{animation:none!important}}
+
 
 .provider-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.provider-actions .btn{white-space:nowrap}.social-external-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.social-external-link{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface2);color:var(--text);font-size:10px;font-weight:800;text-decoration:none;transition:transform .2s,border-color .2s}.social-external-link:hover{transform:translateY(-2px);border-color:var(--muted)}.social-external-link span{color:var(--muted);font-weight:600}@media(max-width:680px){.provider-row .provider-actions{width:100%;justify-content:flex-start}.provider-actions .btn{flex:1}.provider-row #connectGoogle{width:auto}}
+
+/* v0.6.4.1 — carregamento global e estados de espera reais. */
+.global-loading{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;padding:22px;background:rgba(8,9,11,.965);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.global-loading[hidden]{display:none!important}
+.global-loading-card{display:grid;justify-items:center;gap:12px;width:min(100%,360px);padding:30px 24px;border:1px solid #ffffff1c;border-radius:22px;background:#111318;box-shadow:0 25px 90px #0008;text-align:center;color:#f5f7fa}
+.global-loading-card strong{font-size:15px;letter-spacing:-.2px}
+.global-loading-card p{margin:0;color:#9aa2af;font-size:11px;line-height:1.6}
+.gaex-loader-rings{position:relative;width:66px;height:66px;display:grid;place-items:center}
+.gaex-loader-rings span,.gaex-loader-rings i,.gaex-loader-rings b{position:absolute;display:block;border:2px solid transparent;border-radius:50%;will-change:transform}
+.gaex-loader-rings span{inset:0;border-top-color:#f5f7fa;border-right-color:#f5f7fa;animation:gaexLoaderSpin .82s linear infinite}
+.gaex-loader-rings i{inset:8px;border-left-color:#9aa2af;border-bottom-color:#9aa2af;animation:gaexLoaderSpinReverse 1.22s linear infinite}
+.gaex-loader-rings b{inset:20px;border:0;background:#f5f7fa;box-shadow:0 0 18px #ffffff66;animation:gaexLoaderPulse 1.2s ease-in-out infinite}
+.gaex-loader-rings em{position:absolute;inset:-5px;border:1px solid #ffffff18;border-radius:50%}
+@keyframes gaexLoaderSpin{to{transform:rotate(360deg)}}
+@keyframes gaexLoaderSpinReverse{to{transform:rotate(-360deg)}}
+@keyframes gaexLoaderPulse{0%,100%{transform:scale(.72);opacity:.65}50%{transform:scale(1);opacity:1}}
+.social-loading{display:flex;align-items:center;justify-content:center;gap:11px;min-height:112px;padding:24px;color:var(--muted);font-size:11px}
+.social-loading .gaex-loader-rings{width:34px;height:34px;flex:none}
+.social-loading .gaex-loader-rings span{border-width:2px;border-top-color:var(--text);border-right-color:var(--text)}
+.social-loading .gaex-loader-rings i{inset:5px;border-width:2px;border-left-color:var(--muted);border-bottom-color:var(--muted)}
+.social-loading .gaex-loader-rings b{inset:13px;background:var(--text)}
+.social-stat strong[data-count-kind]{min-width:1.5em}
+.social-section-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.social-section-toggle h3{margin:0}
+.social-section-toggle .btn{flex:none}
+.social-list[hidden]{display:none!important}
+.social-game-list[hidden]{display:none!important}
+.social-profile{contain:layout;}
+.social-profile.cacau-gradient-bg{min-height:220px;}
+.cacau-gradient-bg{animation-play-state:running!important}
+.cacau-gradient-bg:before,.cacau-gradient-bg:after{will-change:transform,opacity;animation-play-state:running!important}
+.social-profile .social-profile-name h2.cacau-premium-text{will-change:background-position}
+.social-profile .social-avatar.cacau-premium-avatar:before{will-change:transform}
+
 </style>
 </head>
 <body>
+<div id="globalLoading" class="global-loading" role="status" aria-live="polite" aria-label="Carregando GaexID">
+  <div class="global-loading-card">
+    <div class="gaex-loader-rings" aria-hidden="true"><span></span><i></i><b></b><em></em></div>
+    <strong id="globalLoadingTitle">Conectando ao GaexID...</strong>
+    <p id="globalLoadingDetail">Estamos preparando sua identidade digital.</p>
+  </div>
+</div>
+
 <header class="topbar">
   <a class="brand" href="#" aria-label="GaexID" onclick="return false"><span class="brand-mark">G</span><span class="brand-name">GaexID<span> · account</span></span></a>
   <div class="top-actions">
@@ -289,7 +331,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
                 <label class="field"><span class="label">Intensidade visual <strong id="profileEffectIntensityValue">3/3</strong></span><input id="profileEffectIntensity" class="input" type="range" min="1" max="3" step="1" value="3" style="padding:7px 2px;accent-color:var(--profile-accent)"><small class="field-help">1 = suave · 2 = forte · 3 = máxima</small></label>
                 <small id="premiumProfileNote" class="field-help" style="grid-column:1/-1">Cores animadas, gradientes e GIFs são benefícios Cacau+.</small>
                 <label class="field" style="grid-column:1/-1"><span class="label">Site ou link público</span><input id="websiteURL" class="input" type="url" maxlength="300" placeholder="https://exemplo.com"><small class="field-help">Não inclua telefone, endereço ou informações privadas.</small></label>
-                <label class="field" style="grid-column:1/-1"><span class="label">Perfil ou canal do YouTube</span><input id="youtubeURL" class="input" type="url" maxlength="300" placeholder="https://www.youtube.com/@seucanal"><small class="field-help">Opcional. Informe o link público do seu canal. Vincular o Google não revela automaticamente seu endereço do YouTube.</small></label>
+                <label class="field" style="grid-column:1/-1"><span class="label">Perfil ou canal do YouTube</span><input id="youtubeURL" class="input" type="url" maxlength="300" placeholder="https://www.youtube.com/@seucanal"><small class="field-help">Opcional. Aceita links de canal como /@nome, /channel/ID, /c/nome ou /user/nome. Abas como /videos são normalizadas para o canal. Vincular o Google não revela automaticamente seu endereço do YouTube.</small></label>
               </div>
             </div>
             <label class="field"><span class="label">Visibilidade do perfil</span><select id="profileVisibility" class="select"><option value="public">Público — qualquer pessoa pode visualizar</option><option value="private">Privado — somente você pode visualizar</option></select></label>
@@ -492,7 +534,7 @@ function returnToCallingSite() {
   gaexReturnStarted = true;
   window.location.replace(gaexReturnTo);
 }
-let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, profileMedia = {avatar:"",banner:""}, cacauMembership = null, cacauMembershipUnsubscribe = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null, oauthConnectionsLoadedUid = null, discordConnectionLoadedUid = null, discordConnectionState = null;
+let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, profileMedia = {avatar:"",banner:""}, profileMediaLoadedUid = null, profileMediaLoadUid = null, profileMediaLoadPromise = null, cacauMembership = null, cacauMembershipUnsubscribe = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null, oauthConnectionsLoadedUid = null, discordConnectionLoadedUid = null, discordConnectionState = null;
 const languages = ["pt-BR", "en-US", "es-ES"];
 const text = {
   "pt-BR": {
@@ -512,6 +554,18 @@ function applyTheme(value,persist=true){const theme=value==="light"?"light":"dar
 function applyMotion(value,persist=true){document.documentElement.dataset.reduceMotion=String(Boolean(value));$("reduceMotion").checked=Boolean(value);localStorage.setItem("gaexid.reduceMotion",String(Boolean(value)));if(persist&&currentUser&&profile&&profileReady){updateDoc(userRef(),{reduceMotion:Boolean(value),updatedAt:serverTimestamp()}).then(()=>{profile.reduceMotion=Boolean(value);saveProfileCache(currentUser,profile);}).catch(err=>console.warn("Motion preference sync:",err));}}
 applyLanguage(lang,false);applyTheme(localStorage.getItem("gaexid.theme")||"dark",false);applyMotion(localStorage.getItem("gaexid.reduceMotion")==="true",false);
 const views={auth:$ ("authMain"),legalGate:$ ("legalGateMain"),passwordGate:$ ("passwordGateMain"),app:$ ("appMain"),publicProfile:$ ("publicProfileMain"),oauth:$ ("oauthMain")};
+function showGlobalLoading(title="Carregando GaexID...",detail="Estamos preparando sua identidade digital."){
+  const overlay=$("globalLoading");if(!overlay)return;
+  $("globalLoadingTitle").textContent=title;$("globalLoadingDetail").textContent=detail;overlay.hidden=false;
+}
+function hideGlobalLoading(){const overlay=$("globalLoading");if(overlay)overlay.hidden=true;}
+function socialLoading(message="Carregando..."){
+  const element=document.createElement("div");element.className="social-loading";
+  const rings=document.createElement("span");rings.className="gaex-loader-rings";rings.setAttribute("aria-hidden","true");
+  rings.innerHTML="<span></span><i></i><b></b>";
+  const textNode=document.createElement("span");textNode.textContent=message;element.append(rings,textNode);return element;
+}
+
 const userRef=(user=currentUser)=>doc(db,"users",user.uid);
 const publicProfileRef=(user=currentUser)=>doc(db,"publicProfiles",user.uid);
 function showView(name){Object.entries(views).forEach(([k,el])=>el.hidden=k!==name);window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
@@ -781,9 +835,11 @@ function normalizeYouTubeProfileURL(value){
   try{
     const url=new URL(value.trim());
     const host=url.hostname.toLowerCase().replace(/^www\./,"");
-    if(url.protocol!=="https:"||!(["youtube.com","m.youtube.com"].includes(host)))return "";
-    if(!/^\/(?:@[A-Za-z0-9._-]{2,100}|channel\/[A-Za-z0-9_-]{10,}|c\/[A-Za-z0-9._-]{2,100}|user\/[A-Za-z0-9._-]{2,100})\/?$/i.test(url.pathname))return "";
-    url.search="";url.hash="";return url.href.replace(/\/$/,"");
+    if(url.protocol!=="https:"||!(host==="youtube.com"||host==="m.youtube.com"))return "";
+    const match=url.pathname.match(/^\/(@[A-Za-z0-9._-]{2,100}|channel\/[A-Za-z0-9_-]{10,}|c\/[A-Za-z0-9._-]{2,100}|user\/[A-Za-z0-9._-]{2,100})(?:\/(?:featured|videos|shorts|streams|playlists|community|about|live))?\/?$/i);
+    if(!match)return "";
+    // Sempre grava o endereço principal do canal, sem query string ou aba secundária.
+    return `https://www.youtube.com/${match[1]}`;
   }catch{return "";}
 }
 function normalizeDiscordProfileURL(value,discordId=""){
@@ -799,7 +855,7 @@ function makePublicProfileData(uid,data){
 function profileMediaRef(uid,kind){return doc(db,"publicProfiles",uid,"media",kind);}
 function isGifData(value){return typeof value==="string"&&value.startsWith("data:image/gif;base64,");}
 async function fetchProfileMedia(uid){
-  const result={avatar:"",banner:""};
+  const result={avatar:"",banner:"",failed:false};
   const entries=await Promise.all(["avatar","banner"].map(async kind=>{
     try{
       const snap=await getDoc(profileMediaRef(uid,kind));
@@ -807,12 +863,23 @@ async function fetchProfileMedia(uid){
       const data=snap.data();
       if(data.uid!==uid||data.type!==kind||!isGifData(data.dataUrl)||data.dataUrl.length>683000)return [kind,""];
       return [kind,data.dataUrl];
-    }catch(error){console.warn(`Profile ${kind} media unavailable:`,error);return [kind,""];}
+    }catch(error){result.failed=true;console.warn(`Profile ${kind} media unavailable:`,error);return [kind,""];}
   }));
   entries.forEach(([kind,value])=>result[kind]=value);
   return result;
 }
-async function loadCurrentProfileMedia(uid){profileMedia=await fetchProfileMedia(uid);return profileMedia;}
+async function loadCurrentProfileMedia(uid){
+  if(profileMediaLoadedUid===uid&&currentUser?.uid===uid)return profileMedia;
+  if(profileMediaLoadPromise&&profileMediaLoadUid===uid)return profileMediaLoadPromise;
+  profileMediaLoadUid=uid;
+  const pending=fetchProfileMedia(uid).then(media=>{
+    if(media.failed)throw new Error("Não foi possível carregar as mídias do perfil. Verifique sua conexão e tente novamente.");
+    if(currentUser?.uid===uid){profileMedia={avatar:media.avatar,banner:media.banner};profileMediaLoadedUid=uid;}
+    return media;
+  }).finally(()=>{if(profileMediaLoadUid===uid){profileMediaLoadUid=null;profileMediaLoadPromise=null;}});
+  profileMediaLoadPromise=pending;
+  return pending;
+}
 function socialRequestId(fromUid,toUid){return `${fromUid}__${toUid}`;}
 function socialRelationRef(ownerUid,kind,otherUid){return doc(db,"publicProfiles",ownerUid,kind,otherUid);}
 function publicProfileUrl(handle){const path=location.pathname.replace(/\/@[^/]+\/?$/,"/");const basePath=path.endsWith("/")?path:`${path}/`;const url=new URL(basePath,location.origin);url.searchParams.set("profile",handle);url.hash="";return url.href;}
@@ -822,33 +889,37 @@ const initialProfileHandle=routeProfileHandle();
 async function ensureUserDocument(user,registration=null){
   const ref=userRef(user),pendingRef=doc(db,"pendingRegistrations",user.uid);
   let draft=registration;
-  if(!draft){
-    try{const saved=JSON.parse(localStorage.getItem(`gaexid.registrationDraft.${user.uid}`)||"null");if(saved&&saved.uid===user.uid)draft=saved;}catch{}
-  }
+  if(!draft){try{const saved=JSON.parse(localStorage.getItem(`gaexid.registrationDraft.${user.uid}`)||"null");if(saved&&saved.uid===user.uid)draft=saved;}catch{}}
   const defaultTheme=localStorage.getItem("gaexid.theme")||"dark";
   let result=null;
   await runTransaction(db,async tx=>{
     const userSnap=await tx.get(ref);
-    // Só consulta a coleção antiga quando o perfil ativo ainda não existe.
+    // A coleção legada só é consultada quando o documento principal não existe.
     const pendingSnap=userSnap.exists()?null:await tx.get(pendingRef);
     const legacy=pendingSnap?.exists()?pendingSnap.data():null;
     const existing=userSnap.exists()?userSnap.data():null;
     const seed=draft||legacy||null;
     const requestedUsername=(typeof existing?.username==="string"&&existing.username)?existing.username:(typeof seed?.username==="string"?seed.username:null);
-    let nameRef=null,nameSnap=null,reservation=null;
-    if(requestedUsername){nameRef=doc(db,"usernames",requestedUsername);nameSnap=await tx.get(nameRef);reservation=nameSnap.exists()?nameSnap.data():null;}
-    const expiredPending=reservation?.status==="pending"&&reservation?.expiresAt?.toMillis?.()<=Date.now();
-    const reservationAvailable=!reservation||reservation.uid===user.uid||expiredPending;
+    // Não relê nem regrava a reserva em cada login. A reserva só é verificada
+    // ao criar o perfil ou reparar um perfil legado sem username.
+    const needsReservationRepair=Boolean(requestedUsername&&(!userSnap.exists()||!existing?.username));
+    let nameRef=null,reservation=null,reservationAvailable=true;
+    if(needsReservationRepair){
+      nameRef=doc(db,"usernames",requestedUsername);
+      const nameSnap=await tx.get(nameRef);reservation=nameSnap.exists()?nameSnap.data():null;
+      const expiredPending=reservation?.status==="pending"&&reservation?.expiresAt?.toMillis?.()<=Date.now();
+      reservationAvailable=!reservation||reservation.uid===user.uid||expiredPending;
+    }
     if(draft&&requestedUsername&&!reservationAvailable)throw new Error("gaex/username-taken");
     const finalUsername=requestedUsername&&reservationAvailable?requestedUsername:(existing?.username||null);
     if(nameRef&&reservationAvailable){
       tx.set(nameRef,{uid:user.uid,status:"active",createdAt:reservation?.uid===user.uid?(reservation.createdAt||serverTimestamp()):serverTimestamp()});
     }
+    let shouldSyncPublicProfile=!userSnap.exists();
     if(!userSnap.exists()){
       const fresh={uid:user.uid,email:user.email||"",displayName:seed?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User",username:finalUsername,photoURL:user.photoURL||"",bio:"",bannerURL:"",accentColor:"graphite",profileGradient:"none",profileEffectSpeed:"normal",profileEffectIntensity:3,websiteURL:"",youtubeURL:"",discordId:"",discordUsername:"",discordProfileURL:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true,createdAt:Timestamp.now(),updatedAt:Timestamp.now(),theme:defaultTheme,language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};
       if(draft?.legalAccepted===true)fresh.passwordPolicyVersion="1.1.0";
-      tx.set(ref,fresh);
-      result=fresh;
+      tx.set(ref,fresh);result=fresh;
     }else{
       const data=existing,patch={};
       if(typeof data.displayName!=="string"||!data.displayName.trim())patch.displayName=seed?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User";
@@ -880,14 +951,14 @@ async function ensureUserDocument(user,registration=null){
       if(typeof data.cacauPlusUpdatedAt==="undefined")patch.cacauPlusUpdatedAt=null;
       if(typeof data.cacauPlusReceipt==="undefined")patch.cacauPlusReceipt=null;
       if(data.email!==(user.email||""))patch.email=user.email||"";
-      if(Object.keys(patch).length){patch.updatedAt=serverTimestamp();tx.update(ref,patch);}
+      if(Object.keys(patch).length){patch.updatedAt=serverTimestamp();tx.update(ref,patch);shouldSyncPublicProfile=true;}
       result={...data,...patch};
     }
-    tx.set(publicProfileRef(user),makePublicProfileData(user.uid,result));
+    // Evita uma gravação pública em todo login: só espelha perfil novo ou reparado.
+    if(shouldSyncPublicProfile)tx.set(publicProfileRef(user),makePublicProfileData(user.uid,result));
     if(draft?.legalAccepted===true){
       tx.set(doc(db,"legalAcceptances",user.uid),{uid:user.uid,termsVersion:"1.1.0",policyVersion:"1.1.0",acceptedAt:serverTimestamp(),source:"registration"});
     }
-    // Remove documentos pendentes antigos depois de promover a conta para o perfil ativo.
     if(pendingSnap?.exists())tx.delete(pendingRef);
   });
   try{localStorage.removeItem(`gaexid.registrationDraft.${user.uid}`);}catch{}
@@ -1031,39 +1102,41 @@ function optimisticProfile(user){return {uid:user.uid,email:user.email||"",displ
 function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","themeSelect","settingsLanguage","reduceMotion","connectGoogle","unlinkGoogle","googleLinkPassword","addGooglePassword","connectDiscord","syncDiscord","disconnectDiscord","youtubeURL","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames","bannerInput","removeBanner","accentColor","profileGradient","profileEffectSpeed","profileEffectIntensity","websiteURL"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle())||(id==="unlinkGoogle"&&(!isGoogle()||!(currentUser?.providerData||[]).some(provider=>provider.providerId!=="google.com")));});}
 async function enterApp(user,activityType=null){
   if(enteringUid===user.uid)return;
-  if(enteredUid===user.uid&&profileReady){returnToCallingSite();return;}
+  if(enteredUid===user.uid&&profileReady){hideGlobalLoading();returnToCallingSite();return;}
   enteringUid=user.uid;
   currentUser=user;
-  profileMedia={avatar:"",banner:""};
+  profileMedia={avatar:"",banner:""};profileMediaLoadedUid=null;
   const cached=readProfileCache(user);
   profile=cached||optimisticProfile(user);
   setProfileReady(false);
+  if(cached)hideGlobalLoading();
+  else showGlobalLoading("Carregando sua conta...","Buscando as informações essenciais do seu perfil.");
   applyTheme(profile.theme||"dark",false);applyLanguage(profile.language||lang,false);applyMotion(profile.reduceMotion,false);
   renderProfile();showView("app");showPage("overview");
   if(activityType)void logActivity(activityType);
   try{
     const moderationSnap=await getDoc(doc(db,"moderation",user.uid));
-    if(moderationSnap.exists() && moderationSnap.data().active===true && ["suspended","banned"].includes(moderationSnap.data().status) && (!moderationSnap.data().expiresAt || moderationSnap.data().expiresAt.toMillis()>Date.now())){
-      setProfileReady(false);await signOut(auth);showAuth();authNotice(`Acesso ao GaexID suspenso. Motivo: ${moderationSnap.data().reason||"não informado"}. Consulte o canal oficial de suporte da GAEX.`,"error");return;
+    if(moderationSnap.exists()&&moderationSnap.data().active===true&&["suspended","banned"].includes(moderationSnap.data().status)&&(!moderationSnap.data().expiresAt||moderationSnap.data().expiresAt.toMillis()>Date.now())){
+      setProfileReady(false);hideGlobalLoading();await signOut(auth);showAuth();authNotice(`Acesso ao GaexID suspenso. Motivo: ${moderationSnap.data().reason||"não informado"}. Consulte o canal oficial de suporte da GAEX.`,"error");return;
     }
     const fresh=await ensureUserDocument(user);
-    await loadCurrentProfileMedia(user.uid);
     const legalSnap=await getDoc(doc(db,"legalAcceptances",user.uid));
-    if(!legalSnap.exists() || legalSnap.data().termsVersion!=="1.1.0" || legalSnap.data().policyVersion!=="1.1.0"){
-      profile=fresh;setProfileReady(false);showView("legalGate");return;
+    if(!legalSnap.exists()||legalSnap.data().termsVersion!=="1.1.0"||legalSnap.data().policyVersion!=="1.1.0"){
+      profile=fresh;setProfileReady(false);hideGlobalLoading();showView("legalGate");return;
     }
     if(fresh.passwordPolicyVersion!==CURRENT_PASSWORD_POLICY){
       profile=fresh;setProfileReady(false);
       $("forcedCurrentPasswordField").hidden=!hasPassword(user);
       $("forcedCurrentPassword").required=hasPassword(user);
       notice($("forcedPasswordNotice"),"Esta conta ainda precisa aderir ao novo padrão de senha.","info");
-      showView("passwordGate");return;
+      hideGlobalLoading();showView("passwordGate");return;
     }
     profile=fresh;setProfileReady(true);enteredUid=user.uid;watchCacauMembership(user);
     applyTheme(profile.theme||"dark",false);applyLanguage(profile.language||lang,false);applyMotion(profile.reduceMotion,false);
-    renderProfile();
-    // Atividade só consulta o Firestore quando a aba é aberta pelo usuário.
-    // A sincronização pública do AimBite não bloqueia a abertura do painel.
+    renderProfile();hideGlobalLoading();
+    void loadCurrentProfileMedia(user.uid).then(()=>{
+      if(currentUser?.uid===user.uid&&profileReady)renderProfile();
+    }).catch(error=>console.warn("Profile media will retry when editing:",error));
     const connectedUid=user.uid;
     scheduleIdleTask(()=>{
       if(currentUser?.uid===connectedUid&&profileReady){
@@ -1074,51 +1147,57 @@ async function enterApp(user,activityType=null){
     if(!profile.username){toast(t("usernameHelpAvailable"));showPage("profile");}
     returnToCallingSite();
   }catch(error){
-    console.error("Profile synchronization:",error);
+    console.error("Profile synchronization:",error);hideGlobalLoading();
     if(cached){toast(t("syncDelayed"));}
     else{setProfileReady(false);toast(t("syncDelayed"));}
   }finally{
+    hideGlobalLoading();
     if(enteringUid===user.uid)enteringUid=null;
   }
 }
 function socialEmpty(message){const el=document.createElement("div");el.className="empty";el.textContent=message;return el;}
 function socialButton(label,kind="btn-secondary",handler){const button=document.createElement("button");button.type="button";button.className=`btn ${kind} btn-small`;button.textContent=label;button.addEventListener("click",handler);return button;}
 function setSocialNotice(message,type="info"){notice($("socialNotice"),message,type);}
+let publicProfileLoadSequence=0;
 async function loadPublicProfileByUsername(rawHandle,targetId="socialProfileCard"){
   const handle=safeHandle(rawHandle),container=$(targetId);
   if(!container)return;
+  const requestId=++publicProfileLoadSequence;
   if(!validHandle(handle)){container.replaceChildren(socialEmpty("Username inválido."));return;}
-  container.replaceChildren(socialEmpty("Carregando perfil..."));
+  container.replaceChildren(socialLoading("Localizando perfil..."));
   try{
     const reservation=await getDoc(doc(db,"usernames",handle));
+    if(requestId!==publicProfileLoadSequence)return;
     if(!reservation.exists()||reservation.data().status!=="active"){container.replaceChildren(socialEmpty("Esse username não existe ou não está ativo."));return;}
-    await loadPublicProfileByUid(reservation.data().uid,targetId);
-  }catch(error){console.error("Public profile lookup:",error);container.replaceChildren(socialEmpty(error?.code==="permission-denied"?"Este perfil é privado ou não está disponível.":friendly(error)));}
+    await loadPublicProfileByUid(reservation.data().uid,targetId,requestId);
+  }catch(error){if(requestId!==publicProfileLoadSequence)return;console.error("Public profile lookup:",error);container.replaceChildren(socialEmpty(error?.code==="permission-denied"?"Este perfil é privado ou não está disponível.":friendly(error)));}
 }
-async function loadPublicProfileByUid(uid,targetId="socialProfileCard"){
+async function loadPublicProfileByUid(uid,targetId="socialProfileCard",requestId=null){
   const container=$(targetId);if(!container)return;
-  container.replaceChildren(socialEmpty("Carregando perfil..."));
+  const token=requestId??++publicProfileLoadSequence;
+  container.replaceChildren(socialLoading("Carregando perfil..."));
   try{
     const snap=await getDoc(doc(db,"publicProfiles",uid));
+    if(token!==publicProfileLoadSequence)return;
     if(!snap.exists()){container.replaceChildren(socialEmpty("Perfil público não encontrado."));return;}
     const data=snap.data();
     if(data.profileVisibility!=="public"&&currentUser?.uid!==uid){container.replaceChildren(socialEmpty("Este perfil é privado."));return;}
     activeSocialProfileUid=uid;
-    await renderPublicProfile(uid,data,container);
-  }catch(error){console.error("Public profile load:",error);container.replaceChildren(socialEmpty(error?.code==="permission-denied"?"Este perfil é privado ou indisponível.":friendly(error)));}
+    await renderPublicProfile(uid,data,container,token);
+  }catch(error){if(token!==publicProfileLoadSequence)return;console.error("Public profile load:",error);container.replaceChildren(socialEmpty(error?.code==="permission-denied"?"Este perfil é privado ou indisponível.":friendly(error)));}
 }
-async function renderRelationList(uid,kind,label,container){
-  const section=document.createElement("section");section.className="social-section";
-  const heading=document.createElement("h3");heading.textContent=label;section.append(heading);
-  if(!profileVisibilityAllowsList(kind,uid)){const hidden=socialEmpty("Lista oculta pelo usuário.");section.append(hidden);container.append(section);return;}
-  const list=document.createElement("div");list.className="social-list";list.append(socialEmpty("Carregando..."));section.append(list);container.append(section);
+async function renderRelationList(uid,kind,label,list){
+  list.replaceChildren(socialLoading("Carregando lista..."));
+  if(!profileVisibilityAllowsList(kind,uid)){list.replaceChildren(socialEmpty("Lista oculta pelo usuário."));return;}
   try{
     const snap=await getDocs(query(collection(db,"publicProfiles",uid,kind),limit(20)));
-    list.replaceChildren();
-    if(snap.empty){list.append(socialEmpty("Nenhum registro ainda."));return;}
+    if(activePublicProfileUid!==uid)return;
+    if(snap.empty){list.replaceChildren(socialEmpty("Nenhum registro ainda."));return;}
     const entries=await Promise.all(snap.docs.map(async item=>{
-      const memberUid=item.id;try{const ps=await getDoc(doc(db,"publicProfiles",memberUid));return ps.exists()?{uid:memberUid,data:ps.data()}:null;}catch{return null;}
+      const memberUid=item.id;
+      try{const ps=await getDoc(doc(db,"publicProfiles",memberUid));return ps.exists()?{uid:memberUid,data:ps.data()}:null;}catch{return null;}
     }));
+    if(activePublicProfileUid!==uid)return;
     list.replaceChildren();
     entries.filter(Boolean).forEach(entry=>{
       const button=document.createElement("button");button.type="button";button.className="social-person";
@@ -1130,7 +1209,43 @@ async function renderRelationList(uid,kind,label,container){
     });
     if(!list.children.length)list.append(socialEmpty("Nenhum perfil público disponível nesta lista."));
     if(snap.size===20){const note=document.createElement("small");note.className="field-help";note.textContent="Mostrando os 20 primeiros perfis.";list.append(note);}
-  }catch(error){list.replaceChildren(socialEmpty("Não foi possível carregar esta lista."));}
+  }catch(error){if(activePublicProfileUid===uid)list.replaceChildren(socialEmpty("Não foi possível carregar esta lista."));}
+}
+function createLazyRelationSection(uid,kind,label,data,wrap){
+  const section=document.createElement("section");section.className="social-section";
+  const head=document.createElement("div");head.className="social-section-toggle";
+  const title=document.createElement("h3");title.textContent=label;head.append(title);
+  const list=document.createElement("div");list.className="social-list";list.hidden=true;
+  const visibilityKey=kind==="friends"?"showFriends":kind==="followers"?"showFollowers":"showFollowing";
+  const visible=currentUser?.uid===uid||(data.profileVisibility==="public"&&data[visibilityKey]!==false);
+  if(!visible){section.append(head,socialEmpty("Lista oculta pelo usuário."));wrap.append(section);return;}
+  let loaded=false;
+  const toggle=socialButton("Mostrar lista","btn-secondary",async()=>{
+    if(!loaded){toggle.disabled=true;toggle.innerHTML='<span class="loading"><i class="spinner"></i>Carregando...</span>';await renderRelationList(uid,kind,label,list);loaded=true;toggle.disabled=false;}
+    list.hidden=!list.hidden;toggle.textContent=list.hidden?"Mostrar lista":"Ocultar lista";
+  });
+  head.append(toggle);section.append(head,list);wrap.append(section);
+}
+function createLazyGamesSection(uid,wrap){
+  const section=document.createElement("section");section.className="social-section";
+  const head=document.createElement("div");head.className="social-section-toggle";
+  const title=document.createElement("h3");title.textContent="Jogos conectados";head.append(title);
+  const list=document.createElement("div");list.className="social-game-list";list.hidden=true;
+  let loaded=false;
+  const toggle=socialButton("Mostrar jogos","btn-secondary",async()=>{
+    if(!loaded){toggle.disabled=true;toggle.innerHTML='<span class="loading"><i class="spinner"></i>Carregando...</span>';list.replaceChildren(socialLoading("Buscando jogos conectados..."));
+      try{
+        const games=await getDocs(query(collection(db,"publicProfiles",uid,"games"),limit(20)));
+        if(activePublicProfileUid!==uid)return;
+        list.replaceChildren();
+        if(games.empty)list.append(socialEmpty("Nenhum jogo conectado ainda."));
+        games.forEach(gameSnap=>{const game=gameSnap.data();const item=document.createElement("div");item.className="social-game";const mark=document.createElement("div");mark.className="social-game-mark";mark.textContent=game.gameId==="aimbite"?"◈":"🎮";const copy=document.createElement("div");copy.className="social-game-copy";const gameName=document.createElement("strong");gameName.textContent=game.name||game.gameId;const info=document.createElement("small");info.textContent="Conectado ao GaexID";copy.append(gameName,info);item.append(mark,copy);list.append(item);});
+      }catch{list.replaceChildren(socialEmpty("A lista de jogos não está disponível."));}
+      loaded=true;toggle.disabled=false;
+    }
+    list.hidden=!list.hidden;toggle.textContent=list.hidden?"Mostrar jogos":"Ocultar jogos";
+  });
+  head.append(toggle);section.append(head,list);wrap.append(section);
 }
 function profileVisibilityAllowsList(kind,uid){
   if(currentUser?.uid===uid)return true;
@@ -1138,65 +1253,103 @@ function profileVisibilityAllowsList(kind,uid){
   return activePublicProfileData.profileVisibility==="public"&&(kind==="friends"?activePublicProfileData.showFriends:kind==="followers"?activePublicProfileData.showFollowers:activePublicProfileData.showFollowing);
 }
 let activePublicProfileData=null,activePublicProfileUid=null;
-async function renderPublicProfile(uid,data,container){
+async function runSocialButtonAction(button,loadingLabel,action,onSuccess){
+  const oldLabel=button.dataset.restingLabel||button.textContent;
+  button.disabled=true;button.innerHTML=`<span class="loading"><i class="spinner"></i>${loadingLabel}</span>`;
+  try{await action();if(onSuccess)onSuccess();}
+  catch(error){toast(friendly(error));}
+  finally{button.disabled=false;button.textContent=button.dataset.restingLabel||oldLabel;}
+}
+async function renderPublicProfile(uid,data,container,token){
   activePublicProfileUid=uid;activePublicProfileData=data;
-  const media=await fetchProfileMedia(uid);
-  container.replaceChildren();
+  const isCurrent=()=>token===publicProfileLoadSequence&&container.isConnected;
   const wrap=document.createElement("div");wrap.className="social-profile";applyAccentStyle(wrap,data.accentColor||"graphite");applyProfileGradient(wrap,data.profileGradient||"none",data.profileEffectSpeed||"normal",data.profileEffectIntensity||3);
-  const banner=document.createElement("div");banner.className="public-banner";const bannerUrl=media.banner||data.bannerURL||"";if(bannerUrl)banner.style.backgroundImage=`url("${bannerUrl}")`;wrap.append(banner);
+  const banner=document.createElement("div");banner.className="public-banner";wrap.append(banner);
   const header=document.createElement("div");header.className="social-profile-head";
-  const avatar=document.createElement("div");avatar.className="social-avatar";if(PREMIUM_ACCENTS[data.accentColor]||data.profileGradient==="cosmic")avatar.classList.add("cacau-premium-avatar");setAvatar(avatar,data.displayName,"",media.avatar||data.photoURL);
+  const avatar=document.createElement("div");avatar.className="social-avatar";if(PREMIUM_ACCENTS[data.accentColor]||data.profileGradient==="cosmic")avatar.classList.add("cacau-premium-avatar");setAvatar(avatar,data.displayName,"",data.photoURL);
   const identity=document.createElement("div");identity.className="social-profile-name";
   const name=document.createElement("h2");name.textContent=data.displayName||"Usuário GaexID";name.classList.toggle("cacau-premium-text",Boolean(PREMIUM_ACCENTS[data.accentColor]||data.profileGradient==="cosmic"));
   const handle=document.createElement("div");handle.className="social-handle";handle.textContent=data.username?`@${data.username}`:"Username não definido";
   identity.append(name,handle);header.append(avatar,identity);wrap.append(header);
   const bio=document.createElement("p");bio.className="social-bio";bio.textContent=data.bio||"Este usuário ainda não adicionou uma biografia.";wrap.append(bio);
-  if(data.websiteURL && /^https:\/\//i.test(data.websiteURL)){const web=document.createElement("a");web.className="social-link";web.href=data.websiteURL;web.target="_blank";web.rel="noopener noreferrer";web.textContent="Visitar site ↗";wrap.append(web);}
+  if(data.websiteURL&&/^https:\/\//i.test(data.websiteURL)){const web=document.createElement("a");web.className="social-link";web.href=data.websiteURL;web.target="_blank";web.rel="noopener noreferrer";web.textContent="Visitar site ↗";wrap.append(web);}
   const discordProfileURL=normalizeDiscordProfileURL(data.discordProfileURL||"",data.discordId||"");
   const youtubeProfileURL=normalizeYouTubeProfileURL(data.youtubeURL||"");
   if(discordProfileURL||youtubeProfileURL){
     const socialSection=document.createElement("section");socialSection.className="social-section";
     const socialTitle=document.createElement("h3");socialTitle.textContent="Redes sociais";socialSection.append(socialTitle);
     const socialLinks=document.createElement("div");socialLinks.className="social-external-links";
-    if(discordProfileURL){const discordLink=document.createElement("a");discordLink.className="social-external-link";discordLink.href=discordProfileURL;discordLink.target="_blank";discordLink.rel="noopener noreferrer";discordLink.textContent="Discord ↗";socialLinks.append(discordLink);}
-    if(youtubeProfileURL){const youtubeLink=document.createElement("a");youtubeLink.className="social-external-link";youtubeLink.href=youtubeProfileURL;youtubeLink.target="_blank";youtubeLink.rel="noopener noreferrer";youtubeLink.textContent="YouTube ↗";socialLinks.append(youtubeLink);}
+    if(discordProfileURL){const link=document.createElement("a");link.className="social-external-link";link.href=discordProfileURL;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Discord ↗";socialLinks.append(link);}
+    if(youtubeProfileURL){const link=document.createElement("a");link.className="social-external-link";link.href=youtubeProfileURL;link.target="_blank";link.rel="noopener noreferrer";link.textContent="YouTube ↗";socialLinks.append(link);}
     socialSection.append(socialLinks);wrap.append(socialSection);
   }
   const stats=document.createElement("div");stats.className="social-stats";
+  const statValues={};
   const statKinds=[{kind:"friends",label:"Amigos",visible:data.showFriends!==false},{kind:"followers",label:"Seguidores",visible:data.showFollowers!==false},{kind:"following",label:"Seguindo",visible:data.showFollowing!==false}];
-  for(const item of statKinds){const card=document.createElement("div");card.className="social-stat";const value=document.createElement("strong");const caption=document.createElement("span");caption.textContent=item.label;if(!item.visible&&currentUser?.uid!==uid){value.textContent="—";caption.textContent+=" · oculto";}else{try{const count=await getCountFromServer(collection(db,"publicProfiles",uid,item.kind));value.textContent=String(count.data().count);}catch{value.textContent="—";}}card.append(value,caption);stats.append(card);}
+  for(const item of statKinds){
+    const card=document.createElement("div");card.className="social-stat";const value=document.createElement("strong");value.dataset.countKind=item.kind;const caption=document.createElement("span");caption.textContent=item.label;
+    if(!item.visible&&currentUser?.uid!==uid){value.textContent="—";caption.textContent+=" · oculto";}else{value.textContent="…";statValues[item.kind]=value;}
+    card.append(value,caption);stats.append(card);
+  }
   wrap.append(stats);
-  if(currentUser&&currentUser.uid!==uid){
-    const actions=document.createElement("div");actions.className="social-actions";
-    try{
-      const [friendSnap,outgoingSnap,incomingSnap,followingSnap]=await Promise.all([
-        getDoc(socialRelationRef(currentUser.uid,"friends",uid)),
-        getDoc(doc(db,"friendRequests",socialRequestId(currentUser.uid,uid))),
-        getDoc(doc(db,"friendRequests",socialRequestId(uid,currentUser.uid))),
-        getDoc(socialRelationRef(currentUser.uid,"following",uid))
-      ]);
-      if(friendSnap.exists())actions.append(socialButton("Remover amizade","btn-secondary",async()=>{await removeFriend(uid);await loadPublicProfileByUid(uid,"socialProfileCard");}));
-      else if(incomingSnap.exists()&&incomingSnap.data().status==="pending")actions.append(socialButton("Aceitar amizade","btn-primary",async()=>{await acceptFriendRequest(incomingSnap.ref);await loadPublicProfileByUid(uid,"socialProfileCard");}));
-      else if(outgoingSnap.exists()&&outgoingSnap.data().status==="pending")actions.append(socialButton("Cancelar solicitação","btn-secondary",async()=>{await deleteDoc(outgoingSnap.ref);toast("Solicitação cancelada.");await loadPublicProfileByUid(uid,"socialProfileCard");}));
-      else actions.append(socialButton("Adicionar amizade","btn-primary",async()=>{try{await sendFriendRequest(uid);await loadPublicProfileByUid(uid,"socialProfileCard");}catch(error){toast(friendly(error));}}));
-      if(followingSnap.exists())actions.append(socialButton("Deixar de seguir","btn-secondary",async()=>{await unfollowUser(uid);await loadPublicProfileByUid(uid,"socialProfileCard");}));
-      else actions.append(socialButton("Seguir","btn-secondary",async()=>{try{await followUser(uid);await loadPublicProfileByUid(uid,"socialProfileCard");}catch(error){toast(friendly(error));}}));
-      actions.append(socialButton("Denunciar perfil","btn-quiet",async()=>{await reportProfile(uid);}));
-    }catch(error){console.warn("Social relationship state:",error);}
-    wrap.append(actions);
-  }else if(!currentUser){const note=document.createElement("small");note.className="field-help";note.textContent="Entre no GaexID para enviar solicitações de amizade e seguir este perfil.";wrap.append(note);}
+  const actions=document.createElement("div");actions.className="social-actions";
+  if(currentUser&&currentUser.uid!==uid){actions.append(socialLoading("Verificando suas conexões..."));wrap.append(actions);}
+  else if(!currentUser){const note=document.createElement("small");note.className="field-help";note.textContent="Entre no GaexID para enviar solicitações de amizade e seguir este perfil.";wrap.append(note);}
   const publicUrl=data.username?publicProfileUrl(data.username):"";
   if(publicUrl){const link=document.createElement("a");link.className="social-link";link.href=publicUrl;link.textContent=publicUrl;link.target="_self";wrap.append(link);}
-  if(data.showGames!==false||currentUser?.uid===uid){
-    const section=document.createElement("section");section.className="social-section";const title=document.createElement("h3");title.textContent="Jogos conectados";section.append(title);
-    try{const games=await getDocs(query(collection(db,"publicProfiles",uid,"games"),limit(20)));if(games.empty)section.append(socialEmpty("Nenhum jogo conectado ainda."));games.forEach(gameSnap=>{const game=gameSnap.data();const item=document.createElement("div");item.className="social-game";const mark=document.createElement("div");mark.className="social-game-mark";mark.textContent=game.gameId==="aimbite"?"◈":"🎮";const copy=document.createElement("div");copy.className="social-game-copy";const gameName=document.createElement("strong");gameName.textContent=game.name||game.gameId;const info=document.createElement("small");info.textContent="Conectado ao GaexID";copy.append(gameName,info);item.append(mark,copy);section.append(item);});}catch{section.append(socialEmpty("A lista de jogos não está disponível."));}
-    wrap.append(section);
-  }
-  if(data.showFriends!==false||currentUser?.uid===uid)await renderRelationList(uid,"friends","Amigos",wrap);
-  if(data.showFollowers!==false||currentUser?.uid===uid)await renderRelationList(uid,"followers","Seguidores",wrap);
-  if(data.showFollowing!==false||currentUser?.uid===uid)await renderRelationList(uid,"following","Seguindo",wrap);
-  container.append(wrap);
+  container.replaceChildren(wrap);
   const copyButton=$("copyPublicProfile");if(copyButton&&container.id==="socialProfileCard"){copyButton.disabled=!publicUrl;copyButton.onclick=async()=>{try{await navigator.clipboard.writeText(publicUrl);toast("Link do perfil copiado.");}catch{toast(publicUrl);}};}
+
+  const tasks=[];
+  tasks.push(fetchProfileMedia(uid).then(media=>{
+    if(!isCurrent())return;
+    setAvatar(avatar,data.displayName,"",media.avatar||data.photoURL||"");
+    const bannerUrl=media.banner||data.bannerURL||"";if(bannerUrl)banner.style.backgroundImage=`url("${bannerUrl}")`;
+  }));
+  if(Object.keys(statValues).length){
+    tasks.push(Promise.all(Object.keys(statValues).map(kind=>getCountFromServer(collection(db,"publicProfiles",uid,kind)).then(result=>[kind,result.data().count]))).then(results=>{
+      if(!isCurrent())return;results.forEach(([kind,count])=>{if(statValues[kind])statValues[kind].textContent=String(count);});
+    }).catch(()=>{if(isCurrent())Object.values(statValues).forEach(value=>value.textContent="—");}));
+  }
+  if(currentUser&&currentUser.uid!==uid){
+    tasks.push((async()=>{
+      try{
+        const [friendSnap,outgoingSnap,incomingSnap,followingSnap]=await Promise.all([
+          getDoc(socialRelationRef(currentUser.uid,"friends",uid)),
+          getDoc(doc(db,"friendRequests",socialRequestId(currentUser.uid,uid))),
+          getDoc(doc(db,"friendRequests",socialRequestId(uid,currentUser.uid))),
+          getDoc(socialRelationRef(currentUser.uid,"following",uid))
+        ]);
+        if(!isCurrent())return;
+        actions.replaceChildren();
+        let isFriend=friendSnap.exists();
+        let hasOutgoing=outgoingSnap.exists()&&outgoingSnap.data().status==="pending";
+        let hasIncoming=incomingSnap.exists()&&incomingSnap.data().status==="pending";
+        const friendButton=socialButton(isFriend?"Remover amizade":hasIncoming?"Aceitar amizade":hasOutgoing?"Cancelar solicitação":"Adicionar amizade",isFriend?"btn-secondary":"btn-primary",()=>runSocialButtonAction(friendButton,hasIncoming?"Aceitando...":"Atualizando...",async()=>{
+          if(isFriend){await removeFriend(uid);isFriend=false;}
+          else if(hasIncoming){await acceptFriendRequest(incomingSnap.ref);isFriend=true;hasIncoming=false;}
+          else if(hasOutgoing){await deleteDoc(outgoingSnap.ref);hasOutgoing=false;toast("Solicitação cancelada.");}
+          else{await sendFriendRequest(uid);hasOutgoing=true;}
+          friendButton.dataset.restingLabel=isFriend?"Remover amizade":hasIncoming?"Aceitar amizade":hasOutgoing?"Cancelar solicitação":"Adicionar amizade";
+          friendButton.textContent=friendButton.dataset.restingLabel;
+        },()=>{}));
+        friendButton.dataset.restingLabel=friendButton.textContent;actions.append(friendButton);
+        let isFollowing=followingSnap.exists();
+        const followButton=socialButton(isFollowing?"Deixar de seguir":"Seguir","btn-secondary",()=>runSocialButtonAction(followButton,isFollowing?"Deixando de seguir...":"Seguindo...",async()=>{
+          if(isFollowing){await unfollowUser(uid);isFollowing=false;if(statValues.followers&&/^\\d+$/.test(statValues.followers.textContent))statValues.followers.textContent=String(Math.max(0,Number(statValues.followers.textContent)-1));}
+          else{await followUser(uid);isFollowing=true;if(statValues.followers&&/^\\d+$/.test(statValues.followers.textContent))statValues.followers.textContent=String(Number(statValues.followers.textContent)+1);}
+          followButton.dataset.restingLabel=isFollowing?"Deixar de seguir":"Seguir";followButton.textContent=followButton.dataset.restingLabel;
+        }));
+        followButton.dataset.restingLabel=followButton.textContent;actions.append(followButton);
+        actions.append(socialButton("Denunciar perfil","btn-quiet",async()=>{await reportProfile(uid);}));
+      }catch(error){if(isCurrent())actions.replaceChildren(socialEmpty("Não foi possível verificar as conexões agora."));console.warn("Social relationship state:",error);}
+    })());
+  }
+  if(data.showGames!==false||currentUser?.uid===uid)createLazyGamesSection(uid,wrap);
+  createLazyRelationSection(uid,"friends","Amigos",data,wrap);
+  createLazyRelationSection(uid,"followers","Seguidores",data,wrap);
+  createLazyRelationSection(uid,"following","Seguindo",data,wrap);
+  await Promise.allSettled(tasks);
 }
 async function reportProfile(targetUid){
   if(!currentUser) {toast("Entre na sua conta para denunciar.");return;}
@@ -1249,14 +1402,14 @@ async function followUser(targetUid){
   const batch=writeBatch(db);
   batch.set(socialRelationRef(targetUid,"followers",currentUser.uid),{uid:currentUser.uid,createdAt:serverTimestamp()});
   batch.set(socialRelationRef(currentUser.uid,"following",targetUid),{uid:targetUid,createdAt:serverTimestamp()});
-  await batch.commit();await logActivity("follow");toast("Você começou a seguir este perfil.");
+  await batch.commit();void logActivity("follow");toast("Você começou a seguir este perfil.");
 }
 async function unfollowUser(targetUid){
   if(!currentUser)return;
   const batch=writeBatch(db);
   batch.delete(socialRelationRef(targetUid,"followers",currentUser.uid));
   batch.delete(socialRelationRef(currentUser.uid,"following",targetUid));
-  await batch.commit();await logActivity("unfollow");toast("Você deixou de seguir este perfil.");
+  await batch.commit();void logActivity("unfollow");toast("Você deixou de seguir este perfil.");
 }
 async function refreshFriendRequests(){
   if(!currentUser)return;
@@ -1312,7 +1465,7 @@ async function deleteSocialData(){
   await deleteDoc(publicProfileRef());
 }
 
-function showAuth(message=""){if(cacauMembershipUnsubscribe){cacauMembershipUnsubscribe();cacauMembershipUnsubscribe=null;}cacauMembership=null;profile=null;currentUser=null;showView("auth");if(message)authNotice(message,"info");}
+function showAuth(message=""){hideGlobalLoading();if(cacauMembershipUnsubscribe){cacauMembershipUnsubscribe();cacauMembershipUnsubscribe=null;}cacauMembership=null;profile=null;currentUser=null;showView("auth");if(message)authNotice(message,"info");}
 function showPage(name){document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===`page-${name}`));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="activity")refreshActivity();if(name==="social")refreshFriendRequests();if(name==="security"){void loadOAuthConnections();void loadDiscordConnection(true);}window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
 document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
 document.querySelectorAll("[data-goto]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.goto)));
@@ -1474,7 +1627,14 @@ $("profileForm").addEventListener("submit",async e=>{
   e.preventDefault();
   if(!currentUser||!profile)return;
   if(!profileReady){toast(t("syncing"));return;}
-  const button=$("saveProfile"),name=$("profileDisplayName").value.trim(),wanted=safeHandle($("profileUsername").value),photo=selectedPhoto===null?(profileMedia.avatar||profile.photoURL||""):selectedPhoto,bio=$("profileBio").value.trim(),visibility=$("profileVisibility").value;
+  const button=$("saveProfile");
+  if(profileMediaLoadedUid!==currentUser.uid){
+    busy(button,true);
+    try{await loadCurrentProfileMedia(currentUser.uid);renderProfile();}
+    catch(error){notice($("profileNotice"),"Não foi possível carregar a foto e o banner atuais. Confira a conexão e tente salvar novamente.","error");return;}
+    finally{busy(button,false);}
+  }
+  const name=$("profileDisplayName").value.trim(),wanted=safeHandle($("profileUsername").value),photo=selectedPhoto===null?(profileMedia.avatar||profile.photoURL||""):selectedPhoto,bio=$("profileBio").value.trim(),visibility=$("profileVisibility").value;
   const banner=selectedBanner===null?(profileMedia.banner||profile.bannerURL||""):selectedBanner,accentColor=$("accentColor").value,websiteURL=$("websiteURL").value.trim(),youtubeURLInput=$("youtubeURL").value.trim(),youtubeURL=normalizeYouTubeProfileURL(youtubeURLInput),profileGradient=$("profileGradient")?.value||"none",profileEffectSpeed=$("profileEffectSpeed")?.value||"normal",profileEffectIntensity=Number($("profileEffectIntensity")?.value||3);
   const photoIsGif=isGifData(photo),bannerIsGif=isGifData(banner);
   if((photoIsGif||bannerIsGif)&&!isCacauPlusActive()){notice($("profileNotice"),"GIFs animados exigem Cacau+ ativo.","error");return;}
@@ -1626,6 +1786,8 @@ $("forcedPasswordSignOut").addEventListener("click",async()=>{await signOut(auth
 
 onAuthStateChanged(auth,user=>{
   if(registrationFlowActive)return;
+  if(user)showGlobalLoading("Restaurando sua sessão...","Estamos validando sua conta GaexID.");
+  else hideGlobalLoading();
   const previousUid=currentUser?.uid||null;
   currentUser=user;
   if(previousUid!==(user?.uid||null)){oauthConnectionsLoadedUid=null;discordConnectionLoadedUid=null;discordConnectionState=null;}
