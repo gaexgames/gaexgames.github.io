@@ -131,20 +131,43 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
 @media(max-width:520px){.oauth-shell{margin-top:24px}.oauth-actions{grid-template-columns:1fr}.oauth-actions .btn:first-child{order:0}}
 
 
-/* Recursos de perfil Cacau+ — ativados somente quando a associação simulada está ativa. */
-@keyframes cacauAccentFlow{0%{background-position:0% 50%;filter:hue-rotate(0deg) saturate(1)}50%{background-position:100% 50%;filter:hue-rotate(24deg) saturate(1.35)}100%{background-position:200% 50%;filter:hue-rotate(0deg) saturate(1)}}
-@keyframes cacauGradientDrift{0%{background-position:0% 50%;filter:hue-rotate(0deg) saturate(1)}50%{background-position:100% 50%;filter:hue-rotate(32deg) saturate(1.35)}100%{background-position:200% 50%;filter:hue-rotate(0deg) saturate(1)}}
-.cacau-gradient-bg{background-size:300% 300%!important;animation:cacauGradientDrift 9s ease-in-out infinite!important}
+/* Sistema de efeitos Cacau+: camadas reais de nebulosa, estrelas, brilho e movimento. */
+@keyframes cacauAccentFlow{0%{background-position:0% 50%;filter:hue-rotate(0deg) saturate(1)}50%{background-position:100% 50%;filter:hue-rotate(45deg) saturate(1.55)}100%{background-position:200% 50%;filter:hue-rotate(0deg) saturate(1)}}
+@keyframes cacauGradientDrift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:200% 50%}}
+@keyframes cacauNebulaPulse{0%{filter:blur(30px) hue-rotate(0deg) saturate(1.3) brightness(.9)}100%{filter:blur(24px) hue-rotate(65deg) saturate(1.95) brightness(1.3)}}
+@keyframes cacauNebulaDrift{0%{transform:translate3d(-7%,-5%,0) rotate(0deg) scale(1)}50%{transform:translate3d(7%,5%,0) rotate(180deg) scale(1.18)}100%{transform:translate3d(-7%,-5%,0) rotate(360deg) scale(1)}}
+@keyframes cacauStarTravel{0%{transform:translate3d(0,0,0);background-position:0 0,0 0,0 0}100%{transform:translate3d(-5%,4%,0);background-position:210px 170px,-190px 230px,100% 100%}}
+@keyframes cacauEdgePulse{0%,100%{box-shadow:0 0 0 1px #8b5cf677,0 0 16px #8b5cf633,0 0 34px #0ea5e933}50%{box-shadow:0 0 0 2px #22d3eeaa,0 0 28px #8b5cf677,0 0 58px #ec489955}}
+@keyframes cacauAvatarOrbit{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.cacau-gradient-bg{position:relative!important;isolation:isolate;overflow:hidden;background-size:300% 300%!important;animation:cacauGradientDrift var(--cacau-duration,24s) ease-in-out infinite!important;--cacau-intensity:.78;--cacau-duration:24s;--cacau-star-duration:19s}
+.cacau-gradient-bg:before,.cacau-gradient-bg:after{content:"";position:absolute;inset:-32%;z-index:0;pointer-events:none;border-radius:inherit}
+.cacau-gradient-bg:before{opacity:var(--cacau-intensity);filter:blur(30px) saturate(1.55);mix-blend-mode:screen;transform-origin:center;animation:cacauNebulaDrift var(--cacau-duration) ease-in-out infinite,cacauNebulaPulse 8s ease-in-out infinite alternate}
+.cacau-gradient-bg:after{inset:0;opacity:calc(var(--cacau-intensity)*.92);mix-blend-mode:screen;background-image:radial-gradient(2px 2px at 22px 31px,#fff 65%,transparent 100%),radial-gradient(1.5px 1.5px at 91px 117px,#a5f3fc 60%,transparent 100%),linear-gradient(118deg,transparent 44%,#ffffff00 48%,#ffffffa8 49%,#ffffff00 50%,transparent 54%);background-size:173px 151px,239px 211px,100% 100%;animation:cacauStarTravel var(--cacau-star-duration) linear infinite}
+.cacau-gradient-bg>*{position:relative;z-index:1}
+.social-profile.cacau-gradient-bg{padding:15px;border:1px solid color-mix(in srgb,var(--profile-accent) 42%,var(--line));border-radius:18px}
+.cacau-effect-aurora:before{background:radial-gradient(ellipse at 18% 35%,#22d3eeaa,transparent 43%),radial-gradient(ellipse at 78% 30%,#8b5cf6aa,transparent 47%),radial-gradient(ellipse at 52% 85%,#34d39999,transparent 42%),conic-gradient(from 45deg at 50% 50%,#0e7490,#6d28d9,#047857,#0e7490)}
+.cacau-effect-sunset:before{background:radial-gradient(ellipse at 20% 80%,#fb923cbb,transparent 45%),radial-gradient(ellipse at 72% 24%,#f472b6aa,transparent 48%),radial-gradient(ellipse at 50% 50%,#7c3aed99,transparent 58%),conic-gradient(from 20deg,#7c2d12,#be185d,#7c3aed,#7c2d12)}
+.cacau-effect-nebula:before{background:radial-gradient(ellipse at 22% 28%,#7c3aedcc,transparent 44%),radial-gradient(ellipse at 75% 64%,#db2777aa,transparent 43%),radial-gradient(ellipse at 42% 85%,#2563ebaa,transparent 46%),conic-gradient(from 90deg,#312e81,#86198f,#1d4ed8,#312e81)}
+.cacau-effect-cacao:before{background:radial-gradient(ellipse at 15% 30%,#fbbf24bb,transparent 42%),radial-gradient(ellipse at 82% 70%,#b45309bb,transparent 44%),radial-gradient(ellipse at 45% 50%,#78350faa,transparent 55%),conic-gradient(from 70deg,#29160d,#a16207,#5b2615,#29160d)}
+.cacau-effect-cosmic:before{inset:-48%;background:radial-gradient(ellipse at 17% 23%,#22d3eeef,transparent 38%),radial-gradient(ellipse at 82% 27%,#a855f7ed,transparent 42%),radial-gradient(ellipse at 68% 82%,#ec4899d9,transparent 38%),radial-gradient(ellipse at 28% 78%,#2563ebd9,transparent 40%),conic-gradient(from 0deg at 50% 50%,#082f49,#6d28d9,#be185d,#0e7490,#082f49);filter:blur(24px) saturate(1.85)}
+.cacau-effect-cosmic:after{inset:-8%;background-image:radial-gradient(2px 2px at 22px 31px,#fff 65%,transparent 100%),radial-gradient(1.5px 1.5px at 91px 117px,#a5f3fc 60%,transparent 100%),radial-gradient(1px 1px at 147px 59px,#f0abfc 60%,transparent 100%),linear-gradient(118deg,transparent 43%,#ffffff00 48%,#ffffffc9 49%,#ffffff00 50%,transparent 56%);background-size:173px 151px,239px 211px,197px 183px,100% 100%;filter:drop-shadow(0 0 7px #67e8f9);animation:cacauStarTravel var(--cacau-star-duration) linear infinite}
+.cacau-effect-cosmic{border-color:#9f7aea!important;box-shadow:0 0 0 1px #8b5cf677,0 0 24px #8b5cf644,0 0 52px #0ea5e922;animation:cacauGradientDrift var(--cacau-duration) ease-in-out infinite,cacauEdgePulse 3.2s ease-in-out infinite!important}
 .profile-grid.cacau-gradient-bg{background-size:300% 300%!important}
 :root.cacau-premium-accent .avatar-xl{border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--profile-accent-gradient) border-box;animation:cacauAccentFlow 4s linear infinite;background-size:auto,300% 100%}
-:root.cacau-premium-accent .profile-grid{border-color:color-mix(in srgb,var(--profile-accent) 55%,var(--line));box-shadow:0 12px 45px color-mix(in srgb,var(--profile-accent) 12%,transparent)}
+:root.cacau-premium-accent .profile-grid{border-color:color-mix(in srgb,var(--profile-accent) 55%,var(--line));box-shadow:0 12px 45px color-mix(in srgb,var(--profile-accent) 18%,transparent)}
 .profile-banner-preview.cacau-gradient-bg{background-size:300% 300%!important}
-.social-profile .social-profile-name h2.cacau-premium-text{display:inline-block;text-decoration:none;background-image:var(--profile-accent-gradient);background-size:300% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cacauAccentFlow 3.2s linear infinite;text-shadow:0 0 22px color-mix(in srgb,var(--profile-accent) 25%,transparent)}
+.social-profile .social-profile-name h2.cacau-premium-text{display:inline-block;text-decoration:none;background-image:var(--profile-accent-gradient);background-size:300% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cacauAccentFlow 3.2s linear infinite;text-shadow:0 0 22px color-mix(in srgb,var(--profile-accent) 42%,transparent)}
 .social-profile .social-avatar.cacau-premium-avatar{border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--profile-accent-gradient) border-box;animation:cacauAccentFlow 5s linear infinite;background-size:auto,300% 100%}
-.profile-banner-preview.cacau-premium-border{border:2px solid transparent;background-clip:padding-box;outline:1px solid var(--profile-accent);box-shadow:0 0 18px color-mix(in srgb,var(--profile-accent) 28%,transparent)}
-:root.cacau-premium-accent .profile-banner-preview{outline-color:var(--profile-accent);box-shadow:0 0 15px color-mix(in srgb,var(--profile-accent) 22%,transparent)}
-:root[data-reduceMotion="true"] .social-profile .social-profile-name h2.cacau-premium-text,:root[data-reduceMotion="true"] .social-profile .social-avatar.cacau-premium-avatar,:root[data-reduceMotion="true"] .cacau-gradient-bg,:root[data-reduceMotion="true"] .avatar-xl{animation:none!important}
-@media(prefers-reduced-motion:reduce){.social-profile .social-profile-name h2.cacau-premium-text,.social-profile .social-avatar.cacau-premium-avatar,.cacau-gradient-bg,:root.cacau-premium-accent .avatar-xl{animation:none!important}}
+.social-profile .social-avatar.cacau-premium-avatar{position:relative;overflow:visible;box-shadow:0 0 22px color-mix(in srgb,var(--profile-accent) 42%,transparent)}
+.social-profile .social-avatar.cacau-premium-avatar img{border-radius:50%;position:relative;z-index:1}
+.social-profile .social-avatar.cacau-premium-avatar:before{content:"";position:absolute;inset:-7px;border:2px solid transparent;border-top-color:#67e8f9;border-right-color:#c084fc;border-radius:50%;pointer-events:none;animation:cacauAvatarOrbit 3.8s linear infinite;filter:drop-shadow(0 0 5px #67e8f9)}
+.social-profile.cacau-effect-cosmic .social-profile-name h2.cacau-premium-text{background-image:linear-gradient(90deg,#22d3ee,#c084fc,#f0abfc,#fbbf24,#22d3ee);background-size:350% 100%}
+.social-profile.cacau-effect-cosmic .public-banner{position:relative;overflow:hidden;border-color:#67e8f9aa;box-shadow:0 0 22px #8b5cf655,0 0 42px #0ea5e933}
+.social-profile.cacau-effect-cosmic .public-banner:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 25px 35px,#fff 65%,transparent 100%),radial-gradient(1px 1px at 100px 80px,#a5f3fc 65%,transparent 100%),linear-gradient(120deg,transparent 46%,#ffffff00 49%,#ffffff88 50%,transparent 52%);background-size:155px 130px,220px 185px,100% 100%;animation:cacauStarTravel 12s linear infinite;mix-blend-mode:screen}
+.profile-banner-preview.cacau-premium-border{border:2px solid transparent;background-clip:padding-box;outline:1px solid var(--profile-accent);box-shadow:0 0 18px color-mix(in srgb,var(--profile-accent) 35%,transparent)}
+:root.cacau-premium-accent .profile-banner-preview{outline-color:var(--profile-accent);box-shadow:0 0 15px color-mix(in srgb,var(--profile-accent) 30%,transparent)}
+:root[data-reduce-motion="true"] .social-profile .social-profile-name h2.cacau-premium-text,:root[data-reduce-motion="true"] .social-profile .social-avatar.cacau-premium-avatar,:root[data-reduce-motion="true"] .cacau-gradient-bg,:root[data-reduce-motion="true"] .cacau-gradient-bg:before,:root[data-reduce-motion="true"] .cacau-gradient-bg:after,:root[data-reduce-motion="true"] .avatar-xl{animation:none!important}
+@media(prefers-reduced-motion:reduce){.social-profile .social-profile-name h2.cacau-premium-text,.social-profile .social-avatar.cacau-premium-avatar,.social-profile .social-avatar.cacau-premium-avatar:before,.social-profile.cacau-effect-cosmic .public-banner:after,.cacau-gradient-bg,.cacau-gradient-bg:before,.cacau-gradient-bg:after,:root.cacau-premium-accent .avatar-xl{animation:none!important}}
 
 </style>
 </head>
@@ -260,7 +283,9 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
               <div class="profile-extra-grid">
                 <label class="field"><span class="label">Banner</span><input id="bannerInput" class="input" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small class="field-help">Imagem horizontal. GIF animado de até 500 KB é exclusivo Cacau+ e fica salvo no Firestore.</small><button id="removeBanner" class="btn btn-quiet btn-small" type="button">Remover banner</button></label>
                 <label class="field"><span class="label">Cor de destaque</span><select id="accentColor" class="select"><option value="graphite">Grafite</option><option value="blue">Azul</option><option value="violet">Violeta</option><option value="green">Verde</option><option value="orange">Laranja</option><option value="cacao-gold" data-premium-accent="true" disabled>Cacau Gold · animado (Cacau+)</option><option value="cacao-aurora" data-premium-accent="true" disabled>Aurora · animado (Cacau+)</option><option value="cacao-nebula" data-premium-accent="true" disabled>Nebula · animado (Cacau+)</option><option value="cacao-flame" data-premium-accent="true" disabled>Flame · animado (Cacau+)</option></select><small class="field-help">Paletas com brilho e movimento contínuo, exclusivas do Cacau+.</small></label>
-                <label class="field" style="grid-column:1/-1"><span class="label">Fundo gradiente animado · Cacau+</span><select id="profileGradient" class="select"><option value="none">Sem gradiente</option><option value="aurora">Aurora</option><option value="sunset">Pôr do sol</option><option value="nebula">Nebulosa</option><option value="cacao">Cacau cósmico</option></select><small class="field-help">Anima o fundo do cartão do seu perfil público.</small></label>
+                <label class="field" style="grid-column:1/-1"><span class="label">Efeito de fundo · Cacau+</span><select id="profileGradient" class="select"><option value="none">Desativado</option><option value="aurora">Aurora viva</option><option value="sunset">Supernova</option><option value="nebula">Nebulosa</option><option value="cacao">Cacau cósmico</option><option value="cosmic">COSMIC OVERDRIVE ✦</option></select><small class="field-help">Camadas animadas de luz, poeira estelar e nebulosas no seu perfil público.</small></label>
+                <label class="field"><span class="label">Velocidade da animação</span><select id="profileEffectSpeed" class="select"><option value="slow">Calma · 0,7×</option><option value="normal">Normal · 1×</option><option value="fast">Rápida · 1,5×</option><option value="insane">INSANA · 2,3×</option></select></label>
+                <label class="field"><span class="label">Intensidade visual <strong id="profileEffectIntensityValue">3/3</strong></span><input id="profileEffectIntensity" class="input" type="range" min="1" max="3" step="1" value="3" style="padding:7px 2px;accent-color:var(--profile-accent)"><small class="field-help">1 = suave · 2 = forte · 3 = máxima</small></label>
                 <small id="premiumProfileNote" class="field-help" style="grid-column:1/-1">Cores animadas, gradientes e GIFs são benefícios Cacau+.</small>
                 <label class="field" style="grid-column:1/-1"><span class="label">Site ou link público</span><input id="websiteURL" class="input" type="url" maxlength="300" placeholder="https://exemplo.com"><small class="field-help">Não inclua telefone, endereço ou informações privadas.</small></label>
               </div>
@@ -621,7 +646,7 @@ function validGaexPassword(value){
   return [...value].some(char=>{const code=char.codePointAt(0);return (code>=33&&code<=47)||(code>=58&&code<=64)||(code>=91&&code<=96)||(code>=123&&code<=126);});
 }
 function makePublicProfileData(uid,data){
-  return {uid,profileGradient:data.profileGradient||"none",username:data.username||null,displayName:data.displayName||"GaexID User",photoURL:data.photoURL||"",bannerURL:data.bannerURL||"",accentColor:data.accentColor||"graphite",websiteURL:data.websiteURL||"",bio:String(data.bio||"").slice(0,160),createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp(),profileVisibility:data.profileVisibility==="private"?"private":"public",showFriends:data.showFriends!==false,showFollowers:data.showFollowers!==false,showFollowing:data.showFollowing!==false,showGames:data.showGames!==false};
+  return {uid,profileGradient:data.profileGradient||"none",profileEffectSpeed:data.profileEffectSpeed||"normal",profileEffectIntensity:Number(data.profileEffectIntensity||3),username:data.username||null,displayName:data.displayName||"GaexID User",photoURL:data.photoURL||"",bannerURL:data.bannerURL||"",accentColor:data.accentColor||"graphite",websiteURL:data.websiteURL||"",bio:String(data.bio||"").slice(0,160),createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp(),profileVisibility:data.profileVisibility==="private"?"private":"public",showFriends:data.showFriends!==false,showFollowers:data.showFollowers!==false,showFollowing:data.showFollowing!==false,showGames:data.showGames!==false};
 }
 function profileMediaRef(uid,kind){return doc(db,"publicProfiles",uid,"media",kind);}
 function isGifData(value){return typeof value==="string"&&value.startsWith("data:image/gif;base64,");}
@@ -672,7 +697,7 @@ async function ensureUserDocument(user,registration=null){
       tx.set(nameRef,{uid:user.uid,status:"active",createdAt:reservation?.uid===user.uid?(reservation.createdAt||serverTimestamp()):serverTimestamp()});
     }
     if(!userSnap.exists()){
-      const fresh={uid:user.uid,email:user.email||"",displayName:seed?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User",username:finalUsername,photoURL:user.photoURL||"",bio:"",bannerURL:"",accentColor:"graphite",profileGradient:"none",websiteURL:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true,createdAt:Timestamp.now(),updatedAt:Timestamp.now(),theme:defaultTheme,language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};
+      const fresh={uid:user.uid,email:user.email||"",displayName:seed?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User",username:finalUsername,photoURL:user.photoURL||"",bio:"",bannerURL:"",accentColor:"graphite",profileGradient:"none",profileEffectSpeed:"normal",profileEffectIntensity:3,websiteURL:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true,createdAt:Timestamp.now(),updatedAt:Timestamp.now(),theme:defaultTheme,language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};
       if(draft?.legalAccepted===true)fresh.passwordPolicyVersion="1.1.0";
       tx.set(ref,fresh);
       result=fresh;
@@ -684,6 +709,8 @@ async function ensureUserDocument(user,registration=null){
       if(typeof data.bannerURL!=="string")patch.bannerURL="";
       if(typeof data.accentColor!=="string")patch.accentColor="graphite";
       if(typeof data.profileGradient!=="string")patch.profileGradient="none";
+      if(typeof data.profileEffectSpeed!=="string"||!['slow','normal','fast','insane'].includes(data.profileEffectSpeed))patch.profileEffectSpeed="normal";
+      if(!Number.isInteger(data.profileEffectIntensity)||data.profileEffectIntensity<1||data.profileEffectIntensity>3)patch.profileEffectIntensity=3;
       if(typeof data.websiteURL!=="string")patch.websiteURL="";
       if(typeof data.profileVisibility!=="string")patch.profileVisibility="public";
       if(typeof data.showFriends!=="boolean")patch.showFriends=true;
@@ -721,7 +748,26 @@ const PREMIUM_ACCENTS={
   "cacao-nebula":{color:"#a78bfa",gradient:"linear-gradient(90deg,#5434a4,#b68cff,#f1a7db,#6c7be8,#5434a4)"},
   "cacao-flame":{color:"#ef8b4a",gradient:"linear-gradient(90deg,#9c352e,#ef8b4a,#ffd16b,#e64b38,#9c352e)"}
 };
-function applyProfileGradient(target,value){if(!target)return;const gradients={aurora:"linear-gradient(125deg,#071f2b,#164e63,#4c1d95,#0f766e,#071f2b)",sunset:"linear-gradient(125deg,#431407,#9a3412,#be185d,#6d28d9,#431407)",nebula:"linear-gradient(125deg,#1e1b4b,#581c87,#312e81,#831843,#1e1b4b)",cacao:"linear-gradient(125deg,#21130b,#5b321b,#b77932,#3b1d12,#21130b)"};target.classList.toggle("cacau-gradient-bg",Boolean(gradients[value]));if(gradients[value])target.style.backgroundImage=gradients[value];else target.style.removeProperty("background-image");}
+function applyProfileGradient(target,value,speed="normal",intensity=3){
+  if(!target)return;
+  const gradients={aurora:"linear-gradient(125deg,#071f2b,#164e63,#4c1d95,#0f766e,#071f2b)",sunset:"linear-gradient(125deg,#431407,#9a3412,#be185d,#6d28d9,#431407)",nebula:"linear-gradient(125deg,#1e1b4b,#581c87,#312e81,#831843,#1e1b4b)",cacao:"linear-gradient(125deg,#21130b,#5b321b,#b77932,#3b1d12,#21130b)",cosmic:"linear-gradient(135deg,#020617,#111047 28%,#3b0764 54%,#082f49 78%,#020617)"};
+  const classes=["aurora","sunset","nebula","cacao","cosmic"].map(name=>`cacau-effect-${name}`);
+  target.classList.remove(...classes);
+  target.classList.toggle("cacau-gradient-bg",Boolean(gradients[value]));
+  if(gradients[value]){target.style.backgroundImage=gradients[value];target.classList.add(`cacau-effect-${value}`);}else target.style.removeProperty("background-image");
+  const timing={slow:["42s","31s"],normal:["24s","18s"],fast:["16s","12s"],insane:["10s","7s"]}[speed]||["24s","18s"];
+  const opacity={1:".38",2:".62",3:".9"}[String(intensity)]||".9";
+  target.style.setProperty("--cacau-duration",timing[0]);target.style.setProperty("--cacau-star-duration",timing[1]);target.style.setProperty("--cacau-intensity",opacity);
+}
+function previewProfileEffects(){
+  const premium=isCacauPlusActive();
+  const effect=premium?($("profileGradient")?.value||"none"):"none";
+  const speed=premium?($("profileEffectSpeed")?.value||"normal"):"normal";
+  const intensity=premium?Number($("profileEffectIntensity")?.value||3):1;
+  const card=document.querySelector("#page-profile .profile-grid");
+  applyProfileGradient(card,effect,speed,intensity);
+  if($("profileEffectIntensityValue"))$("profileEffectIntensityValue").textContent=`${intensity}/3`;
+}
 function isCacauPlusActive(){
   if(!cacauMembership||cacauMembership.status!=="active"||cacauMembership.mode!=="simulation")return false;
   if(cacauMembership.expiresAt==null)return true;
@@ -739,14 +785,14 @@ function applyAccentStyle(target,value){
 async function downgradeExpiredAccent(user){
   if(!profile||currentUser?.uid!==user.uid)return;
   const removePremiumAccent=Boolean(PREMIUM_ACCENTS[profile.accentColor]);
-  const removePremiumGradient=Boolean(profile.profileGradient&&profile.profileGradient!=="none");
+  const removePremiumGradient=Boolean((profile.profileGradient&&profile.profileGradient!=="none")||(profile.profileEffectSpeed&&profile.profileEffectSpeed!=="normal")||(profile.profileEffectIntensity&&profile.profileEffectIntensity!==3));
   const removeAvatarGif=isGifData(profileMedia.avatar)||isGifData(profile.photoURL);
   const removeBannerGif=isGifData(profileMedia.banner)||isGifData(profile.bannerURL);
   if(!removePremiumAccent&&!removePremiumGradient&&!removeAvatarGif&&!removeBannerGif)return;
-  const next={...profile,accentColor:removePremiumAccent?"graphite":profile.accentColor,profileGradient:removePremiumGradient?"none":(profile.profileGradient||"none"),photoURL:removeAvatarGif?"":profile.photoURL,bannerURL:removeBannerGif?"":profile.bannerURL};
+  const next={...profile,accentColor:removePremiumAccent?"graphite":profile.accentColor,profileGradient:removePremiumGradient?"none":(profile.profileGradient||"none"),profileEffectSpeed:removePremiumGradient?"normal":(profile.profileEffectSpeed||"normal"),profileEffectIntensity:removePremiumGradient?3:(profile.profileEffectIntensity||3),photoURL:removeAvatarGif?"":profile.photoURL,bannerURL:removeBannerGif?"":profile.bannerURL};
   try{
     const batch=writeBatch(db);
-    batch.update(userRef(user),{accentColor:next.accentColor,profileGradient:next.profileGradient,photoURL:next.photoURL,bannerURL:next.bannerURL,updatedAt:serverTimestamp()});
+    batch.update(userRef(user),{accentColor:next.accentColor,profileGradient:next.profileGradient,profileEffectSpeed:next.profileEffectSpeed,profileEffectIntensity:next.profileEffectIntensity,photoURL:next.photoURL,bannerURL:next.bannerURL,updatedAt:serverTimestamp()});
     batch.set(publicProfileRef(user),makePublicProfileData(user.uid,{...next,createdAt:profile.createdAt||new Date()}));
     if(removeAvatarGif)batch.delete(profileMediaRef(user.uid,"avatar"));
     if(removeBannerGif)batch.delete(profileMediaRef(user.uid,"banner"));
@@ -764,7 +810,7 @@ function watchCacauMembership(user){
   cacauMembershipUnsubscribe=onSnapshot(doc(db,"cacauPlusDemo",user.uid),snap=>{
     cacauMembership=snap.exists()?snap.data():null;
     if(currentUser?.uid===user.uid&&profileReady){
-      if(!isCacauPlusActive()&&profile&&(PREMIUM_ACCENTS[profile.accentColor]||(profile.profileGradient&&profile.profileGradient!=="none")||isGifData(profileMedia.avatar)||isGifData(profileMedia.banner)||isGifData(profile.photoURL)||isGifData(profile.bannerURL)))void downgradeExpiredAccent(user);
+      if(!isCacauPlusActive()&&profile&&(PREMIUM_ACCENTS[profile.accentColor]||(profile.profileGradient&&profile.profileGradient!=="none")||(profile.profileEffectSpeed&&profile.profileEffectSpeed!=="normal")||(profile.profileEffectIntensity&&profile.profileEffectIntensity!==3)||isGifData(profileMedia.avatar)||isGifData(profileMedia.banner)||isGifData(profile.photoURL)||isGifData(profile.bannerURL)))void downgradeExpiredAccent(user);
       renderProfile();
     }
   },error=>{console.warn("Cacau+ status unavailable:",error);cacauMembership=null;if(currentUser?.uid===user.uid&&profileReady)renderProfile();});
@@ -780,19 +826,19 @@ function renderProfile(){
   setAvatar($("profileAvatar"),name,currentUser.email,selectedPhoto===null?currentPhoto:selectedPhoto);
   $("heroName").textContent=name;$("overviewUsername").textContent=handle;$("overviewCreated").textContent=formatDate(profile.createdAt);
   $("profileDisplayName").value=name;$("profileUsername").value=profile.username||"";$("profileBio").value=profile.bio||"";
-  $("accentColor").value=profile.accentColor||"graphite";if($("profileGradient")){$("profileGradient").value=profile.profileGradient||"none";$("profileGradient").disabled=!premium;}
+  $("accentColor").value=profile.accentColor||"graphite";if($("profileGradient")){$("profileGradient").value=profile.profileGradient||"none";$("profileGradient").disabled=!premium;}if($("profileEffectSpeed")){$("profileEffectSpeed").value=profile.profileEffectSpeed||"normal";$("profileEffectSpeed").disabled=!premium;}if($("profileEffectIntensity")){$("profileEffectIntensity").value=String(profile.profileEffectIntensity||3);$("profileEffectIntensity").disabled=!premium;}
   document.querySelectorAll("[data-premium-accent]").forEach(option=>option.disabled=!premium);
   $("premiumProfileNote").textContent=premium?"Cacau+ ativo: cores, fundos animados e GIFs de até 500 KB estão liberados.":"Cores, fundos animados e GIFs de até 500 KB são exclusivos Cacau+. A associação é consultada pelo site Cacau+.";
   applyAccentStyle(document.documentElement,profile.accentColor||"graphite");
   $("websiteURL").value=profile.websiteURL||"";
   const profileCard=document.querySelector("#page-profile .profile-grid");
-  applyProfileGradient(profileCard,profile.profileGradient||"none");
+  applyProfileGradient(profileCard,premium?(profile.profileGradient||"none"):"none",premium?(profile.profileEffectSpeed||"normal"):"normal",premium?(profile.profileEffectIntensity||3):1);if($("profileEffectIntensityValue"))$("profileEffectIntensityValue").textContent=`${profile.profileEffectIntensity||3}/3`;
   const bannerPreviewUrl=selectedBanner===null?(profileMedia.banner||profile.bannerURL||""):selectedBanner;$("bannerPreview").style.backgroundImage=bannerPreviewUrl?`url("${bannerPreviewUrl}")`:"";
   $("bannerPreview").classList.toggle("cacau-premium-border",premium&&Boolean(profileMedia.banner||profile.bannerURL));
   $("profileVisibility").value=profile.profileVisibility||"public";
   $("showFriends").checked=profile.showFriends!==false;$("showFollowers").checked=profile.showFollowers!==false;$("showFollowing").checked=profile.showFollowing!==false;$("showGames").checked=profile.showGames!==false;
   $("handlePreview").textContent=handle;$("userUid").textContent=currentUser.uid;$("securityEmail").textContent=currentUser.email||"";
-  $("themeSelect").value=profile.theme||"dark";$("settingsLanguage").value=profile.language||lang;$("reduceMotion").checked=Boolean(profile.reduceMotion);
+  $("themeSelect").value=profile.theme||"dark";$("settingsLanguage").value=profile.language||lang;applyMotion(Boolean(profile.reduceMotion),false);
   $("passwordProviderNote").textContent=hasPassword()?"":t("passwordProviderOnly");
   $("passwordForm").querySelectorAll("input,button").forEach(el=>el.disabled=!hasPassword());
   $("deletePasswordWrap").hidden=!hasPassword();$("deleteGoogleNote").hidden=hasPassword();
@@ -824,7 +870,7 @@ function saveProfileCache(user,value){
   }catch(error){console.warn("Profile cache was not saved:",error);}
 }
 function optimisticProfile(user){return {uid:user.uid,email:user.email||"",displayName:user.displayName||user.email?.split("@")[0]||"GaexID User",username:null,photoURL:user.photoURL||"",createdAt:new Date().toISOString(),theme:localStorage.getItem("gaexid.theme")||"dark",language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null,bio:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true};}
-function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","themeSelect","settingsLanguage","reduceMotion","connectGoogle","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames","bannerInput","removeBanner","accentColor","profileGradient","websiteURL"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle());});}
+function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","themeSelect","settingsLanguage","reduceMotion","connectGoogle","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames","bannerInput","removeBanner","accentColor","profileGradient","profileEffectSpeed","profileEffectIntensity","websiteURL"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle());});}
 async function enterApp(user,activityType=null){
   if(enteringUid===user.uid)return;
   if(enteredUid===user.uid&&profileReady){returnToCallingSite();return;}
@@ -935,12 +981,12 @@ async function renderPublicProfile(uid,data,container){
   activePublicProfileUid=uid;activePublicProfileData=data;
   const media=await fetchProfileMedia(uid);
   container.replaceChildren();
-  const wrap=document.createElement("div");wrap.className="social-profile";applyAccentStyle(wrap,data.accentColor||"graphite");applyProfileGradient(wrap,data.profileGradient||"none");
+  const wrap=document.createElement("div");wrap.className="social-profile";applyAccentStyle(wrap,data.accentColor||"graphite");applyProfileGradient(wrap,data.profileGradient||"none",data.profileEffectSpeed||"normal",data.profileEffectIntensity||3);
   const banner=document.createElement("div");banner.className="public-banner";const bannerUrl=media.banner||data.bannerURL||"";if(bannerUrl)banner.style.backgroundImage=`url("${bannerUrl}")`;wrap.append(banner);
   const header=document.createElement("div");header.className="social-profile-head";
-  const avatar=document.createElement("div");avatar.className="social-avatar";if(PREMIUM_ACCENTS[data.accentColor])avatar.classList.add("cacau-premium-avatar");setAvatar(avatar,data.displayName,"",media.avatar||data.photoURL);
+  const avatar=document.createElement("div");avatar.className="social-avatar";if(PREMIUM_ACCENTS[data.accentColor]||data.profileGradient==="cosmic")avatar.classList.add("cacau-premium-avatar");setAvatar(avatar,data.displayName,"",media.avatar||data.photoURL);
   const identity=document.createElement("div");identity.className="social-profile-name";
-  const name=document.createElement("h2");name.textContent=data.displayName||"Usuário GaexID";name.classList.toggle("cacau-premium-text",Boolean(PREMIUM_ACCENTS[data.accentColor]));
+  const name=document.createElement("h2");name.textContent=data.displayName||"Usuário GaexID";name.classList.toggle("cacau-premium-text",Boolean(PREMIUM_ACCENTS[data.accentColor]||data.profileGradient==="cosmic"));
   const handle=document.createElement("div");handle.className="social-handle";handle.textContent=data.username?`@${data.username}`:"Username não definido";
   identity.append(name,handle);header.append(avatar,identity);wrap.append(header);
   const bio=document.createElement("p");bio.className="social-bio";bio.textContent=data.bio||"Este usuário ainda não adicionou uma biografia.";wrap.append(bio);
@@ -1258,27 +1304,28 @@ $("profileForm").addEventListener("submit",async e=>{
   if(!currentUser||!profile)return;
   if(!profileReady){toast(t("syncing"));return;}
   const button=$("saveProfile"),name=$("profileDisplayName").value.trim(),wanted=safeHandle($("profileUsername").value),photo=selectedPhoto===null?(profileMedia.avatar||profile.photoURL||""):selectedPhoto,bio=$("profileBio").value.trim(),visibility=$("profileVisibility").value;
-  const banner=selectedBanner===null?(profileMedia.banner||profile.bannerURL||""):selectedBanner,accentColor=$("accentColor").value,websiteURL=$("websiteURL").value.trim(),profileGradient=$("profileGradient")?.value||"none";
+  const banner=selectedBanner===null?(profileMedia.banner||profile.bannerURL||""):selectedBanner,accentColor=$("accentColor").value,websiteURL=$("websiteURL").value.trim(),profileGradient=$("profileGradient")?.value||"none",profileEffectSpeed=$("profileEffectSpeed")?.value||"normal",profileEffectIntensity=Number($("profileEffectIntensity")?.value||3);
   const photoIsGif=isGifData(photo),bannerIsGif=isGifData(banner);
   if((photoIsGif||bannerIsGif)&&!isCacauPlusActive()){notice($("profileNotice"),"GIFs animados exigem Cacau+ ativo.","error");return;}
   if((photoIsGif&&photo.length>683000)||(bannerIsGif&&banner.length>683000)){notice($("profileNotice"),"Cada GIF pode ter no máximo 500 KB.","error");return;}
   const photoField=photoIsGif?"":photo,bannerField=bannerIsGif?"":banner;
-  const next={...profile,displayName:name,photoURL:photoField,username:wanted||profile.username,bio,bannerURL:bannerField,accentColor,profileGradient,websiteURL,profileVisibility:visibility,showFriends:$("showFriends").checked,showFollowers:$("showFollowers").checked,showFollowing:$("showFollowing").checked,showGames:$("showGames").checked};
+  const next={...profile,displayName:name,photoURL:photoField,username:wanted||profile.username,bio,bannerURL:bannerField,accentColor,profileGradient,profileEffectSpeed,profileEffectIntensity,websiteURL,profileVisibility:visibility,showFriends:$("showFriends").checked,showFollowers:$("showFollowers").checked,showFollowing:$("showFollowing").checked,showGames:$("showGames").checked};
   const photoChanged=photo!==(profileMedia.avatar||profile.photoURL||"");
   if(name.length<2||name.length>50){notice($("profileNotice"),"O nome precisa ter entre 2 e 50 caracteres.","error");return;}
   if(bio.length>160){notice($("profileNotice"),"A biografia pode ter no máximo 160 caracteres.","error");return;}
   if(wanted&&!validHandle(wanted)){notice($("profileNotice"),t("usernameInvalid"),"error");return;}
   if(!["public","private"].includes(visibility)){notice($("profileNotice"),"Visibilidade inválida.","error");return;}
   if(!["graphite","blue","violet","green","orange",...Object.keys(PREMIUM_ACCENTS)].includes(accentColor)){notice($("profileNotice"),"Cor de destaque inválida.","error");return;}
-  if(!["none","aurora","sunset","nebula","cacao"].includes(profileGradient)){notice($("profileNotice"),"Gradiente de perfil inválido.","error");return;}
-  if((PREMIUM_ACCENTS[accentColor]||profileGradient!=="none")&&!isCacauPlusActive()){notice($("profileNotice"),"Cores e gradientes animados exigem Cacau+ ativo.","error");return;}
+  if(!["none","aurora","sunset","nebula","cacao","cosmic"].includes(profileGradient)){notice($("profileNotice"),"Gradiente de perfil inválido.","error");return;}
+  if(!["slow","normal","fast","insane"].includes(profileEffectSpeed)||![1,2,3].includes(profileEffectIntensity)){notice($("profileNotice"),"Configuração de animação inválida.","error");return;}
+  if((PREMIUM_ACCENTS[accentColor]||profileGradient!=="none"||profileEffectSpeed!=="normal"||profileEffectIntensity!==3)&&!isCacauPlusActive()){notice($("profileNotice"),"Cores e gradientes animados exigem Cacau+ ativo.","error");return;}
   if(websiteURL && (!/^https:\/\//i.test(websiteURL)||websiteURL.length>300)){notice($("profileNotice"),"Use um endereço HTTPS válido.","error");return;}
   busy(button,true);
   try{
     let usernameChanged=false;
     if(wanted&&wanted!==profile.username){await reserveUsername(wanted);usernameChanged=true;}
     const batch=writeBatch(db);
-    const privatePatch={displayName:name,photoURL:photoField,bio,bannerURL:bannerField,accentColor,profileGradient,websiteURL,profileVisibility:visibility,showFriends:next.showFriends,showFollowers:next.showFollowers,showFollowing:next.showFollowing,showGames:next.showGames,updatedAt:serverTimestamp()};
+    const privatePatch={displayName:name,photoURL:photoField,bio,bannerURL:bannerField,accentColor,profileGradient,profileEffectSpeed,profileEffectIntensity,websiteURL,profileVisibility:visibility,showFriends:next.showFriends,showFollowers:next.showFollowers,showFollowing:next.showFollowing,showGames:next.showGames,updatedAt:serverTimestamp()};
     batch.update(userRef(),privatePatch);
     batch.set(publicProfileRef(),makePublicProfileData(currentUser.uid,{...next,createdAt:profile.createdAt||new Date()}));
     if(photoIsGif)batch.set(profileMediaRef(currentUser.uid,"avatar"),{uid:currentUser.uid,type:"avatar",dataUrl:photo,updatedAt:serverTimestamp()});else batch.delete(profileMediaRef(currentUser.uid,"avatar"));
@@ -1298,6 +1345,8 @@ $("themeSelect").addEventListener("change",e=>{applyTheme(e.target.value);toast(
 $("languageSelect").addEventListener("change",e=>{applyLanguage(e.target.value);toast(t("languageSaved"));});
 $("settingsLanguage").addEventListener("change",e=>{applyLanguage(e.target.value);toast(t("languageSaved"));});
 $("reduceMotion").addEventListener("change",e=>{applyMotion(e.target.checked);toast(t(e.target.checked?"reducedOn":"reducedOff"));});
+["profileGradient","profileEffectSpeed","profileEffectIntensity"].forEach(id=>$(id)?.addEventListener("input",previewProfileEffects));
+["profileGradient","profileEffectSpeed","profileEffectIntensity"].forEach(id=>$(id)?.addEventListener("change",previewProfileEffects));
 
 async function reauthenticate(password){if(!currentUser)throw new Error(t("noAccount"));if(hasPassword()){if(!password)throw new Error(t("reauthFailed"));const credential=EmailAuthProvider.credential(currentUser.email,password);await reauthenticateWithCredential(currentUser,credential);}else if(isGoogle()){await reauthenticateWithPopup(currentUser,googleProvider);}else{throw new Error(t("reauthFailed"));}}
 $("passwordForm").addEventListener("submit",async e=>{e.preventDefault();if(!hasPassword()){notice($("passwordNotice"),t("passwordProviderOnly"),"info");return;}const oldPass=$("currentPassword").value,newPass=$("newPassword").value;if(!validGaexPassword(newPass)){notice($("passwordNotice"),"A senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, uma minúscula e um caractere especial.","error");return;}const btn=$("changePasswordButton");busy(btn,true);try{await reauthenticate(oldPass);await updatePassword(currentUser,newPass);$("passwordForm").reset();await logActivity("password");notice($("passwordNotice"),t("passwordChanged"),"success");}catch(error){notice($("passwordNotice"),friendly(error),"error");}finally{busy(btn,false);}});
