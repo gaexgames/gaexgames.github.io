@@ -27,7 +27,7 @@
   } catch (_) {}
 })();
 </script>
-<title>GaexID — v0.6.3</title>
+<title>GaexID — v0.6.4</title>
 <style>
 :root{color-scheme:dark;--bg:#08090b;--surface:#111318;--surface2:#171a20;--surface3:#1d2129;--line:#292e38;--line2:#343b47;--text:#f5f7fa;--muted:#9aa2af;--soft:#737c89;--accent:#f3f5f8;--accentText:#08090b;--good:#9ce6b1;--bad:#ff9d9d;--warn:#f3d38c;--shadow:0 28px 90px #0008;--radius:21px;--ease:cubic-bezier(.2,.75,.25,1)}
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f6f9;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf2;--line:#e0e4ea;--line2:#cfd5de;--text:#141820;--muted:#626d7c;--soft:#858e9a;--accent:#171b22;--accentText:#fff;--good:#18753a;--bad:#b42323;--warn:#8b5c00;--shadow:0 22px 70px #1a263014}
@@ -169,6 +169,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
 :root[data-reduce-motion="true"] .social-profile .social-profile-name h2.cacau-premium-text,:root[data-reduce-motion="true"] .social-profile .social-avatar.cacau-premium-avatar,:root[data-reduce-motion="true"] .cacau-gradient-bg,:root[data-reduce-motion="true"] .cacau-gradient-bg:before,:root[data-reduce-motion="true"] .cacau-gradient-bg:after,:root[data-reduce-motion="true"] .avatar-xl{animation:none!important}
 @media(prefers-reduced-motion:reduce){.social-profile .social-profile-name h2.cacau-premium-text,.social-profile .social-avatar.cacau-premium-avatar,.social-profile .social-avatar.cacau-premium-avatar:before,.social-profile.cacau-effect-cosmic .public-banner:after,.cacau-gradient-bg,.cacau-gradient-bg:before,.cacau-gradient-bg:after,:root.cacau-premium-accent .avatar-xl{animation:none!important}}
 
+.provider-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.provider-actions .btn{white-space:nowrap}.social-external-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.social-external-link{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface2);color:var(--text);font-size:10px;font-weight:800;text-decoration:none;transition:transform .2s,border-color .2s}.social-external-link:hover{transform:translateY(-2px);border-color:var(--muted)}.social-external-link span{color:var(--muted);font-weight:600}@media(max-width:680px){.provider-row .provider-actions{width:100%;justify-content:flex-start}.provider-actions .btn{flex:1}.provider-row #connectGoogle{width:auto}}
 </style>
 </head>
 <body>
@@ -288,6 +289,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
                 <label class="field"><span class="label">Intensidade visual <strong id="profileEffectIntensityValue">3/3</strong></span><input id="profileEffectIntensity" class="input" type="range" min="1" max="3" step="1" value="3" style="padding:7px 2px;accent-color:var(--profile-accent)"><small class="field-help">1 = suave · 2 = forte · 3 = máxima</small></label>
                 <small id="premiumProfileNote" class="field-help" style="grid-column:1/-1">Cores animadas, gradientes e GIFs são benefícios Cacau+.</small>
                 <label class="field" style="grid-column:1/-1"><span class="label">Site ou link público</span><input id="websiteURL" class="input" type="url" maxlength="300" placeholder="https://exemplo.com"><small class="field-help">Não inclua telefone, endereço ou informações privadas.</small></label>
+                <label class="field" style="grid-column:1/-1"><span class="label">Perfil ou canal do YouTube</span><input id="youtubeURL" class="input" type="url" maxlength="300" placeholder="https://www.youtube.com/@seucanal"><small class="field-help">Opcional. Informe o link público do seu canal. Vincular o Google não revela automaticamente seu endereço do YouTube.</small></label>
               </div>
             </div>
             <label class="field"><span class="label">Visibilidade do perfil</span><select id="profileVisibility" class="select"><option value="public">Público — qualquer pessoa pode visualizar</option><option value="private">Privado — somente você pode visualizar</option></select></label>
@@ -333,7 +335,8 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
 
       <section id="page-security" class="page">
         <div class="page-heading"><div><h1 data-i18n="security">Segurança</h1><p data-i18n="securitySub">Gerencie o acesso e proteja sua conta.</p></div><span class="pill"><i></i><span data-i18n="verified">Conta autenticada</span></span></div>
-        <div class="panel provider-panel" style="margin-bottom:13px"><div class="provider-row"><div class="provider-icon"><svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.72 7.18l7.2 5.58c4.2-3.88 6.6-9.6 6.6-17.23z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.89-5.78l-7.2-5.58c-2 1.35-4.55 2.16-8.69 2.16-6.26 0-11.57-4.22-13.46-9.91l-8.04 6.2C6.48 42.62 14.6 48 24 48z"/><path fill="#FBBC05" d="M10.54 28.89A14.5 14.5 0 0 1 9.75 24c0-1.7.29-3.34.79-4.89l-8.04-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.98-5.89z"/></svg></div><div class="provider-copy"><h2 data-i18n="googleConnectTitle">Conectar conta Google</h2><p data-i18n="googleConnectSub">Vincule o Google à sua conta atual para entrar por qualquer um dos dois métodos.</p><span id="googleConnectionState" class="provider-state">Nenhuma conta Google vinculada</span></div><button id="connectGoogle" class="btn btn-secondary" type="button" data-i18n="googleConnect">Conectar com Google</button></div><div id="googleConnectNotice" class="notice" style="margin-top:12px" role="status" aria-live="polite"></div></div>
+        <div class="panel provider-panel" style="margin-bottom:13px"><div class="provider-row"><div class="provider-icon"><svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.72 7.18l7.2 5.58c4.2-3.88 6.6-9.6 6.6-17.23z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.89-5.78l-7.2-5.58c-2 1.35-4.55 2.16-8.69 2.16-6.26 0-11.57-4.22-13.46-9.91l-8.04 6.2C6.48 42.62 14.6 48 24 48z"/><path fill="#FBBC05" d="M10.54 28.89A14.5 14.5 0 0 1 9.75 24c0-1.7.29-3.34.79-4.89l-8.04-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.98-5.89z"/></svg></div><div class="provider-copy"><h2 data-i18n="googleConnectTitle">Conectar conta Google</h2><p data-i18n="googleConnectSub">Vincule o Google à sua conta atual para entrar por qualquer um dos dois métodos.</p><span id="googleConnectionState" class="provider-state">Nenhuma conta Google vinculada</span></div><div class="provider-actions"><button id="connectGoogle" class="btn btn-secondary" type="button" data-i18n="googleConnect">Conectar com Google</button><button id="unlinkGoogle" class="btn btn-danger" type="button" hidden>Desvincular Google</button></div></div><div id="googleUnlinkHint" class="field-help" style="margin-top:10px">A conta Google é um método de login da GaexID.</div><div id="googlePasswordLinkWrap" style="margin-top:12px" hidden><label class="field"><span class="label">Crie uma senha GaexID para manter acesso sem o Google</span><input id="googleLinkPassword" class="input" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Nova senha GaexID"><small class="field-help">Mínimo de 8 caracteres, com maiúscula, minúscula e caractere especial. Depois de adicionar a senha, você poderá desvincular o Google.</small></label><button id="addGooglePassword" class="btn btn-secondary btn-small" type="button">Adicionar senha GaexID</button></div><div id="googleConnectNotice" class="notice" style="margin-top:12px" role="status" aria-live="polite"></div></div>
+        <div id="discordProviderPanel" class="panel provider-panel" style="margin-bottom:13px"><div class="provider-row"><div class="provider-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.7 5.1a18.6 18.6 0 0 0-4.6-1.4l-.6 1.2a17.2 17.2 0 0 0-5 0L8.9 3.7a18.5 18.5 0 0 0-4.6 1.4C1.4 9.4.6 13.5 1 17.6a18.7 18.7 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.3 13.3 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.7 18.7 0 0 0 5.7-2.9c.5-4.7-.8-8.7-3.3-12.5ZM8.5 14.7c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm7 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg></div><div class="provider-copy"><h2>Discord</h2><p>Conecte seu Discord ao GaexID para entrar no servidor GAEX, sincronizar seu cargo e atualizar seu apelido quando permitido pelo Discord.</p><span id="discordConnectionState" class="provider-state">Verificando conexão Discord…</span></div><div class="provider-actions"><button id="connectDiscord" class="btn btn-secondary" type="button">Conectar Discord</button><button id="syncDiscord" class="btn btn-secondary" type="button" hidden>Sincronizar</button><button id="disconnectDiscord" class="btn btn-danger" type="button" hidden>Desvincular</button></div></div><div id="discordConnectionDetails" class="field-help" style="margin-top:10px" hidden></div><div id="discordConnectNotice" class="notice" style="margin-top:12px" role="status" aria-live="polite"></div></div>
         <div class="panel" style="margin-bottom:13px"><div class="panel-head"><div><h2>Aplicativos conectados</h2><p>Revise e desconecte sites e serviços que receberam acesso à sua GaexID.</p></div><button id="refreshOAuthConnections" class="btn btn-secondary btn-small" type="button">Atualizar</button></div><div id="oauthConnectionsNotice" class="notice" role="status" aria-live="polite"></div><div id="oauthConnectionsList"><div class="empty">Abra Segurança para carregar suas conexões.</div></div></div>
         <div class="security-grid">
           <div class="panel"><div class="panel-head"><div><h2 data-i18n="changePassword">Alterar senha</h2><p data-i18n="passwordChangeHelp">Confirme sua senha atual para definir uma nova.</p></div></div><form id="passwordForm"><label class="field"><span class="label" data-i18n="currentPassword">Senha atual</span><input id="currentPassword" class="input" type="password" autocomplete="current-password" required></label><label class="field"><span class="label" data-i18n="newPassword">Nova senha</span><input id="newPassword" class="input" type="password" minlength="8" autocomplete="new-password" required></label><button id="changePasswordButton" class="btn btn-primary btn-block" type="submit" data-i18n="updatePassword">Atualizar senha</button><p id="passwordProviderNote" class="field-help"></p></form><div id="passwordNotice" class="notice" style="margin-top:12px"></div></div>
@@ -342,7 +345,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
         <div class="panel" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="session">Sessão atual</h2><p data-i18n="sessionHelp">Encerre a sessão neste navegador.</p></div></div><div id="securityEmail" style="margin-bottom:13px;color:var(--muted);font-size:11px;overflow-wrap:anywhere">—</div><button id="securitySignOut" class="btn btn-secondary" type="button" data-i18n="signOut">Sair da conta</button></div>
         <div class="panel danger" style="margin-top:13px"><div class="panel-head"><div><h2 data-i18n="deleteAccount">Excluir conta</h2><p data-i18n="deleteWarning">Esta ação é permanente e não pode ser desfeita.</p></div></div><p data-i18n="deleteExplain">A exclusão remove seu usuário do Firebase Authentication, seu perfil, seu username reservado e o histórico criado por este protótipo.</p><button id="openDelete" class="btn btn-danger" type="button" data-i18n="deleteMyAccount">Excluir minha conta</button></div>
       </section>
-      <p class="footer"><strong>GaexID</strong> · v6.0.3 · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração.</span></p>
+      <p class="footer"><strong>GaexID</strong> · v0.6.4 · <span data-i18n="footerText">Sua identidade digital.</span><br><span data-i18n="testEnvironment">Ambiente de demonstração.</span></p>
     </div>
   </div>
 </main>
@@ -396,7 +399,7 @@ import {
   signInWithEmailAndPassword, signInWithPopup, linkWithPopup, linkWithCredential, sendPasswordResetEmail,
   getIdToken, updateProfile, updatePassword,
   verifyBeforeUpdateEmail, signOut, onAuthStateChanged, reauthenticateWithCredential,
-  reauthenticateWithPopup, deleteUser
+  reauthenticateWithPopup, unlink, deleteUser
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp,
@@ -415,6 +418,7 @@ const firebaseConfig = {
 // GAEX OAuth v0.1.0 — configuração inicial do cliente confiável.
 // O identificador é público; a lista de redirect URIs é uma allowlist e não deve vir livre da URL.
 const OAUTH_API_BASE = "https://gaex-oauth-api.gabrielonofc1.workers.dev"; // Ex.: https://gaex-oauth-api.seu-subdominio.workers.dev
+const DISCORD_API_BASE = OAUTH_API_BASE;
 const OAUTH_CLIENTS = Object.freeze({
   "gaex-preregistros-web": Object.freeze({
     name: "Pré-Registros GAEX",
@@ -488,7 +492,7 @@ function returnToCallingSite() {
   gaexReturnStarted = true;
   window.location.replace(gaexReturnTo);
 }
-let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, profileMedia = {avatar:"",banner:""}, cacauMembership = null, cacauMembershipUnsubscribe = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null, oauthConnectionsLoadedUid = null;
+let currentUser = null, profile = null, profileReady = false, selectedPhoto = null, selectedBanner = null, profileMedia = {avatar:"",banner:""}, cacauMembership = null, cacauMembershipUnsubscribe = null, toastTimer = null, usernameCheckTimer = null, registerUsernameCheckTimer = null, usernameAvailable = null, enteringUid = null, enteredUid = null, activeSocialProfileUid = null, oauthConnectionsLoadedUid = null, discordConnectionLoadedUid = null, discordConnectionState = null;
 const languages = ["pt-BR", "en-US", "es-ES"];
 const text = {
   "pt-BR": {
@@ -625,6 +629,133 @@ async function revokeOAuthConnection(clientId,button){
   finally{busy(button,false);}
 }
 $("refreshOAuthConnections").addEventListener("click",()=>loadOAuthConnections(true));
+
+function discordApiConfigured(){return DISCORD_API_BASE.startsWith("https://")&&!DISCORD_API_BASE.includes("COLE-AQUI");}
+async function discordApi(path,method="GET",body){
+  if(!currentUser)throw new Error("Entre na sua GaexID para continuar.");
+  if(!discordApiConfigured())throw new Error("A URL da API Discord não está configurada.");
+  const idToken=await getIdToken(currentUser,true);
+  const options={method,headers:{"Authorization":`Bearer ${idToken}`},cache:"no-store"};
+  if(body!==undefined){options.headers["Content-Type"]="application/json";options.body=JSON.stringify(body);}
+  const response=await fetch(`${DISCORD_API_BASE.replace(/\/$/,"")}${path}`,options);
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error_description||data.error||data.message||`A API Discord respondeu HTTP ${response.status}.`);
+  return data;
+}
+function firstDefined(objects,keys){
+  for(const object of objects){if(!object||typeof object!=="object")continue;for(const key of keys){const value=object[key];if(value!==undefined&&value!==null&&value!=="")return value;}}
+  return null;
+}
+function syncFlag(value){
+  if(value===true||value===1||["true","synced","success","ok","completed","added","assigned"].includes(String(value).toLowerCase()))return true;
+  if(value===false||value===0||["false","pending","failed","error","not_synced","missing"].includes(String(value).toLowerCase()))return false;
+  return null;
+}
+function normalizeDiscordStatus(data){
+  const objects=[data,data?.connection,data?.connection?.user,data?.discord,data?.discord?.user,data?.discordUser,data?.discord_user,data?.user,data?.member,data?.member?.user,data?.sync];
+  const id=String(firstDefined(objects,["discordId","discord_id","discordUserId","discord_user_id","userId","user_id","id"])||"");
+  const username=String(firstDefined(objects,["discordUsername","discord_username","globalName","global_name","username","name"])||"");
+  const rawConnected=firstDefined(objects,["connected","isConnected","is_connected"]);
+  const stateText=String(firstDefined(objects,["status","connectionStatus","connection_status"])||"").toLowerCase();
+  let connected;
+  if(typeof rawConnected==="boolean")connected=rawConnected;
+  else if(rawConnected===1||String(rawConnected).toLowerCase()==="true")connected=true;
+  else if(rawConnected===0||String(rawConnected).toLowerCase()==="false")connected=false;
+  else connected=["connected","active","authorized"].includes(stateText)||(/^\d{15,22}$/.test(id));
+  const role=syncFlag(firstDefined(objects,["roleSynced","role_synced","roleStatus","role_status","roleSyncStatus","role_sync_status","roleAdded","role_added","roleAssigned","role_assigned","hasRole","cargoSynced","cargo_synced"]));
+  const nickname=syncFlag(firstDefined(objects,["nicknameSynced","nickname_synced","nicknameStatus","nickname_status","nicknameSyncStatus","nickname_sync_status","nicknameUpdated","nickname_updated","nickSynced","nick_synced"]));
+  return {connected,discordId:/^\d{15,22}$/.test(id)?id:"",username,role,nickname,raw:data};
+}
+async function persistDiscordProfileLink(status){
+  if(!currentUser||!profileReady||!profile)return;
+  const user=currentUser,uid=user.uid;
+  const discordId=status.connected?(status.discordId||profile.discordId||""):"";
+  const discordUsername=status.connected?(status.username||profile.discordUsername||""):"";
+  const discordProfileURL=normalizeDiscordProfileURL("",discordId)|| (status.connected?normalizeDiscordProfileURL(profile.discordProfileURL||"",profile.discordId||""):"");
+  const existing={discordId:profile.discordId||"",discordUsername:profile.discordUsername||"",discordProfileURL:profile.discordProfileURL||""};
+  const nextFields={discordId,discordUsername,discordProfileURL};
+  if(existing.discordId===nextFields.discordId&&existing.discordUsername===nextFields.discordUsername&&existing.discordProfileURL===nextFields.discordProfileURL)return;
+  const next={...profile,...nextFields};
+  const batch=writeBatch(db);
+  batch.update(userRef(user),{...nextFields,updatedAt:serverTimestamp()});
+  batch.set(publicProfileRef(user),makePublicProfileData(uid,{...next,createdAt:profile.createdAt||new Date()}),{merge:true});
+  await batch.commit();
+  if(currentUser?.uid!==uid)return;
+  profile=next;saveProfileCache(user,profile);
+}
+function renderDiscordConnection(status){
+  discordConnectionState=status;
+  const stateEl=$("discordConnectionState"),details=$("discordConnectionDetails");
+  const connect=$("connectDiscord"),sync=$("syncDiscord"),disconnect=$("disconnectDiscord");
+  const connected=Boolean(status?.connected);
+  stateEl.textContent=connected?`Discord conectado${status.username?` · ${status.username}`:""}`:"Nenhuma conta Discord vinculada";
+  connect.hidden=connected;sync.hidden=!connected;disconnect.hidden=!connected;
+  details.hidden=!connected;
+  if(connected){
+    const parts=[];
+    if(status.discordId)parts.push(`ID: ${status.discordId}`);
+    if(status.role!==null)parts.push(`Cargo: ${status.role?"sincronizado":"pendente"}`);
+    if(status.nickname!==null)parts.push(`Apelido: ${status.nickname?"sincronizado":"pendente"}`);
+    if(!status.discordId)parts.push("O Worker não retornou o ID do Discord; o link público não pode ser montado ainda.");
+    details.textContent=parts.join(" · ")||"Conta vinculada ao GaexID.";
+  }else details.textContent="";
+}
+async function loadDiscordConnection(force=false){
+  if(!currentUser||!profileReady)return;
+  const uid=currentUser.uid;
+  if(!force&&discordConnectionLoadedUid===uid)return;
+  const stateEl=$("discordConnectionState");stateEl.textContent="Verificando conexão Discord…";
+  clearNotice($("discordConnectNotice"));
+  try{
+    const data=await discordApi("/discord/status","GET");
+    const status=normalizeDiscordStatus(data);
+    if(currentUser?.uid!==uid)return;
+    renderDiscordConnection(status);
+    try{await persistDiscordProfileLink(status);}catch(error){console.warn("Discord public-profile sync:",error);notice($("discordConnectNotice"),"Discord conectado, mas os dados do link público não foram salvos no Firestore. Confira as Rules da coleção users e publicProfiles.","error");}
+    discordConnectionLoadedUid=uid;
+  }catch(error){
+    discordConnectionLoadedUid=null;
+    stateEl.textContent="Não foi possível verificar a conexão Discord";
+    $("discordConnectionDetails").hidden=true;
+    notice($("discordConnectNotice"),error.message||"Falha ao consultar o Discord.","error");
+  }
+}
+$("connectDiscord").addEventListener("click",async()=>{
+  if(!currentUser||!profileReady)return;
+  const button=$("connectDiscord");busy(button,true);clearNotice($("discordConnectNotice"));
+  try{
+    const data=await discordApi("/discord/auth","POST",{});
+    const rawUrl=data.authorization_url||data.authorizationUrl||data.url||"";
+    let authorizationURL;
+    try{authorizationURL=new URL(rawUrl);}catch{throw new Error("O Worker não retornou uma URL de autorização válida.");}
+    if(authorizationURL.protocol!=="https:"||authorizationURL.hostname!=="discord.com"||!authorizationURL.pathname.includes("oauth2/authorize"))throw new Error("A URL de autorização retornada não pertence ao Discord.");
+    window.location.assign(authorizationURL.href);
+  }catch(error){notice($("discordConnectNotice"),error.message||"Não foi possível iniciar a conexão Discord.","error");busy(button,false);}
+});
+$("syncDiscord").addEventListener("click",async()=>{
+  if(!currentUser||!profileReady)return;
+  const button=$("syncDiscord");busy(button,true);clearNotice($("discordConnectNotice"));
+  try{
+    await discordApi("/discord/sync","POST",{});
+    await loadDiscordConnection(true);
+    if(!$("discordConnectNotice").classList.contains("error"))notice($("discordConnectNotice"),"Sincronização Discord solicitada.","success");
+  }catch(error){notice($("discordConnectNotice"),error.message||"Não foi possível sincronizar o Discord.","error");}
+  finally{busy(button,false);}
+});
+$("disconnectDiscord").addEventListener("click",async()=>{
+  if(!currentUser||!profileReady)return;
+  if(!window.confirm("Desvincular o Discord da sua GaexID? O Worker também tentará remover o cargo GAEX."))return;
+  const button=$("disconnectDiscord");busy(button,true);clearNotice($("discordConnectNotice"));
+  try{
+    await discordApi("/discord/disconnect","POST",{});
+    await persistDiscordProfileLink({connected:false,discordId:"",username:""});
+    discordConnectionLoadedUid=currentUser.uid;
+    renderDiscordConnection({connected:false});
+    notice($("discordConnectNotice"),"Discord desvinculado da sua GaexID.","success");
+  }catch(error){notice($("discordConnectNotice"),error.message||"Não foi possível desvincular o Discord.","error");}
+  finally{busy(button,false);}
+});
+
 function notice(el,msg,type="info"){el.textContent=msg;el.className=`notice show ${type}`;}
 function clearNotice(el){el.textContent="";el.className="notice";}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),3500);}
@@ -645,8 +776,25 @@ function validGaexPassword(value){
   // Símbolo ASCII de pontuação; espaços e letras acentuadas não contam como caractere especial.
   return [...value].some(char=>{const code=char.codePointAt(0);return (code>=33&&code<=47)||(code>=58&&code<=64)||(code>=91&&code<=96)||(code>=123&&code<=126);});
 }
+function normalizeYouTubeProfileURL(value){
+  if(typeof value!=="string"||!value.trim())return "";
+  try{
+    const url=new URL(value.trim());
+    const host=url.hostname.toLowerCase().replace(/^www\./,"");
+    if(url.protocol!=="https:"||!(["youtube.com","m.youtube.com"].includes(host)))return "";
+    if(!/^\/(?:@[A-Za-z0-9._-]{2,100}|channel\/[A-Za-z0-9_-]{10,}|c\/[A-Za-z0-9._-]{2,100}|user\/[A-Za-z0-9._-]{2,100})\/?$/i.test(url.pathname))return "";
+    url.search="";url.hash="";return url.href.replace(/\/$/,"");
+  }catch{return "";}
+}
+function normalizeDiscordProfileURL(value,discordId=""){
+  const id=String(discordId||"");
+  if(/^\d{15,22}$/.test(id))return `https://discord.com/users/${id}`;
+  if(typeof value!=="string")return "";
+  try{const url=new URL(value);if(url.protocol==="https:"&&url.hostname==="discord.com"&&/^\/users\/\d{15,22}\/?$/.test(url.pathname))return `https://discord.com${url.pathname.replace(/\/$/,"")}`;}catch{}
+  return "";
+}
 function makePublicProfileData(uid,data){
-  return {uid,profileGradient:data.profileGradient||"none",profileEffectSpeed:data.profileEffectSpeed||"normal",profileEffectIntensity:Number(data.profileEffectIntensity||3),username:data.username||null,displayName:data.displayName||"GaexID User",photoURL:data.photoURL||"",bannerURL:data.bannerURL||"",accentColor:data.accentColor||"graphite",websiteURL:data.websiteURL||"",bio:String(data.bio||"").slice(0,160),createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp(),profileVisibility:data.profileVisibility==="private"?"private":"public",showFriends:data.showFriends!==false,showFollowers:data.showFollowers!==false,showFollowing:data.showFollowing!==false,showGames:data.showGames!==false};
+  return {uid,profileGradient:data.profileGradient||"none",profileEffectSpeed:data.profileEffectSpeed||"normal",profileEffectIntensity:Number(data.profileEffectIntensity||3),username:data.username||null,displayName:data.displayName||"GaexID User",photoURL:data.photoURL||"",bannerURL:data.bannerURL||"",accentColor:data.accentColor||"graphite",websiteURL:data.websiteURL||"",youtubeURL:normalizeYouTubeProfileURL(data.youtubeURL||""),discordProfileURL:normalizeDiscordProfileURL(data.discordProfileURL||"",data.discordId||""),discordUsername:String(data.discordUsername||"").slice(0,100),bio:String(data.bio||"").slice(0,160),createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp(),profileVisibility:data.profileVisibility==="private"?"private":"public",showFriends:data.showFriends!==false,showFollowers:data.showFollowers!==false,showFollowing:data.showFollowing!==false,showGames:data.showGames!==false};
 }
 function profileMediaRef(uid,kind){return doc(db,"publicProfiles",uid,"media",kind);}
 function isGifData(value){return typeof value==="string"&&value.startsWith("data:image/gif;base64,");}
@@ -697,7 +845,7 @@ async function ensureUserDocument(user,registration=null){
       tx.set(nameRef,{uid:user.uid,status:"active",createdAt:reservation?.uid===user.uid?(reservation.createdAt||serverTimestamp()):serverTimestamp()});
     }
     if(!userSnap.exists()){
-      const fresh={uid:user.uid,email:user.email||"",displayName:seed?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User",username:finalUsername,photoURL:user.photoURL||"",bio:"",bannerURL:"",accentColor:"graphite",profileGradient:"none",profileEffectSpeed:"normal",profileEffectIntensity:3,websiteURL:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true,createdAt:Timestamp.now(),updatedAt:Timestamp.now(),theme:defaultTheme,language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};
+      const fresh={uid:user.uid,email:user.email||"",displayName:seed?.displayName||user.displayName||user.email?.split("@")[0]||"GaexID User",username:finalUsername,photoURL:user.photoURL||"",bio:"",bannerURL:"",accentColor:"graphite",profileGradient:"none",profileEffectSpeed:"normal",profileEffectIntensity:3,websiteURL:"",youtubeURL:"",discordId:"",discordUsername:"",discordProfileURL:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true,createdAt:Timestamp.now(),updatedAt:Timestamp.now(),theme:defaultTheme,language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null};
       if(draft?.legalAccepted===true)fresh.passwordPolicyVersion="1.1.0";
       tx.set(ref,fresh);
       result=fresh;
@@ -712,6 +860,10 @@ async function ensureUserDocument(user,registration=null){
       if(typeof data.profileEffectSpeed!=="string"||!['slow','normal','fast','insane'].includes(data.profileEffectSpeed))patch.profileEffectSpeed="normal";
       if(!Number.isInteger(data.profileEffectIntensity)||data.profileEffectIntensity<1||data.profileEffectIntensity>3)patch.profileEffectIntensity=3;
       if(typeof data.websiteURL!=="string")patch.websiteURL="";
+      if(typeof data.youtubeURL!=="string")patch.youtubeURL="";
+      if(typeof data.discordId!=="string")patch.discordId="";
+      if(typeof data.discordUsername!=="string")patch.discordUsername="";
+      if(typeof data.discordProfileURL!=="string")patch.discordProfileURL="";
       if(typeof data.profileVisibility!=="string")patch.profileVisibility="public";
       if(typeof data.showFriends!=="boolean")patch.showFriends=true;
       if(typeof data.showFollowers!=="boolean")patch.showFollowers=true;
@@ -831,6 +983,7 @@ function renderProfile(){
   $("premiumProfileNote").textContent=premium?"Cacau+ ativo: cores, fundos animados e GIFs de até 500 KB estão liberados.":"Cores, fundos animados e GIFs de até 500 KB são exclusivos Cacau+. A associação é consultada pelo site Cacau+.";
   applyAccentStyle(document.documentElement,profile.accentColor||"graphite");
   $("websiteURL").value=profile.websiteURL||"";
+  if($("youtubeURL"))$("youtubeURL").value=profile.youtubeURL||"";
   const profileCard=document.querySelector("#page-profile .profile-grid");
   applyProfileGradient(profileCard,premium?(profile.profileGradient||"none"):"none",premium?(profile.profileEffectSpeed||"normal"):"normal",premium?(profile.profileEffectIntensity||3):1);if($("profileEffectIntensityValue"))$("profileEffectIntensityValue").textContent=`${profile.profileEffectIntensity||3}/3`;
   const bannerPreviewUrl=selectedBanner===null?(profileMedia.banner||profile.bannerURL||""):selectedBanner;$("bannerPreview").style.backgroundImage=bannerPreviewUrl?`url("${bannerPreviewUrl}")`:"";
@@ -842,8 +995,13 @@ function renderProfile(){
   $("passwordProviderNote").textContent=hasPassword()?"":t("passwordProviderOnly");
   $("passwordForm").querySelectorAll("input,button").forEach(el=>el.disabled=!hasPassword());
   $("deletePasswordWrap").hidden=!hasPassword();$("deleteGoogleNote").hidden=hasPassword();
-  $("googleConnectionState").textContent=isGoogle()?t("googleConnected"):t("googleNotConnected");
-  $("connectGoogle").disabled=isGoogle()||!hasPassword();$("connectGoogle").textContent=isGoogle()?t("googleConnected"):t("googleConnect");
+  const googleConnected=isGoogle();
+  $("googleConnectionState").textContent=googleConnected?t("googleConnected"):t("googleNotConnected");
+  $("connectGoogle").hidden=googleConnected;$("connectGoogle").disabled=googleConnected||!hasPassword();$("connectGoogle").textContent=t("googleConnect");
+  const hasAlternativeProvider=(currentUser?.providerData||[]).some(provider=>provider.providerId!=="google.com");
+  $("unlinkGoogle").hidden=!googleConnected;$("unlinkGoogle").disabled=!profileReady||!googleConnected||!hasAlternativeProvider;
+  $("googleUnlinkHint").textContent=googleConnected?(hasAlternativeProvider?"Google está vinculado. A conta continuará acessível por outro método de login após a desvinculação.":"Esta conta usa Google como único método de login. Adicione uma senha GaexID abaixo para poder desvincular o Google com segurança."):"A conta Google é um método de login da GaexID. O endereço do YouTube é informado separadamente no Perfil.";
+  $("googlePasswordLinkWrap").hidden=!googleConnected||hasAlternativeProvider;
   if(profileReady)saveProfileCache(currentUser,profile);
 }
 async function refreshActivity(){if(!currentUser)return;const list=$("activityList");list.innerHTML=`<div class="empty">${t("loading")}</div>`;try{const q=query(collection(db,"users",currentUser.uid,"activity"),orderBy("createdAt","desc"),limit(40));const snap=await getDocs(q);if(snap.empty){list.innerHTML=`<div class="empty">${t("noActivity")}</div>`;return;}const icons={account_created:"✦",login:"↗",google:"G",google_linked:"G",profile:"◉",photo:"▧",username:"@",password:"⌑",email:"✉",cacau:"✧",logout:"↙",friend_request:"＋",friend_accepted:"◎",follow:"⇢",unfollow:"↶"};list.innerHTML="";snap.forEach(docSnap=>{const d=docSnap.data();const item=document.createElement("article");item.className="activity-item";const icon=document.createElement("div");icon.className="activity-icon";icon.textContent=icons[d.type]||"•";const body=document.createElement("div");const title=document.createElement("div");title.className="activity-title";title.textContent=d.title||t("activityProfile");const detail=document.createElement("div");detail.className="activity-detail";detail.textContent=d.detail||"";body.append(title,detail);const date=document.createElement("div");date.className="activity-date";date.textContent=formatDate(d.createdAt);item.append(icon,body,date);list.append(item);});}catch(error){list.textContent=friendly(error);}}
@@ -869,8 +1027,8 @@ function saveProfileCache(user,value){
     localStorage.setItem(profileCacheKey(user),JSON.stringify(safe));
   }catch(error){console.warn("Profile cache was not saved:",error);}
 }
-function optimisticProfile(user){return {uid:user.uid,email:user.email||"",displayName:user.displayName||user.email?.split("@")[0]||"GaexID User",username:null,photoURL:user.photoURL||"",createdAt:new Date().toISOString(),theme:localStorage.getItem("gaexid.theme")||"dark",language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null,bio:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true};}
-function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","themeSelect","settingsLanguage","reduceMotion","connectGoogle","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames","bannerInput","removeBanner","accentColor","profileGradient","profileEffectSpeed","profileEffectIntensity","websiteURL"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle());});}
+function optimisticProfile(user){return {uid:user.uid,email:user.email||"",displayName:user.displayName||user.email?.split("@")[0]||"GaexID User",username:null,photoURL:user.photoURL||"",createdAt:new Date().toISOString(),theme:localStorage.getItem("gaexid.theme")||"dark",language:lang,reduceMotion:localStorage.getItem("gaexid.reduceMotion")==="true",cacauPlus:false,cacauPlusStatus:"inactive",cacauPlusMode:null,cacauPlusPlan:null,cacauPlusUpdatedAt:null,cacauPlusReceipt:null,bio:"",youtubeURL:"",discordId:"",discordUsername:"",discordProfileURL:"",profileVisibility:"public",showFriends:true,showFollowers:true,showFollowing:true,showGames:true};}
+function setProfileReady(ready){profileReady=Boolean(ready);["saveProfile","themeSelect","settingsLanguage","reduceMotion","connectGoogle","unlinkGoogle","googleLinkPassword","addGooglePassword","connectDiscord","syncDiscord","disconnectDiscord","youtubeURL","profileBio","profileVisibility","showFriends","showFollowers","showFollowing","showGames","bannerInput","removeBanner","accentColor","profileGradient","profileEffectSpeed","profileEffectIntensity","websiteURL"].forEach(id=>{const el=$(id);if(el)el.disabled=!profileReady||(id==="connectGoogle"&&isGoogle())||(id==="unlinkGoogle"&&(!isGoogle()||!(currentUser?.providerData||[]).some(provider=>provider.providerId!=="google.com")));});}
 async function enterApp(user,activityType=null){
   if(enteringUid===user.uid)return;
   if(enteredUid===user.uid&&profileReady){returnToCallingSite();return;}
@@ -908,7 +1066,10 @@ async function enterApp(user,activityType=null){
     // A sincronização pública do AimBite não bloqueia a abertura do painel.
     const connectedUid=user.uid;
     scheduleIdleTask(()=>{
-      if(currentUser?.uid===connectedUid&&profileReady)void syncAimBiteConnection();
+      if(currentUser?.uid===connectedUid&&profileReady){
+        void syncAimBiteConnection();
+        void loadDiscordConnection(true);
+      }
     });
     if(!profile.username){toast(t("usernameHelpAvailable"));showPage("profile");}
     returnToCallingSite();
@@ -991,6 +1152,16 @@ async function renderPublicProfile(uid,data,container){
   identity.append(name,handle);header.append(avatar,identity);wrap.append(header);
   const bio=document.createElement("p");bio.className="social-bio";bio.textContent=data.bio||"Este usuário ainda não adicionou uma biografia.";wrap.append(bio);
   if(data.websiteURL && /^https:\/\//i.test(data.websiteURL)){const web=document.createElement("a");web.className="social-link";web.href=data.websiteURL;web.target="_blank";web.rel="noopener noreferrer";web.textContent="Visitar site ↗";wrap.append(web);}
+  const discordProfileURL=normalizeDiscordProfileURL(data.discordProfileURL||"",data.discordId||"");
+  const youtubeProfileURL=normalizeYouTubeProfileURL(data.youtubeURL||"");
+  if(discordProfileURL||youtubeProfileURL){
+    const socialSection=document.createElement("section");socialSection.className="social-section";
+    const socialTitle=document.createElement("h3");socialTitle.textContent="Redes sociais";socialSection.append(socialTitle);
+    const socialLinks=document.createElement("div");socialLinks.className="social-external-links";
+    if(discordProfileURL){const discordLink=document.createElement("a");discordLink.className="social-external-link";discordLink.href=discordProfileURL;discordLink.target="_blank";discordLink.rel="noopener noreferrer";discordLink.textContent="Discord ↗";socialLinks.append(discordLink);}
+    if(youtubeProfileURL){const youtubeLink=document.createElement("a");youtubeLink.className="social-external-link";youtubeLink.href=youtubeProfileURL;youtubeLink.target="_blank";youtubeLink.rel="noopener noreferrer";youtubeLink.textContent="YouTube ↗";socialLinks.append(youtubeLink);}
+    socialSection.append(socialLinks);wrap.append(socialSection);
+  }
   const stats=document.createElement("div");stats.className="social-stats";
   const statKinds=[{kind:"friends",label:"Amigos",visible:data.showFriends!==false},{kind:"followers",label:"Seguidores",visible:data.showFollowers!==false},{kind:"following",label:"Seguindo",visible:data.showFollowing!==false}];
   for(const item of statKinds){const card=document.createElement("div");card.className="social-stat";const value=document.createElement("strong");const caption=document.createElement("span");caption.textContent=item.label;if(!item.visible&&currentUser?.uid!==uid){value.textContent="—";caption.textContent+=" · oculto";}else{try{const count=await getCountFromServer(collection(db,"publicProfiles",uid,item.kind));value.textContent=String(count.data().count);}catch{value.textContent="—";}}card.append(value,caption);stats.append(card);}
@@ -1142,7 +1313,7 @@ async function deleteSocialData(){
 }
 
 function showAuth(message=""){if(cacauMembershipUnsubscribe){cacauMembershipUnsubscribe();cacauMembershipUnsubscribe=null;}cacauMembership=null;profile=null;currentUser=null;showView("auth");if(message)authNotice(message,"info");}
-function showPage(name){document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===`page-${name}`));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="activity")refreshActivity();if(name==="social")refreshFriendRequests();if(name==="security")void loadOAuthConnections();window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
+function showPage(name){document.querySelectorAll(".page").forEach(el=>el.classList.toggle("active",el.id===`page-${name}`));document.querySelectorAll("[data-page]").forEach(el=>el.classList.toggle("active",el.dataset.page===name));if(name==="activity")refreshActivity();if(name==="social")refreshFriendRequests();if(name==="security"){void loadOAuthConnections();void loadDiscordConnection(true);}window.scrollTo({top:0,behavior:document.documentElement.dataset.reduceMotion==="true"?"auto":"smooth"});}
 document.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
 document.querySelectorAll("[data-goto]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.goto)));
 $("socialSearchForm").addEventListener("submit",async e=>{e.preventDefault();const handle=safeHandle($("socialSearchInput").value);if(!handle){setSocialNotice("Digite um @username.","error");return;}clearNotice($("socialNotice"));await loadPublicProfileByUsername(handle);});
@@ -1304,12 +1475,12 @@ $("profileForm").addEventListener("submit",async e=>{
   if(!currentUser||!profile)return;
   if(!profileReady){toast(t("syncing"));return;}
   const button=$("saveProfile"),name=$("profileDisplayName").value.trim(),wanted=safeHandle($("profileUsername").value),photo=selectedPhoto===null?(profileMedia.avatar||profile.photoURL||""):selectedPhoto,bio=$("profileBio").value.trim(),visibility=$("profileVisibility").value;
-  const banner=selectedBanner===null?(profileMedia.banner||profile.bannerURL||""):selectedBanner,accentColor=$("accentColor").value,websiteURL=$("websiteURL").value.trim(),profileGradient=$("profileGradient")?.value||"none",profileEffectSpeed=$("profileEffectSpeed")?.value||"normal",profileEffectIntensity=Number($("profileEffectIntensity")?.value||3);
+  const banner=selectedBanner===null?(profileMedia.banner||profile.bannerURL||""):selectedBanner,accentColor=$("accentColor").value,websiteURL=$("websiteURL").value.trim(),youtubeURLInput=$("youtubeURL").value.trim(),youtubeURL=normalizeYouTubeProfileURL(youtubeURLInput),profileGradient=$("profileGradient")?.value||"none",profileEffectSpeed=$("profileEffectSpeed")?.value||"normal",profileEffectIntensity=Number($("profileEffectIntensity")?.value||3);
   const photoIsGif=isGifData(photo),bannerIsGif=isGifData(banner);
   if((photoIsGif||bannerIsGif)&&!isCacauPlusActive()){notice($("profileNotice"),"GIFs animados exigem Cacau+ ativo.","error");return;}
   if((photoIsGif&&photo.length>683000)||(bannerIsGif&&banner.length>683000)){notice($("profileNotice"),"Cada GIF pode ter no máximo 500 KB.","error");return;}
   const photoField=photoIsGif?"":photo,bannerField=bannerIsGif?"":banner;
-  const next={...profile,displayName:name,photoURL:photoField,username:wanted||profile.username,bio,bannerURL:bannerField,accentColor,profileGradient,profileEffectSpeed,profileEffectIntensity,websiteURL,profileVisibility:visibility,showFriends:$("showFriends").checked,showFollowers:$("showFollowers").checked,showFollowing:$("showFollowing").checked,showGames:$("showGames").checked};
+  const next={...profile,displayName:name,photoURL:photoField,username:wanted||profile.username,bio,bannerURL:bannerField,accentColor,profileGradient,profileEffectSpeed,profileEffectIntensity,websiteURL,youtubeURL,profileVisibility:visibility,showFriends:$("showFriends").checked,showFollowers:$("showFollowers").checked,showFollowing:$("showFollowing").checked,showGames:$("showGames").checked};
   const photoChanged=photo!==(profileMedia.avatar||profile.photoURL||"");
   if(name.length<2||name.length>50){notice($("profileNotice"),"O nome precisa ter entre 2 e 50 caracteres.","error");return;}
   if(bio.length>160){notice($("profileNotice"),"A biografia pode ter no máximo 160 caracteres.","error");return;}
@@ -1320,12 +1491,13 @@ $("profileForm").addEventListener("submit",async e=>{
   if(!["slow","normal","fast","insane"].includes(profileEffectSpeed)||![1,2,3].includes(profileEffectIntensity)){notice($("profileNotice"),"Configuração de animação inválida.","error");return;}
   if((PREMIUM_ACCENTS[accentColor]||profileGradient!=="none"||profileEffectSpeed!=="normal"||profileEffectIntensity!==3)&&!isCacauPlusActive()){notice($("profileNotice"),"Cores e gradientes animados exigem Cacau+ ativo.","error");return;}
   if(websiteURL && (!/^https:\/\//i.test(websiteURL)||websiteURL.length>300)){notice($("profileNotice"),"Use um endereço HTTPS válido.","error");return;}
+  if(youtubeURLInput&&!youtubeURL){notice($("profileNotice"),"Informe um link de canal válido do YouTube, como https://www.youtube.com/@seucanal.","error");return;}
   busy(button,true);
   try{
     let usernameChanged=false;
     if(wanted&&wanted!==profile.username){await reserveUsername(wanted);usernameChanged=true;}
     const batch=writeBatch(db);
-    const privatePatch={displayName:name,photoURL:photoField,bio,bannerURL:bannerField,accentColor,profileGradient,profileEffectSpeed,profileEffectIntensity,websiteURL,profileVisibility:visibility,showFriends:next.showFriends,showFollowers:next.showFollowers,showFollowing:next.showFollowing,showGames:next.showGames,updatedAt:serverTimestamp()};
+    const privatePatch={displayName:name,photoURL:photoField,bio,bannerURL:bannerField,accentColor,profileGradient,profileEffectSpeed,profileEffectIntensity,websiteURL,youtubeURL,profileVisibility:visibility,showFriends:next.showFriends,showFollowers:next.showFollowers,showFollowing:next.showFollowing,showGames:next.showGames,updatedAt:serverTimestamp()};
     batch.update(userRef(),privatePatch);
     batch.set(publicProfileRef(),makePublicProfileData(currentUser.uid,{...next,createdAt:profile.createdAt||new Date()}));
     if(photoIsGif)batch.set(profileMediaRef(currentUser.uid,"avatar"),{uid:currentUser.uid,type:"avatar",dataUrl:photo,updatedAt:serverTimestamp()});else batch.delete(profileMediaRef(currentUser.uid,"avatar"));
@@ -1376,6 +1548,37 @@ $("connectGoogle").addEventListener("click",async()=>{
     else notice($("googleConnectNotice"),friendly(error)||t("googleConnectError"),"error");
   }finally{busy(button,false);renderProfile();}
 });
+$("addGooglePassword").addEventListener("click",async()=>{
+  if(!currentUser||!profileReady||!isGoogle()||hasPassword())return;
+  const password=$("googleLinkPassword").value;
+  if(!validGaexPassword(password)){notice($("googleConnectNotice"),"A senha precisa ter no mínimo 8 caracteres, uma letra maiúscula, uma minúscula e um caractere especial.","error");return;}
+  const button=$("addGooglePassword");busy(button,true);clearNotice($("googleConnectNotice"));
+  try{
+    const result=await linkWithCredential(currentUser,EmailAuthProvider.credential(currentUser.email,password));
+    currentUser=result.user;
+    $("googleLinkPassword").value="";
+    await logActivity("password","Senha GaexID adicionada como método alternativo de acesso");
+    renderProfile();
+    notice($("googleConnectNotice"),"Senha GaexID adicionada. Agora você pode desvincular o Google sem perder o acesso à conta.","success");
+  }catch(error){notice($("googleConnectNotice"),friendly(error)||"Não foi possível adicionar a senha GaexID.","error");}
+  finally{busy(button,false);renderProfile();}
+});
+$("unlinkGoogle").addEventListener("click",async()=>{
+  if(!currentUser||!profileReady||!isGoogle())return;
+  const hasAlternativeProvider=(currentUser.providerData||[]).some(provider=>provider.providerId!=="google.com");
+  if(!hasAlternativeProvider){notice($("googleConnectNotice"),"Antes de remover o Google, adicione uma senha GaexID ou outro método de login. Isso evita perder o acesso à sua conta.","error");return;}
+  if(!window.confirm("Desvincular esta conta Google da sua GaexID? Você continuará entrando pelo outro método já vinculado."))return;
+  const button=$("unlinkGoogle");busy(button,true);clearNotice($("googleConnectNotice"));
+  try{
+    await reauthenticateWithPopup(currentUser,googleProvider);
+    const result=await unlink(currentUser,"google.com");
+    currentUser=result.user;
+    await logActivity("google_unlinked","Conta Google desvinculada");
+    renderProfile();
+    notice($("googleConnectNotice"),"Conta Google desvinculada. O outro método de login continua ativo.","success");
+  }catch(error){notice($("googleConnectNotice"),friendly(error)||"Não foi possível desvincular o Google.","error");}
+  finally{busy(button,false);renderProfile();}
+});
 
 $("legalGateContinue").addEventListener("click",async()=>{
   if(!currentUser || !$ ("legalGateAccept").checked){notice($("legalGateNotice"),"Marque a caixa para confirmar a aceitação dos documentos.","error");return;}
@@ -1425,7 +1628,7 @@ onAuthStateChanged(auth,user=>{
   if(registrationFlowActive)return;
   const previousUid=currentUser?.uid||null;
   currentUser=user;
-  if(previousUid!==(user?.uid||null))oauthConnectionsLoadedUid=null;
+  if(previousUid!==(user?.uid||null)){oauthConnectionsLoadedUid=null;discordConnectionLoadedUid=null;discordConnectionState=null;}
   if(!user){if(cacauMembershipUnsubscribe){cacauMembershipUnsubscribe();cacauMembershipUnsubscribe=null;}cacauMembership=null;profile=null;profileReady=false;enteringUid=null;enteredUid=null;if(initialProfileHandle&&!oauthRequest.active){showView("publicProfile");void loadPublicProfileByUsername(initialProfileHandle,"publicProfileContent");}else{showView("auth");if(oauthRequest.active){authNotice("Entre no GaexID para revisar a solicitação de conexão do Pré-Registros GAEX.","info");}}return;}
   void (async()=>{
     const googleLinked=(user.providerData||[]).some(p=>p.providerId==="google.com");
