@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -10,649 +10,199 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080808;
-      --surface: #101010;
-      --surface-2: #151515;
-      --surface-3: #1c1c1c;
-      --line: #292929;
-      --line-2: #383838;
-      --text: #f6f6f6;
-      --muted: #999;
-      --soft: #c8c8c8;
-      --white: #fff;
-      --black: #000;
-      --success: #a9d7b3;
-      --warning: #e7d19a;
-      --danger: #efaaaa;
-      --radius: 17px;
-      --shadow: 0 18px 70px rgba(0,0,0,.36);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Montserrat', sans-serif;
-      letter-spacing: -.015em;
-    }
-    button, input, textarea, select { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; }
-    .hidden { display: none !important; }
-    .muted { color: var(--muted); }
-    .tiny { font-size: 11px; }
-    .eyebrow { color: #aaa; font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: -.07em; }
-    .brand-mark { display: grid; place-items: center; width: 37px; height: 37px; border: 1px solid #555; border-radius: 11px; font-size: 20px; font-weight: 900; }
-    .brand-name { font-size: 17px; }
-    .brand-name span { color: #888; font-weight: 600; }
-    .topbar {
-      height: 74px; display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(18px, 5vw, 66px); border-bottom: 1px solid var(--line);
-      background: rgba(8,8,8,.88); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
-    }
-    .top-actions { display: flex; align-items: center; gap: 12px; }
-    .user-chip { display: flex; gap: 9px; align-items: center; color: var(--soft); font-size: 12px; }
-    .avatar { width: 31px; height: 31px; border-radius: 50%; border: 1px solid #555; display: grid; place-items: center; color: white; font-size: 12px; font-weight: 800; background: #1c1c1c; }
-    .button {
-      border: 1px solid var(--line-2); color: var(--text); background: #171717; border-radius: 11px;
-      padding: 11px 15px; font-size: 12px; font-weight: 800; transition: .18s ease;
-    }
-    .button:hover { border-color: #777; background: #222; transform: translateY(-1px); }
-    .button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-    .button.primary { color: #080808; background: #f4f4f4; border-color: #f4f4f4; }
-    .button.primary:hover { background: #dcdcdc; }
-    .button.ghost { background: transparent; }
-    .button.danger { color: #ffcaca; border-color: #603838; background: #211314; }
-    .button.small { padding: 8px 10px; font-size: 11px; border-radius: 9px; }
-    .icon-button { width: 37px; height: 37px; display: grid; place-items: center; border: 1px solid var(--line); background: #141414; border-radius: 11px; color: white; }
-    .container { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
-    .page { padding: 42px 0 80px; }
-    .hero {
-      padding: clamp(25px, 5vw, 54px); border: 1px solid var(--line); border-radius: 23px;
-      background: radial-gradient(ellipse at 90% 15%, #242424 0, transparent 36%), linear-gradient(135deg,#141414,#090909 70%);
-      position: relative; overflow: hidden; box-shadow: var(--shadow);
-    }
-    .hero:after { content: 'CT'; position: absolute; right: -13px; bottom: -82px; font-size: clamp(170px, 30vw, 330px); font-weight: 900; letter-spacing: -.12em; color: rgba(255,255,255,.025); pointer-events: none; }
-    .hero h1 { font-size: clamp(35px, 6vw, 66px); line-height: .98; max-width: 780px; letter-spacing: -.075em; margin: 17px 0 15px; font-weight: 900; }
-    .hero p { color: #aaa; font-size: 13px; line-height: 1.8; max-width: 560px; margin: 0; }
-    .hero-bottom { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 38px 0 17px; }
-    .section-head h2 { margin: 7px 0 0; font-size: 22px; letter-spacing: -.055em; }
-    .section-head p { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
-    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 18px; }
-    .stat { border: 1px solid var(--line); background: #101010; border-radius: 14px; padding: 17px; }
-    .stat strong { display: block; font-size: 27px; letter-spacing: -.06em; }
-    .stat span { color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
-    .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
-    .project-card { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; transition: .2s ease; }
-    .project-card:hover { border-color: #555; transform: translateY(-3px); }
-    .project-cover { height: 150px; background: linear-gradient(135deg,#222,#111); position: relative; overflow: hidden; }
-    .project-cover img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .86; }
-    .cover-placeholder { height: 100%; display: grid; place-items: center; font-size: 35px; font-weight: 900; color: #444; letter-spacing: -.1em; }
-    .project-body { padding: 16px; }
-    .project-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .project-body h3 { margin: 11px 0 7px; font-size: 17px; letter-spacing: -.045em; }
-    .project-body p { color: var(--muted); font-size: 11px; line-height: 1.7; min-height: 38px; margin: 0 0 14px; }
-    .project-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
-    .tag { border: 1px solid #383838; border-radius: 999px; padding: 5px 8px; font-size: 9px; color: #c9c9c9; font-weight: 800; white-space: nowrap; }
-    .tag.testing { color: var(--success); border-color: #35533c; background: #101b13; }
-    .tag.development { color: var(--warning); border-color: #554a2f; background: #1a170f; }
-    .tag.closed { color: #aaa; border-color: #444; background: #171717; }
-    .empty { border: 1px dashed #393939; background: #0e0e0e; border-radius: 15px; padding: 30px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .empty strong { color: #eee; display: block; margin-bottom: 5px; }
-    .panel { border: 1px solid var(--line); border-radius: 17px; background: var(--surface); padding: 20px; }
-    .panel h3 { margin: 0 0 5px; font-size: 15px; }
-    .panel > p { margin: 0 0 17px; color: var(--muted); font-size: 11px; line-height: 1.65; }
-    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 13px; }
-    .field label { color: #c8c8c8; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .field input, .field textarea, .field select, .auth-input {
-      width: 100%; color: white; background: #090909; border: 1px solid #333; border-radius: 10px; outline: none;
-      padding: 12px 13px; font-size: 12px; transition: border .15s;
-    }
-    .field textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
-    .field input:focus, .field textarea:focus, .field select:focus, .auth-input:focus { border-color: #888; }
-    .field select { color-scheme: dark; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
-    .form-grid .full { grid-column: 1/-1; }
-    .admin-layout { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 18px; margin-top: 28px; }
-    .sidebar { border: 1px solid var(--line); border-radius: 16px; padding: 12px; background: #101010; height: fit-content; position: sticky; top: 92px; }
-    .sidebar-title { color: #777; font-size: 9px; font-weight: 900; letter-spacing: .15em; padding: 8px 10px 12px; }
-    .nav-btn { display: flex; align-items: center; width: 100%; gap: 10px; background: transparent; color: #aaa; border: 0; padding: 11px 10px; border-radius: 9px; text-align: left; font-size: 11px; font-weight: 700; }
-    .nav-btn:hover, .nav-btn.active { background: #242424; color: white; }
-    .nav-icon { width: 18px; text-align: center; font-size: 14px; }
-    .admin-main { min-width: 0; }
-    .admin-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 17px; }
-    .admin-title h2 { font-size: 23px; letter-spacing: -.06em; margin: 0; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; }
-    table { width: 100%; border-collapse: collapse; min-width: 580px; }
-    th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--line); font-size: 11px; }
-    th { color: #888; text-transform: uppercase; font-size: 9px; letter-spacing: .12em; background: #151515; }
-    tr:last-child td { border-bottom: 0; }
-    td { color: #ddd; }
-    .row-actions { display: flex; gap: 6px; }
-    .feedback-item { border: 1px solid var(--line); background: #111; padding: 14px; border-radius: 12px; margin-top: 9px; }
-    .feedback-item p { color: #ccc; font-size: 11px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .feedback-head { display: flex; justify-content: space-between; gap: 10px; color: #888; font-size: 10px; }
-    .notice { border: 1px solid #414141; background: #141414; padding: 12px 14px; border-radius: 11px; font-size: 11px; color: #bbb; line-height: 1.65; }
-    .notice.error { border-color: #633b3b; color: #ffc3c3; background: #1b1111; }
-    .notice.success { border-color: #34523b; color: #bde1c4; background: #101a12; }
-    .auth-screen, .setup-screen, .denied-screen { min-height: calc(100vh - 74px); display: grid; place-items: center; padding: 35px 18px; }
-    .auth-card { width: min(440px,100%); border: 1px solid #303030; background: linear-gradient(145deg,#151515,#0b0b0b); padding: 30px; border-radius: 20px; box-shadow: var(--shadow); }
-    .auth-card h1 { font-size: 27px; margin: 23px 0 8px; letter-spacing: -.07em; }
-    .auth-card > p { color: var(--muted); font-size: 11px; line-height: 1.7; margin: 0 0 22px; }
-    .auth-card .field { margin-bottom: 12px; }
-    .auth-card .button { width: 100%; margin-top: 7px; }
-    .auth-divider { display: flex; align-items: center; gap: 12px; color: #666; font-size: 9px; margin: 17px 0 9px; }
-    .auth-divider:before, .auth-divider:after { content: ''; height: 1px; background: #333; flex: 1; }
-    .fine-print { color: #666; font-size: 9px; line-height: 1.7; margin-top: 17px; }
-    .access-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; color: #eee; font-size: 11px; background: #090909; border: 1px solid #303030; padding: 11px; border-radius: 9px; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.78); display: grid; place-items: center; padding: 18px; backdrop-filter: blur(6px); }
-    .modal { width: min(650px,100%); max-height: min(85vh,850px); overflow: auto; border: 1px solid #414141; border-radius: 17px; background: #111; box-shadow: var(--shadow); }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #111; }
-    .modal-head h3 { margin: 0; font-size: 15px; }
-    .modal-content { padding: 20px; }
-    .detail-cover { width: 100%; max-height: 230px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 16px; }
-    .detail-description { color: #bbb; font-size: 12px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .spinner { width: 18px; height: 18px; border: 2px solid #555; border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; display: inline-block; vertical-align: middle; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    footer { border-top: 1px solid var(--line); padding: 24px 18px; color: #666; font-size: 9px; letter-spacing: .08em; text-align: center; }
-    @media (max-width: 850px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .admin-layout { grid-template-columns: 1fr; } .sidebar { position: static; display: flex; overflow-x: auto; gap: 5px; } .sidebar-title { display: none; } .nav-btn { width: auto; white-space: nowrap; } }
-    @media (max-width: 560px) { .topbar { height: 64px; padding: 0 15px; } .brand-name { font-size: 14px; } .user-chip span:not(.avatar) { display: none; } .page { padding-top: 22px; } .grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } .stats .stat:last-child { grid-column: 1/-1; } .hero { border-radius: 17px; } .hero h1 { font-size: 39px; } .form-grid { grid-template-columns: 1fr; } .form-grid .full { grid-column: auto; } .auth-card { padding: 23px; } .admin-title { align-items: flex-start; flex-direction: column; } }
+    :root{color-scheme:dark;--bg:#080808;--surface:#101010;--surface2:#151515;--line:#292929;--line2:#383838;--text:#f6f6f6;--muted:#999;--soft:#c8c8c8;--success:#a9d7b3;--warning:#e7d19a;--danger:#efaaaa;--radius:16px;--shadow:0 18px 70px #0008}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Montserrat,sans-serif;letter-spacing:-.015em}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}.hidden{display:none!important}.muted{color:var(--muted)}.tiny{font-size:11px}.eyebrow{color:#aaa;font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.07em}.brand-mark{display:grid;place-items:center;width:37px;height:37px;border:1px solid #555;border-radius:11px;font-size:20px}.brand-name{font-size:16px}.brand-name span{color:#888;font-weight:600}
+    .topbar{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,66px);border-bottom:1px solid var(--line);background:#080808e8;position:sticky;top:0;z-index:20;backdrop-filter:blur(18px)}.top-actions{display:flex;align-items:center;gap:12px}.user-chip{display:flex;gap:9px;align-items:center;color:var(--soft);font-size:12px}.avatar{width:31px;height:31px;border-radius:50%;border:1px solid #555;display:grid;place-items:center;font-size:12px;font-weight:800;background:#1c1c1c}
+    .button{border:1px solid var(--line2);color:var(--text);background:#171717;border-radius:11px;padding:11px 15px;font-size:12px;font-weight:800;transition:.18s}.button:hover{border-color:#777;background:#222;transform:translateY(-1px)}.button:disabled{opacity:.45;cursor:not-allowed;transform:none}.button.primary{color:#080808;background:#f4f4f4;border-color:#f4f4f4}.button.primary:hover{background:#ddd}.button.ghost{background:transparent}.button.danger{color:#ffcaca;border-color:#603838;background:#211314}.button.small{padding:8px 10px;font-size:11px;border-radius:9px}.icon-button{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--line);background:#141414;border-radius:11px;color:white;font-size:18px}
+    .container{width:min(1180px,calc(100% - 36px));margin:0 auto}.page{padding:42px 0 80px}.hero{padding:clamp(25px,5vw,54px);border:1px solid var(--line);border-radius:23px;background:radial-gradient(ellipse at 90% 15%,#242424 0,transparent 36%),linear-gradient(135deg,#141414,#090909 70%);position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:'CT';position:absolute;right:-13px;bottom:-82px;font-size:clamp(170px,30vw,330px);font-weight:900;letter-spacing:-.12em;color:#ffffff08;pointer-events:none}.hero h1{font-size:clamp(35px,6vw,66px);line-height:.98;max-width:780px;letter-spacing:-.075em;margin:17px 0 15px;font-weight:900}.hero p{color:#aaa;font-size:13px;line-height:1.8;max-width:600px;margin:0}.hero-bottom{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:38px 0 17px}.section-head h2{margin:7px 0 0;font-size:22px;letter-spacing:-.055em}.section-head p{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.6}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{border:1px solid var(--line);background:#101010;border-radius:14px;padding:17px}.stat strong{display:block;font-size:27px;letter-spacing:-.06em}.stat span{color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .project-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden;transition:.2s}.project-card:hover{border-color:#555;transform:translateY(-3px)}.project-cover{height:150px;background:linear-gradient(135deg,#222,#111);position:relative;overflow:hidden}.project-cover img{width:100%;height:100%;object-fit:cover;display:block;opacity:.86}.cover-placeholder{height:100%;display:grid;place-items:center;font-size:35px;font-weight:900;color:#444;letter-spacing:-.1em}.project-body{padding:16px}.project-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}.project-body h3{margin:11px 0 7px;font-size:17px;letter-spacing:-.045em}.project-body p{color:var(--muted);font-size:11px;line-height:1.7;min-height:38px;margin:0 0 14px}.project-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px}.tag{border:1px solid #383838;border-radius:999px;padding:5px 8px;font-size:9px;color:#c9c9c9;font-weight:800;white-space:nowrap}.tag.testing{color:var(--success);border-color:#35533c;background:#101b13}.tag.paused{color:var(--warning);border-color:#554a2f;background:#1a170f}.tag.released{color:#c4d4ef;border-color:#35445a;background:#101722}.tag.archived{color:#aaa;border-color:#444;background:#171717}
+    .empty{border:1px dashed #393939;background:#0e0e0e;border-radius:15px;padding:30px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}.empty strong{color:#eee;display:block;margin-bottom:5px}.panel{border:1px solid var(--line);border-radius:17px;background:var(--surface);padding:20px}.panel h3{margin:0 0 5px;font-size:15px}.panel>p{margin:0 0 17px;color:var(--muted);font-size:11px;line-height:1.65}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{color:#c8c8c8;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.field input,.field textarea,.field select,.auth-input{width:100%;color:white;background:#090909;border:1px solid #333;border-radius:10px;outline:none;padding:12px 13px;font-size:12px;transition:border .15s}.field textarea{resize:vertical;min-height:100px;line-height:1.6}.field input:focus,.field textarea:focus,.field select:focus{border-color:#888}.field select{color-scheme:dark}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .full{grid-column:1/-1}
+    .admin-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;margin-top:28px}.sidebar{border:1px solid var(--line);border-radius:16px;padding:12px;background:#101010;height:fit-content;position:sticky;top:92px}.sidebar-title{color:#777;font-size:9px;font-weight:900;letter-spacing:.15em;padding:8px 10px 12px}.nav-btn{display:flex;align-items:center;width:100%;gap:10px;background:transparent;color:#aaa;border:0;padding:11px 10px;border-radius:9px;text-align:left;font-size:11px;font-weight:700}.nav-btn:hover,.nav-btn.active{background:#242424;color:white}.nav-icon{width:18px;text-align:center;font-size:14px}.admin-main{min-width:0}.admin-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.admin-title h2{font-size:23px;letter-spacing:-.06em;margin:0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:580px}th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:11px}th{color:#888;text-transform:uppercase;font-size:9px;letter-spacing:.12em;background:#151515}tr:last-child td{border-bottom:0}td{color:#ddd}.row-actions{display:flex;gap:6px}.feedback-item{border:1px solid var(--line);background:#111;padding:14px;border-radius:12px;margin-top:9px}.feedback-item p{color:#ccc;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.feedback-head{display:flex;justify-content:space-between;gap:10px;color:#888;font-size:10px}
+    .notice{border:1px solid #414141;background:#141414;padding:12px 14px;border-radius:11px;font-size:11px;color:#bbb;line-height:1.65}.notice.error{border-color:#633b3b;color:#ffc3c3;background:#1b1111}.notice.success{border-color:#34523b;color:#bde1c4;background:#101a12}.auth-screen,.setup-screen,.denied-screen{min-height:calc(100vh - 74px);display:grid;place-items:center;padding:35px 18px}.auth-card{width:min(460px,100%);border:1px solid #303030;background:linear-gradient(145deg,#151515,#0b0b0b);padding:30px;border-radius:20px;box-shadow:var(--shadow)}.auth-card h1{font-size:27px;margin:23px 0 8px;letter-spacing:-.07em}.auth-card>p{color:var(--muted);font-size:11px;line-height:1.7;margin:0 0 22px}.auth-card .field{margin-bottom:12px}.auth-card .button.block{width:100%;margin-top:7px}.auth-divider{display:flex;align-items:center;gap:12px;color:#666;font-size:9px;margin:17px 0 9px}.auth-divider:before,.auth-divider:after{content:'';height:1px;background:#333;flex:1}.fine-print{color:#666;font-size:9px;line-height:1.7;margin-top:17px}.access-code{font-family:ui-monospace,monospace;overflow-wrap:anywhere;color:#eee;font-size:11px;background:#090909;border:1px solid #303030;padding:11px;border-radius:9px}.modal-backdrop{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-items:center;padding:18px;backdrop-filter:blur(6px)}.modal{width:min(650px,100%);max-height:min(85vh,850px);overflow:auto;border:1px solid #414141;border-radius:17px;background:#111;box-shadow:var(--shadow)}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#111;z-index:1}.modal-head h3{margin:0;font-size:15px}.modal-content{padding:20px}.detail-cover{width:100%;max-height:230px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:16px}.detail-description{color:#bbb;font-size:12px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}.toast{position:fixed;right:18px;bottom:18px;z-index:90;max-width:min(420px,calc(100% - 36px));padding:13px 16px;border-radius:11px;border:1px solid #444;background:#1a1a1a;color:white;font-size:11px;line-height:1.6;box-shadow:0 12px 40px #0009}.toast.error{border-color:#633b3b;background:#211313}footer{border-top:1px solid var(--line);padding:24px 18px;color:#666;font-size:9px;letter-spacing:.08em;text-align:center}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow-x:auto;gap:5px}.sidebar-title{display:none}.nav-btn{width:auto;white-space:nowrap}}@media(max-width:560px){.topbar{height:64px;padding:0 15px}.brand-name{font-size:13px}.user-chip span:not(.avatar){display:none}.page{padding-top:22px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.hero{border-radius:17px}.hero h1{font-size:39px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.auth-card{padding:23px}.admin-title{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><div class="brand-mark">G</div><div class="brand-name">CENTRAL DOS TESTERS <span>· GAEX</span></div></div>
-    <div class="top-actions">
-      <div id="topUser" class="user-chip hidden"><div class="avatar" id="topAvatar">G</div><span id="topEmail">Conta conectada</span></div>
-      <button id="signOutBtn" class="button ghost small hidden" type="button">Sair</button>
-    </div>
+    <div class="top-actions"><div id="topUser" class="user-chip hidden"><div class="avatar" id="topAvatar">G</div><span id="topEmail">Conta conectada</span></div><button id="signOutBtn" class="button ghost small hidden" type="button">Sair</button></div>
   </header>
 
-  <main id="setupScreen" class="setup-screen hidden">
-    <div class="auth-card">
-      <div class="brand"><div class="brand-mark">G</div><div class="brand-name">CDT <span>v0.1.0</span></div></div>
-      <h1>Configuração necessária.</h1>
-      <p>O layout está pronto, mas falta conectar esta página ao projeto Firebase usado pelo GaexID.</p>
-      <div class="notice">No código, encontre <b>FIREBASE_CONFIG</b> e preencha os dados do app Web do seu projeto Firebase. Não é necessário configurar Firebase Storage.</div>
-      <p class="fine-print">A configuração web do Firebase identifica o projeto; a segurança dos dados será aplicada pelas Security Rules do Firestore.</p>
-    </div>
-  </main>
+  <main id="setupScreen" class="setup-screen hidden"><section class="auth-card"><div class="brand"><div class="brand-mark">G</div><div class="brand-name">CDT <span>v0.1.1</span></div></div><h1>Configuração necessária.</h1><p>O app Firebase não foi configurado corretamente. Confira o objeto FIREBASE_CONFIG no código.</p></section></main>
 
-  <main id="authScreen" class="auth-screen hidden">
-    <section class="auth-card">
-      <div class="brand"><div class="brand-mark">G</div><div class="brand-name">CENTRAL <span>· TESTERS</span></div></div>
-      <div class="eyebrow" style="margin-top:25px">Ambiente privado GAEX</div>
-      <h1>Entre na Central.</h1>
-      <p>Use a mesma conta GaexID cadastrada no projeto Firebase da GAEX. O UID será verificado antes de liberar o acesso.</p>
-      <form id="loginForm">
-        <div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="username" placeholder="seu@email.com" required /></div>
-        <div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required /></div>
-        <button class="button primary" id="loginBtn" type="submit">Entrar com GaexID</button>
-      </form>
-      <div class="auth-divider">OU</div>
-      <button id="googleLoginBtn" class="button" type="button">Continuar com Google</button>
-      <button id="forgotPasswordBtn" class="button ghost" type="button" style="width:100%;margin-top:8px">Esqueci minha senha</button>
-      <div id="authMessage" class="notice hidden" style="margin-top:15px"></div>
-      <div class="fine-print">A Central não cria contas. O acesso usa uma conta já existente no Firebase Authentication da GAEX.</div>
-    </section>
-  </main>
+  <main id="authScreen" class="auth-screen hidden"><section class="auth-card">
+    <div class="brand"><div class="brand-mark">G</div><div class="brand-name">CENTRAL <span>· TESTERS</span></div></div><div class="eyebrow" style="margin-top:25px">Ambiente privado GAEX</div><h1>Entre na Central.</h1><p>Use a mesma conta GaexID cadastrada no projeto Firebase da GAEX. O UID e o e-mail verificado serão conferidos antes do acesso.</p>
+    <form id="loginForm"><div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="username" placeholder="seu@email.com" required /></div><div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required /></div><button class="button primary block" id="loginBtn" type="submit">Entrar com GaexID</button></form>
+    <div class="auth-divider">OU</div><button id="googleLoginBtn" class="button block" type="button">Continuar com Google</button><button id="forgotPasswordBtn" class="button ghost block" type="button">Esqueci minha senha</button><div id="authMessage" class="notice hidden" style="margin-top:15px"></div><div class="fine-print">A Central não cria contas. O acesso usa uma conta já existente no Firebase Authentication da GAEX.</div>
+  </section></main>
 
-  <main id="deniedScreen" class="denied-screen hidden">
-    <div class="auth-card">
-      <div class="eyebrow">Central dos Testers · GAEX</div>
-      <h1>Acesso não autorizado.</h1>
-      <p>Esta conta GaexID ainda não está na lista de testadores autorizados. O acesso é liberado individualmente pelo administrador da GAEX.</p>
-      <div class="access-code" id="deniedUid">UID não disponível</div>
-      <button id="deniedSignOutBtn" class="button primary" type="button" style="width:100%;margin-top:16px">Sair da conta</button>
-    </div>
-  </main>
+  <main id="deniedScreen" class="denied-screen hidden"><section class="auth-card">
+    <div class="eyebrow">Central dos Testers · GAEX</div><h1 id="deniedTitle">Acesso não autorizado.</h1><p id="deniedText">Esta conta não possui autorização para acessar a Central.</p><div class="access-code" id="deniedUid">UID não disponível</div>
+    <div id="deniedMessage" class="notice error" style="margin-top:13px">Verifique os dados da conta.</div>
+    <button id="verificationBtn" class="button primary block hidden" type="button" style="margin-top:12px">Enviar e-mail de verificação</button><button id="deniedSignOutBtn" class="button block" type="button" style="margin-top:9px">Sair da conta</button>
+  </section></main>
 
   <div id="appScreen" class="hidden">
     <main id="testerView" class="container page hidden">
-      <section class="hero">
-        <div class="eyebrow">GAEX STUDIO · ÁREA DE TESTES</div>
-        <h1>Teste. Descubra.<br/>Ajude a construir.</h1>
-        <p>Bem-vindo à Central dos Testers. Aqui ficam os jogos e aplicativos da GAEX selecionados para testes, além do histórico de projetos encerrados.</p>
-        <div class="hero-bottom"><span class="tag">ACESSO AUTORIZADO</span><span class="tag">GAEX ECOSYSTEM</span></div>
-      </section>
-      <div class="stats">
-        <div class="stat"><strong id="testerActiveCount">0</strong><span>Projetos ativos</span></div>
-        <div class="stat"><strong id="testerArchiveCount">0</strong><span>No arquivo</span></div>
-        <div class="stat"><strong id="testerFeedbackCount">0</strong><span>Meus feedbacks</span></div>
-      </div>
-      <div class="section-head"><div><div class="eyebrow">Disponíveis agora</div><h2>Projetos</h2><p>Jogos e aplicativos cadastrados pela administração da GAEX.</p></div></div>
-      <div id="activeProjects" class="grid"></div>
-      <div class="section-head"><div><div class="eyebrow">Histórico</div><h2>Arquivo</h2><p>Projetos com testes encerrados continuam disponíveis para consulta.</p></div></div>
-      <div id="archivedProjects" class="grid"></div>
-      <div class="section-head"><div><div class="eyebrow">Sua atividade</div><h2>Meus feedbacks</h2><p>Mensagens que você enviou sobre os projetos.</p></div></div>
-      <div id="myFeedbacks"></div>
+      <section class="hero"><div class="eyebrow">GAEX STUDIO · ÁREA DE TESTES</div><h1>Teste. Descubra.<br/>Ajude a construir.</h1><p>Bem-vindo à Central dos Testers. Aqui ficam os jogos e aplicativos da GAEX selecionados para testes, além do histórico de projetos encerrados.</p><div class="hero-bottom"><span class="tag">ACESSO AUTORIZADO</span><span class="tag">GAEX ECOSYSTEM</span></div></section>
+      <div class="stats"><div class="stat"><strong id="testerActiveCount">0</strong><span>Projetos ativos</span></div><div class="stat"><strong id="testerArchiveCount">0</strong><span>No arquivo</span></div><div class="stat"><strong id="testerFeedbackCount">0</strong><span>Meus feedbacks</span></div></div>
+      <div class="section-head"><div><div class="eyebrow">Disponíveis agora</div><h2>Projetos</h2><p>Jogos e aplicativos cadastrados pela administração da GAEX.</p></div></div><div id="activeProjects" class="grid"></div>
+      <div class="section-head"><div><div class="eyebrow">Histórico</div><h2>Arquivo</h2><p>Projetos com testes encerrados continuam disponíveis para consulta.</p></div></div><div id="archivedProjects" class="grid"></div>
+      <div class="section-head"><div><div class="eyebrow">Sua atividade</div><h2>Meus feedbacks</h2><p>Mensagens que você enviou sobre os projetos.</p></div></div><div id="myFeedbacks"></div>
     </main>
 
     <main id="adminView" class="container page hidden">
-      <section class="hero">
-        <div class="eyebrow">GAEX STUDIO · CONTROLE INTERNO</div>
-        <h1>Painel de<br/>administração.</h1>
-        <p>Gerencie os testadores autorizados, cadastre os projetos da GAEX e acompanhe os feedbacks enviados pela comunidade de testes.</p>
-        <div class="hero-bottom"><span class="tag">ADMINISTRADOR PRINCIPAL</span><span class="tag">UID VERIFICADO</span></div>
-      </section>
+      <section class="hero"><div class="eyebrow">GAEX STUDIO · CONTROLE INTERNO</div><h1>Painel de<br/>administração.</h1><p>Gerencie os testadores autorizados, cadastre os projetos da GAEX e acompanhe os feedbacks enviados pela comunidade de testes.</p><div class="hero-bottom"><span class="tag">ADMINISTRADOR PRINCIPAL</span><span class="tag">UID VERIFICADO</span></div></section>
+      <div id="adminDataError" class="notice error hidden" style="margin-top:15px"></div>
       <div class="admin-layout">
-        <nav class="sidebar" aria-label="Menu administrativo">
-          <div class="sidebar-title">ADMINISTRAÇÃO</div>
-          <button class="nav-btn active" data-admin-tab="overview"><span class="nav-icon">▦</span>Visão geral</button>
-          <button class="nav-btn" data-admin-tab="projects"><span class="nav-icon">◇</span>Projetos</button>
-          <button class="nav-btn" data-admin-tab="testers"><span class="nav-icon">◎</span>Testadores</button>
-          <button class="nav-btn" data-admin-tab="feedbacks"><span class="nav-icon">✉</span>Feedbacks</button>
-        </nav>
+        <nav class="sidebar" aria-label="Menu administrativo"><div class="sidebar-title">ADMINISTRAÇÃO</div><button class="nav-btn active" data-admin-tab="overview"><span class="nav-icon">▦</span>Visão geral</button><button class="nav-btn" data-admin-tab="projects"><span class="nav-icon">◇</span>Projetos</button><button class="nav-btn" data-admin-tab="testers"><span class="nav-icon">◎</span>Testadores</button><button class="nav-btn" data-admin-tab="feedbacks"><span class="nav-icon">✉</span>Feedbacks</button></nav>
         <section class="admin-main">
-          <div id="adminTabOverview">
-            <div class="admin-title"><div><div class="eyebrow">Resumo</div><h2>Visão geral</h2></div><span class="tag">CDT v0.1.0</span></div>
-            <div class="stats" style="margin-top:0">
-              <div class="stat"><strong id="adminProjectCount">0</strong><span>Projetos cadastrados</span></div>
-              <div class="stat"><strong id="adminTesterCount">0</strong><span>Testadores ativos</span></div>
-              <div class="stat"><strong id="adminFeedbackCount">0</strong><span>Feedbacks recebidos</span></div>
-            </div>
-            <div class="panel" style="margin-top:14px"><h3>Bem-vindo ao painel.</h3><p>Esta conta é a única autorizada a administrar a Central. Use o menu para cadastrar projetos, controlar a lista de UIDs e revisar feedbacks.</p><div class="notice">A administração é validada pelo UID no cliente e, principalmente, pelas regras do Firestore. Não altere o UID administrativo no HTML sem atualizar também as regras.</div></div>
+          <div id="adminTabOverview"><div class="admin-title"><div><div class="eyebrow">Resumo</div><h2>Visão geral</h2></div><span class="tag">CDT v0.1.1</span></div><div class="stats" style="margin-top:0"><div class="stat"><strong id="adminProjectCount">0</strong><span>Projetos cadastrados</span></div><div class="stat"><strong id="adminTesterCount">0</strong><span>Testadores ativos</span></div><div class="stat"><strong id="adminFeedbackCount">0</strong><span>Feedbacks recebidos</span></div></div><div class="panel" style="margin-top:14px"><h3>Bem-vindo ao painel.</h3><p>Esta conta é a única autorizada a administrar a Central. Use o menu para cadastrar projetos, controlar a lista de UIDs e revisar feedbacks.</p><div class="notice">A administração é validada pelo UID no cliente e pelas Security Rules do Firestore. O e-mail também precisa estar verificado e a conta não pode estar suspensa ou banida.</div></div></div>
+          <div id="adminTabProjects" class="hidden"><div class="admin-title"><div><div class="eyebrow">Catálogo GAEX</div><h2>Projetos</h2></div><button id="newProjectBtn" class="button primary" type="button">+ Novo projeto</button></div>
+            <div id="projectFormPanel" class="panel hidden" style="margin-bottom:16px"><div class="admin-title"><div><h3 id="projectFormTitle">Cadastrar projeto</h3><p style="margin:5px 0 0">Preencha os dados que aparecerão para os testadores.</p></div><button id="cancelProjectBtn" class="icon-button" type="button" aria-label="Fechar">×</button></div>
+              <form id="projectForm"><div class="form-grid">
+                <div class="field"><label for="projectName">Nome do projeto *</label><input id="projectName" maxlength="80" required placeholder="Ex.: AimBite" /></div>
+                <div class="field"><label for="projectType">Tipo *</label><select id="projectType"><option value="game">Jogo</option><option value="app">Aplicativo</option></select></div>
+                <div class="field"><label for="projectVersion">Versão</label><input id="projectVersion" maxlength="40" placeholder="Ex.: v0.1.0.Alfa" /></div>
+                <div class="field"><label for="projectPlatforms">Plataformas</label><input id="projectPlatforms" maxlength="160" placeholder="Android, Windows (até 8)" /></div>
+                <div class="field"><label for="projectStatus">Status *</label><select id="projectStatus"><option value="testing">Em teste</option><option value="paused">Pausado</option><option value="released">Lançado</option><option value="archived">Arquivado</option></select></div>
+                <div class="field"><label for="projectDownload">Link de download</label><input id="projectDownload" type="url" placeholder="https://..." /></div>
+                <div class="field full"><label for="projectCover">URL da capa (opcional)</label><input id="projectCover" type="url" placeholder="https://.../capa.png" /></div>
+                <div class="field full"><label for="projectDescription">Descrição *</label><textarea id="projectDescription" maxlength="3000" required placeholder="Conte aos testadores sobre o projeto..."></textarea></div>
+                <div class="field full"><label for="projectInstructions">Instruções do teste</label><textarea id="projectInstructions" maxlength="6000" placeholder="O que deve ser testado? Como enviar feedback?"></textarea></div>
+              </div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="button primary" id="saveProjectBtn" type="submit">Salvar projeto</button><button class="button ghost" id="clearProjectBtn" type="button">Limpar formulário</button></div><div id="projectFormMessage" class="notice hidden" style="margin-top:12px"></div></form>
+            </div><div id="adminProjectList" class="grid"></div>
           </div>
-
-          <div id="adminTabProjects" class="hidden">
-            <div class="admin-title"><div><div class="eyebrow">Catálogo GAEX</div><h2>Projetos</h2></div><button id="newProjectBtn" class="button primary" type="button">+ Novo projeto</button></div>
-            <div id="projectFormPanel" class="panel hidden" style="margin-bottom:16px">
-              <div class="admin-title"><div><h3 id="projectFormTitle">Cadastrar projeto</h3><p style="margin:5px 0 0">Preencha os dados que aparecerão para os testadores.</p></div><button id="cancelProjectBtn" class="icon-button" type="button" aria-label="Fechar">×</button></div>
-              <form id="projectForm">
-                <div class="form-grid">
-                  <div class="field"><label for="projectName">Nome do projeto *</label><input id="projectName" maxlength="70" required placeholder="Ex.: AimBite" /></div>
-                  <div class="field"><label for="projectType">Tipo *</label><select id="projectType"><option value="Jogo">Jogo</option><option value="Aplicativo">Aplicativo</option><option value="Outro">Outro</option></select></div>
-                  <div class="field"><label for="projectVersion">Versão</label><input id="projectVersion" maxlength="30" placeholder="Ex.: v0.1.0.Alfa" /></div>
-                  <div class="field"><label for="projectPlatforms">Plataformas</label><input id="projectPlatforms" maxlength="100" placeholder="Android, Windows" /></div>
-                  <div class="field"><label for="projectStatus">Status *</label><select id="projectStatus"><option value="testing">Em teste</option><option value="development">Em desenvolvimento</option><option value="closed">Encerrado</option></select></div>
-                  <div class="field"><label for="projectDownload">Link de download</label><input id="projectDownload" type="url" placeholder="https://..." /></div>
-                  <div class="field full"><label for="projectCover">URL da capa (opcional)</label><input id="projectCover" type="url" placeholder="https://.../capa.png" /></div>
-                  <div class="field full"><label for="projectDescription">Descrição *</label><textarea id="projectDescription" maxlength="1600" required placeholder="Conte aos testadores sobre o projeto..."></textarea></div>
-                  <div class="field full"><label for="projectInstructions">Instruções do teste</label><textarea id="projectInstructions" maxlength="2500" placeholder="O que deve ser testado? Como enviar feedback?"></textarea></div>
-                </div>
-                <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="button primary" id="saveProjectBtn" type="submit">Salvar projeto</button><button class="button ghost" id="clearProjectBtn" type="button">Limpar formulário</button></div>
-                <div id="projectFormMessage" class="notice hidden" style="margin-top:12px"></div>
-              </form>
-            </div>
-            <div id="adminProjectList" class="grid"></div>
-          </div>
-
-          <div id="adminTabTesters" class="hidden">
-            <div class="admin-title"><div><div class="eyebrow">Controle de acesso</div><h2>Testadores</h2></div></div>
-            <div class="panel" style="margin-bottom:15px"><h3>Autorizar novo testador</h3><p>Informe o UID exato da conta GaexID. O acesso é liberado depois que o documento é salvo.</p><form id="testerForm"><div class="field"><label for="testerUid">UID do GaexID</label><input id="testerUid" required maxlength="128" placeholder="Cole o UID aqui" /></div><button class="button primary" id="addTesterBtn" type="submit">Autorizar UID</button><div id="testerFormMessage" class="notice hidden" style="margin-top:12px"></div></form></div>
-            <div class="section-head" style="margin-top:25px"><div><h2 style="font-size:17px">Lista de acesso</h2><p>Você pode desativar ou remover uma autorização.</p></div></div>
-            <div id="testerList"></div>
-          </div>
-
-          <div id="adminTabFeedbacks" class="hidden">
-            <div class="admin-title"><div><div class="eyebrow">Retorno dos participantes</div><h2>Feedbacks</h2></div></div>
-            <div id="adminFeedbackList"></div>
-          </div>
+          <div id="adminTabTesters" class="hidden"><div class="admin-title"><div><div class="eyebrow">Controle de acesso</div><h2>Testadores</h2></div></div><div class="panel" style="margin-bottom:15px"><h3>Autorizar novo testador</h3><p>Informe o UID exato da conta GaexID. O acesso é liberado depois que o documento é salvo.</p><form id="testerForm"><div class="field"><label for="testerUid">UID do GaexID</label><input id="testerUid" required maxlength="128" placeholder="Cole o UID aqui" /></div><button class="button primary" id="addTesterBtn" type="submit">Autorizar UID</button><div id="testerFormMessage" class="notice hidden" style="margin-top:12px"></div></form></div><div class="section-head" style="margin-top:25px"><div><h2 style="font-size:17px">Lista de acesso</h2><p>Você pode desativar ou remover uma autorização.</p></div></div><div id="testerList"></div></div>
+          <div id="adminTabFeedbacks" class="hidden"><div class="admin-title"><div><div class="eyebrow">Retorno dos participantes</div><h2>Feedbacks</h2></div></div><div id="adminFeedbackList"></div></div>
         </section>
       </div>
     </main>
   </div>
 
-  <footer>GAEX STUDIO · CONECTANDO PESSOAS, COM A TECNOLOGIA. · CDT v0.1.0</footer>
-
-  <div id="modalRoot" class="hidden"></div>
-  <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+  <footer>GAEX STUDIO · CONECTANDO PESSOAS, COM A TECNOLOGIA. · CDT v0.1.1</footer>
+  <div id="modalRoot" class="hidden"></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
     import {
       getAuth, onAuthStateChanged, signInWithEmailAndPassword, GoogleAuthProvider,
-      signInWithPopup, sendPasswordResetEmail, signOut
+      signInWithPopup, sendPasswordResetEmail, sendEmailVerification, signOut
     } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
     import {
       getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc,
-      updateDoc, deleteDoc, serverTimestamp, query, orderBy, where
+      updateDoc, deleteDoc, serverTimestamp, query, where
     } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
-    // Use a configuração WEB do MESMO projeto Firebase do GaexID.
-    // Não cole chaves privadas ou credenciais de conta de serviço aqui.
+    // Mesma configuração WEB do projeto Firebase usado pelo GaexID.
+    // apiKey/appId são identificadores públicos do app; nunca coloque credenciais privadas aqui.
     const FIREBASE_CONFIG = {
       apiKey: 'AIzaSyDfpHMRMRdRwDvY-oqtdVxJD5p_oCdmFnA',
       authDomain: 'gaexid.firebaseapp.com',
       projectId: 'gaexid',
       appId: '1:595011268286:web:efb4e33b6afff5c8e9f8ef'
     };
-
     const ADMIN_UID = 'UQk3ZQOef4VAw552JC6EACGPqmB2ira';
-    const isConfigured = Object.values(FIREBASE_CONFIG).every(value =>
-      typeof value === 'string' && value.trim() && !value.startsWith('PREENCHER_')
-    );
-
+    const isConfigured = Object.values(FIREBASE_CONFIG).every(value => typeof value === 'string' && value.trim());
     const $ = id => document.getElementById(id);
-    const state = {
-      app: null, auth: null, db: null, user: null, isAdmin: false,
-      projects: [], testers: [], feedbacks: [], editingProjectId: null,
-      currentAdminTab: 'overview'
-    };
+    const state = { app:null, auth:null, db:null, user:null, isAdmin:false, emailVerified:false, projects:[], testers:[], feedbacks:[], editingProjectId:null, currentAdminTab:'overview' };
 
-    function showOnly(id) {
-      ['setupScreen','authScreen','deniedScreen','appScreen'].forEach(key => $(key).classList.toggle('hidden', key !== id));
-    }
-    function setNotice(element, message, type = '') {
-      element.textContent = message;
-      element.className = `notice${type ? ' ' + type : ''}`;
-      element.classList.remove('hidden');
-    }
-    function hideNotice(element) { element.classList.add('hidden'); element.textContent = ''; }
-    function escapeHTML(value = '') {
-      return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-    }
-    function safeURL(value = '') {
-      try { const url = new URL(String(value)); return ['https:','http:'].includes(url.protocol) ? url.href : ''; }
-      catch { return ''; }
-    }
-    function formatDate(value) {
-      if (!value) return 'Agora';
-      const date = value.toDate ? value.toDate() : new Date(value);
-      if (Number.isNaN(date.getTime())) return '—';
-      return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(date);
-    }
-    function statusLabel(status) {
-      return status === 'testing' ? 'Em teste' : status === 'development' ? 'Em desenvolvimento' : 'Encerrado';
-    }
-    function statusClass(status) { return status === 'testing' ? 'testing' : status === 'development' ? 'development' : 'closed'; }
-    function showToast(message, kind = '') {
-      const toast = $('toast'); toast.textContent = message;
-      toast.style.cssText = `position:fixed;right:18px;bottom:18px;z-index:90;max-width:min(420px,calc(100% - 36px));padding:13px 16px;border-radius:11px;border:1px solid ${kind === 'error' ? '#633b3b' : '#444'};background:${kind === 'error' ? '#211313' : '#1a1a1a'};color:#fff;font-size:11px;line-height:1.6;box-shadow:0 12px 40px #0009`;
-      toast.classList.remove('hidden'); window.clearTimeout(showToast.timer); showToast.timer = window.setTimeout(() => toast.classList.add('hidden'), 4200);
-    }
-    function friendlyError(error) {
-      const code = error?.code || '';
-      const messages = {
-        'auth/invalid-credential':'E-mail ou senha incorretos.',
-        'auth/user-not-found':'Conta não encontrada.',
-        'auth/wrong-password':'Senha incorreta.',
-        'auth/too-many-requests':'Muitas tentativas. Tente novamente mais tarde.',
-        'auth/popup-closed-by-user':'A janela de login foi fechada.',
-        'auth/unauthorized-domain':'Este domínio ainda não está autorizado no Firebase Authentication.',
-        'permission-denied':'O Firestore bloqueou a operação. Confira se as Security Rules da CDT foram publicadas.',
-        'unavailable':'Firebase indisponível no momento. Verifique sua conexão.'
-      };
-      return messages[code] || error?.message || 'Ocorreu um erro inesperado.';
-    }
-    function authUserLabel(user) { return user?.displayName || user?.email || 'Conta GaexID'; }
+    function showOnly(id){['setupScreen','authScreen','deniedScreen','appScreen'].forEach(key=>$(key).classList.toggle('hidden',key!==id));}
+    function setNotice(element,message,type=''){element.textContent=message;element.className=`notice${type?' '+type:''}`;element.classList.remove('hidden');}
+    function hideNotice(element){element.classList.add('hidden');element.textContent='';}
+    function escapeHTML(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+    function safeURL(value=''){try{const url=new URL(String(value));return url.protocol==='https:'?url.href:'';}catch{return '';}}
+    function formatDate(value){if(!value)return 'Agora';const date=value.toDate?value.toDate():new Date(value);if(Number.isNaN(date.getTime()))return '—';return new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'}).format(date);}
+    function statusLabel(status){return ({testing:'Em teste',paused:'Pausado',released:'Lançado',archived:'Arquivado'})[status]||'Status desconhecido';}
+    function statusClass(status){return ({testing:'testing',paused:'paused',released:'released',archived:'archived'})[status]||'archived';}
+    function categoryLabel(category){return ({bug:'Bug',suggestion:'Sugestão',question:'Dúvida',other:'Outro'})[category]||'Outro';}
+    function showToast(message,kind=''){const toast=$('toast');toast.textContent=message;toast.className=`toast${kind==='error'?' error':''}`;toast.classList.remove('hidden');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.add('hidden'),4500);}
+    function friendlyError(error){const code=error?.code||'';const messages={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/user-not-found':'Conta não encontrada.','auth/wrong-password':'Senha incorreta.','auth/too-many-requests':'Muitas tentativas. Tente novamente mais tarde.','auth/popup-closed-by-user':'A janela de login foi fechada.','auth/unauthorized-domain':'Este domínio ainda não está autorizado no Firebase Authentication.','permission-denied':'O Firestore recusou a operação (permission-denied). Confira as regras publicadas, o e-mail verificado e o estado de moderação da conta.','unavailable':'Firebase indisponível no momento. Verifique sua conexão.'};return messages[code]||error?.message||'Ocorreu um erro inesperado.';}
+    function authUserLabel(user){return user?.displayName||user?.email||'Conta GaexID';}
 
-    async function init() {
-      if (!isConfigured) { showOnly('setupScreen'); return; }
-      try {
-        state.app = initializeApp(FIREBASE_CONFIG);
-        state.auth = getAuth(state.app);
-        state.db = getFirestore(state.app);
-        $('loginForm').addEventListener('submit', loginWithPassword);
-        $('googleLoginBtn').addEventListener('click', loginWithGoogle);
-        $('forgotPasswordBtn').addEventListener('click', resetPassword);
-        $('signOutBtn').addEventListener('click', logout);
-        $('deniedSignOutBtn').addEventListener('click', logout);
-        onAuthStateChanged(state.auth, async user => {
-          state.user = user;
-          if (!user) {
-            state.isAdmin = false;
-            $('topUser').classList.add('hidden'); $('signOutBtn').classList.add('hidden');
-            showOnly('authScreen'); return;
-          }
-          $('topUser').classList.remove('hidden'); $('signOutBtn').classList.remove('hidden');
-          $('topEmail').textContent = authUserLabel(user);
-          $('topAvatar').textContent = (authUserLabel(user).trim()[0] || 'G').toUpperCase();
+    async function init(){
+      if(!isConfigured){showOnly('setupScreen');return;}
+      try{
+        state.app=initializeApp(FIREBASE_CONFIG);state.auth=getAuth(state.app);state.db=getFirestore(state.app);
+        $('loginForm').addEventListener('submit',loginWithPassword);$('googleLoginBtn').addEventListener('click',loginWithGoogle);$('forgotPasswordBtn').addEventListener('click',resetPassword);
+        $('signOutBtn').addEventListener('click',logout);$('deniedSignOutBtn').addEventListener('click',logout);$('verificationBtn').addEventListener('click',resendVerification);
+        showOnly('authScreen');
+        onAuthStateChanged(state.auth,async user=>{
+          state.user=user;
+          if(!user){state.isAdmin=false;state.emailVerified=false;$('topUser').classList.add('hidden');$('signOutBtn').classList.add('hidden');showOnly('authScreen');return;}
+          $('topUser').classList.remove('hidden');$('signOutBtn').classList.remove('hidden');$('topEmail').textContent=authUserLabel(user);$('topAvatar').textContent=(authUserLabel(user).trim()[0]||'G').toUpperCase();
           await resolveAccess(user);
         });
-      } catch (error) {
-        showOnly('setupScreen'); console.error(error);
-      }
+      }catch(error){console.error(error);showOnly('setupScreen');}
     }
 
-    async function loginWithPassword(event) {
-      event.preventDefault(); hideNotice($('authMessage'));
-      const button = $('loginBtn'); button.disabled = true; button.textContent = 'Entrando...';
-      try { await signInWithEmailAndPassword(state.auth, $('loginEmail').value.trim(), $('loginPassword').value); }
-      catch (error) { setNotice($('authMessage'), friendlyError(error), 'error'); }
-      finally { button.disabled = false; button.textContent = 'Entrar com GaexID'; }
-    }
-    async function loginWithGoogle() {
-      hideNotice($('authMessage'));
-      try { await signInWithPopup(state.auth, new GoogleAuthProvider()); }
-      catch (error) { setNotice($('authMessage'), friendlyError(error), 'error'); }
-    }
-    async function resetPassword() {
-      const email = $('loginEmail').value.trim();
-      if (!email) { setNotice($('authMessage'), 'Digite seu e-mail no campo acima para receber o link de redefinição.', 'error'); return; }
-      try { await sendPasswordResetEmail(state.auth, email); setNotice($('authMessage'), 'Enviamos as instruções de redefinição para o e-mail informado.', 'success'); }
-      catch (error) { setNotice($('authMessage'), friendlyError(error), 'error'); }
-    }
-    async function logout() { try { await signOut(state.auth); } catch (error) { showToast(friendlyError(error), 'error'); } }
+    async function loginWithPassword(event){event.preventDefault();hideNotice($('authMessage'));const button=$('loginBtn');button.disabled=true;button.textContent='Entrando...';try{await signInWithEmailAndPassword(state.auth,$('loginEmail').value.trim(),$('loginPassword').value);}catch(error){setNotice($('authMessage'),friendlyError(error),'error');}finally{button.disabled=false;button.textContent='Entrar com GaexID';}}
+    async function loginWithGoogle(){hideNotice($('authMessage'));try{await signInWithPopup(state.auth,new GoogleAuthProvider());}catch(error){setNotice($('authMessage'),friendlyError(error),'error');}}
+    async function resetPassword(){const email=$('loginEmail').value.trim();if(!email){setNotice($('authMessage'),'Digite seu e-mail no campo acima para receber o link de redefinição.','error');return;}try{await sendPasswordResetEmail(state.auth,email);setNotice($('authMessage'),'Enviamos as instruções de redefinição para o e-mail informado.','success');}catch(error){setNotice($('authMessage'),friendlyError(error),'error');}}
+    async function resendVerification(){const user=state.auth.currentUser;if(!user)return;try{await sendEmailVerification(user);setNotice($('deniedMessage'),'E-mail de verificação enviado. Abra a mensagem recebida e confirme seu endereço. Depois, saia e entre novamente na Central.','success');}catch(error){setNotice($('deniedMessage'),friendlyError(error),'error');}}
+    async function logout(){try{await signOut(state.auth);}catch(error){showToast(friendlyError(error),'error');}}
 
-    async function resolveAccess(user) {
-      state.isAdmin = user.uid === ADMIN_UID;
-      if (!state.isAdmin) {
-        try {
-          const testerDoc = await getDoc(doc(state.db, 'authorizedTesters', user.uid));
-          if (!testerDoc.exists() || testerDoc.data().active !== true) {
-            $('deniedUid').textContent = user.uid; showOnly('deniedScreen'); return;
-          }
-        } catch (error) {
-          console.error(error); showOnly('deniedScreen');
-          $('deniedUid').textContent = 'Não foi possível validar o acesso. Confira as regras do Firestore.'; return;
+    function showDenied(title,message,user,showVerify=false){$('deniedTitle').textContent=title;$('deniedText').textContent=message;$('deniedUid').textContent=`UID desta sessão: ${user?.uid||'indisponível'}\nUID administrativo esperado: ${ADMIN_UID}`;$('verificationBtn').classList.toggle('hidden',!showVerify);setNotice($('deniedMessage'),showVerify?'O Firestore exige e-mail verificado. Após verificar, saia e entre novamente.':'A validação foi interrompida. Veja o diagnóstico acima e confira se está usando a conta correta.','error');showOnly('deniedScreen');}
+
+    async function resolveAccess(user){
+      try{
+        // Atualiza o perfil e o ID token para evitar usar a claim antiga de e-mail não verificado.
+        await user.reload();const freshUser=state.auth.currentUser||user;await freshUser.getIdToken(true);const tokenResult=await freshUser.getIdTokenResult();
+        state.user=freshUser;state.isAdmin=freshUser.uid===ADMIN_UID;state.emailVerified=tokenResult.claims.email_verified===true;
+        if(!state.emailVerified){showDenied('E-mail não verificado.',state.isAdmin?'Esta é a conta administrativa correta, mas o Firebase ainda não reconhece o e-mail como verificado.':'Sua conta precisa ter o e-mail verificado antes de acessar a Central.',freshUser,true);return;}
+        if(!state.isAdmin){
+          try{const testerDoc=await getDoc(doc(state.db,'authorizedTesters',freshUser.uid));if(!testerDoc.exists()||testerDoc.data().active!==true){showDenied('Acesso não autorizado.','Esta conta GaexID não está na lista de testadores ativos. O administrador precisa autorizar este UID.',freshUser,false);return;}}
+          catch(error){console.error('Falha ao consultar authorizedTesters:',error);showDenied('Falha ao validar autorização.','O Firebase recusou a consulta do documento de autorização. Isso normalmente indica regras desatualizadas, e-mail não verificado no token ou conta suspensa/banida.',freshUser,false);return;}
         }
-      }
-      showOnly('appScreen');
-      $('adminView').classList.toggle('hidden', !state.isAdmin);
-      $('testerView').classList.toggle('hidden', state.isAdmin);
-      await refreshData();
-      if (state.isAdmin) renderAdminTab();
+        showOnly('appScreen');$('adminView').classList.toggle('hidden',!state.isAdmin);$('testerView').classList.toggle('hidden',state.isAdmin);await refreshData();if(state.isAdmin)renderAdminTab();
+      }catch(error){console.error('Falha na validação da sessão:',error);showDenied('Não foi possível validar a conta.',`${friendlyError(error)} Projeto Firebase configurado: ${FIREBASE_CONFIG.projectId}.`,user,false);}
     }
 
-    async function fetchCollection(name, sortField = 'updatedAt') {
-      const ref = collection(state.db, name);
-      try {
-        const snapshot = await getDocs(query(ref, orderBy(sortField, 'desc')));
-        return snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
-      } catch (error) {
-        // Fallback sem orderBy para documentos antigos ou coleção ainda vazia.
-        if (error.code === 'permission-denied') throw error;
-        const snapshot = await getDocs(ref);
-        return snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+    async function readCollection(name){const snapshot=await getDocs(collection(state.db,name));return snapshot.docs.map(item=>({id:item.id,...item.data()}));}
+    async function refreshData(){
+      const errors=[];
+      try{state.projects=await readCollection('projects');state.projects.sort((a,b)=>(b.updatedAt?.seconds||0)-(a.updatedAt?.seconds||0));}catch(error){errors.push(`Projetos: ${friendlyError(error)}`);console.error(error);}
+      if(state.isAdmin){
+        try{state.feedbacks=await readCollection('feedbacks');state.feedbacks.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));}catch(error){errors.push(`Feedbacks: ${friendlyError(error)}`);console.error(error);}
+        try{state.testers=await readCollection('authorizedTesters');state.testers.sort((a,b)=>(b.addedAt?.seconds||0)-(a.addedAt?.seconds||0));}catch(error){errors.push(`Lista de testadores: ${friendlyError(error)}`);console.error(error);}
+      }else{
+        try{const snapshot=await getDocs(query(collection(state.db,'feedbacks'),where('uid','==',state.user.uid)));state.feedbacks=snapshot.docs.map(item=>({id:item.id,...item.data()}));}catch(error){errors.push(`Seus feedbacks: ${friendlyError(error)}`);console.error(error);}
       }
-    }
-    async function refreshData() {
-      try {
-        const feedbackPromise = state.isAdmin
-          ? fetchCollection('feedbacks', 'createdAt')
-          : getDocs(query(collection(state.db, 'feedbacks'), where('uid', '==', state.user.uid))).then(snapshot => snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
-        const [projects, feedbacks] = await Promise.all([
-          fetchCollection('projects', 'updatedAt'),
-          feedbackPromise
-        ]);
-        state.projects = projects.sort((a,b) => (b.updatedAt?.seconds || 0) - (a.updatedAt?.seconds || 0));
-        state.feedbacks = feedbacks;
-        if (state.isAdmin) {
-          state.testers = await fetchCollection('authorizedTesters', 'addedAt');
-          renderAdminTab();
-        } else {
-          renderTesterView();
-        }
-      } catch (error) {
-        console.error(error); showToast(`Não foi possível carregar os dados: ${friendlyError(error)}`, 'error');
-      }
+      const errorBox=$('adminDataError');if(state.isAdmin&&errors.length){setNotice(errorBox,`${errors.join(' | ')} Diagnóstico: UID ${state.user.uid}; e-mail verificado ${state.emailVerified?'sim':'não'}; projeto ${FIREBASE_CONFIG.projectId}. Confirme se publicou as regras atualizadas da CDT no mesmo projeto Firebase.`,'error');}else hideNotice(errorBox);
+      if(state.isAdmin)renderAdminTab();else renderTesterView();
     }
 
-    function projectCard(project, admin = false) {
-      const cover = safeURL(project.coverUrl);
-      const status = project.status || 'development';
-      const safeName = escapeHTML(project.name || 'Projeto sem nome');
-      const description = escapeHTML(project.description || 'Sem descrição cadastrada.');
-      return `<article class="project-card">
-        <div class="project-cover">${cover ? `<img src="${escapeHTML(cover)}" alt="Capa de ${safeName}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : `<div class="cover-placeholder">${escapeHTML((project.name || 'GAEX').slice(0,2).toUpperCase())}</div>`}</div>
-        <div class="project-body">
-          <div class="project-meta"><span class="tag">${escapeHTML(project.type || 'Projeto')}</span><span class="tag ${statusClass(status)}">${statusLabel(status)}</span></div>
-          <h3>${safeName}</h3><p>${description}</p>
-          <div class="project-footer"><span class="muted tiny">${escapeHTML(project.version || 'Versão não informada')}</span><div class="row-actions"><button class="button small" data-project-details="${escapeHTML(project.id)}">Detalhes</button>${admin ? `<button class="button small" data-project-edit="${escapeHTML(project.id)}">Editar</button><button class="button small danger" data-project-delete="${escapeHTML(project.id)}">Excluir</button>` : ''}</div></div>
-        </div>
-      </article>`;
+    function projectCard(project,admin=false){
+      const cover=safeURL(project.coverUrl);const status=project.status||'testing';const name=escapeHTML(project.name||'Projeto sem nome');const description=escapeHTML(project.description||'Sem descrição cadastrada.');
+      return `<article class="project-card"><div class="project-cover">${cover?`<img src="${escapeHTML(cover)}" alt="Capa de ${name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:`<div class="cover-placeholder">${escapeHTML((project.name||'GAEX').slice(0,2).toUpperCase())}</div>`}</div><div class="project-body"><div class="project-meta"><span class="tag">${project.type==='app'?'Aplicativo':'Jogo'}</span><span class="tag ${statusClass(status)}">${statusLabel(status)}</span></div><h3>${name}</h3><p>${description}</p><div class="project-footer"><span class="muted tiny">${escapeHTML(project.version||'Versão não informada')}</span><div class="row-actions"><button class="button small" data-project-details="${escapeHTML(project.id)}">Detalhes</button>${admin?`<button class="button small" data-project-edit="${escapeHTML(project.id)}">Editar</button><button class="button small danger" data-project-delete="${escapeHTML(project.id)}">Excluir</button>`:''}</div></div></div></article>`;
     }
-    function renderTesterView() {
-      const active = state.projects.filter(project => project.status !== 'closed');
-      const archived = state.projects.filter(project => project.status === 'closed');
-      $('testerActiveCount').textContent = active.length;
-      $('testerArchiveCount').textContent = archived.length;
-      const mine = state.feedbacks.filter(item => item.uid === state.user.uid);
-      $('testerFeedbackCount').textContent = mine.length;
-      $('activeProjects').innerHTML = active.length ? active.map(project => projectCard(project)).join('') : '<div class="empty" style="grid-column:1/-1"><strong>Nenhum projeto disponível ainda.</strong>Quando a GAEX cadastrar projetos, eles aparecerão aqui.</div>';
-      $('archivedProjects').innerHTML = archived.length ? archived.map(project => projectCard(project)).join('') : '<div class="empty" style="grid-column:1/-1"><strong>O arquivo está vazio.</strong>Projetos encerrados aparecerão aqui.</div>';
-      $('myFeedbacks').innerHTML = mine.length ? mine.map(feedbackCard).join('') : '<div class="empty"><strong>Você ainda não enviou feedbacks.</strong>Abra um projeto para enviar sua primeira observação.</div>';
-      bindProjectButtons();
-    }
-    function feedbackCard(item, admin = false) {
-      const project = state.projects.find(project => project.id === item.projectId);
-      const name = item.projectName || project?.name || 'Projeto removido';
-      return `<article class="feedback-item"><div class="feedback-head"><span><b style="color:#eee">${escapeHTML(name)}</b> · ${escapeHTML(item.type || 'Feedback')}</span><span>${formatDate(item.createdAt)}</span></div>${admin ? `<div class="tiny muted" style="margin-top:7px">UID: ${escapeHTML(item.uid || '—')}</div>` : ''}<p>${escapeHTML(item.message || '')}</p></article>`;
-    }
-    function openProjectDetails(projectId) {
-      const project = state.projects.find(item => item.id === projectId);
-      if (!project) return;
-      const cover = safeURL(project.coverUrl), download = safeURL(project.downloadUrl);
-      const root = $('modalRoot'); root.classList.remove('hidden');
-      root.innerHTML = `<div class="modal-backdrop" data-close-modal="true"><section class="modal" role="dialog" aria-modal="true" aria-label="Detalhes do projeto"><div class="modal-head"><h3>${escapeHTML(project.name || 'Projeto')}</h3><button class="icon-button" data-close-modal="true" aria-label="Fechar">×</button></div><div class="modal-content">
-        ${cover ? `<img class="detail-cover" src="${escapeHTML(cover)}" alt="Capa do projeto" referrerpolicy="no-referrer">` : ''}
-        <div class="project-meta"><span class="tag">${escapeHTML(project.type || 'Projeto')}</span><span class="tag ${statusClass(project.status)}">${statusLabel(project.status)}</span></div>
-        <h2 style="font-size:25px;letter-spacing:-.06em;margin:16px 0 8px">${escapeHTML(project.name || 'Projeto')}</h2>
-        <div class="tiny muted" style="margin-bottom:15px">${escapeHTML(project.version || 'Versão não informada')} · ${escapeHTML(project.platforms || 'Plataforma não informada')}</div>
-        <div class="detail-description">${escapeHTML(project.description || 'Sem descrição.')}</div>
-        ${project.instructions ? `<div class="panel" style="margin-top:17px"><div class="eyebrow">Instruções do teste</div><p class="detail-description" style="margin:10px 0 0">${escapeHTML(project.instructions)}</p></div>` : ''}
-        ${download ? `<a class="button primary" href="${escapeHTML(download)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;margin-top:17px">Abrir download</a>` : '<div class="notice" style="margin-top:17px">O link de download ainda não foi cadastrado.</div>'}
-        <div class="panel" style="margin-top:20px"><h3>Enviar feedback</h3><p>Conte à GAEX o que você observou neste projeto.</p><form id="feedbackForm"><div class="field"><label for="feedbackType">Categoria</label><select id="feedbackType"><option value="Bug">Bug</option><option value="Sugestão">Sugestão</option><option value="Desempenho">Desempenho</option><option value="Outro">Outro</option></select></div><div class="field"><label for="feedbackMessage">Mensagem</label><textarea id="feedbackMessage" required maxlength="3000" placeholder="Descreva sua observação..." minlength="5"></textarea></div><button class="button primary" type="submit">Enviar feedback</button><div id="feedbackFormMessage" class="notice hidden" style="margin-top:12px"></div></form></div>
-      </div></section></div>`;
-      root.querySelectorAll('[data-close-modal="true"]').forEach(element => element.addEventListener('click', event => { if (event.target === element || element.tagName === 'BUTTON') closeModal(); }));
-      $('feedbackForm').addEventListener('submit', event => submitFeedback(event, project));
-    }
-    function closeModal() { $('modalRoot').classList.add('hidden'); $('modalRoot').innerHTML = ''; }
-    async function submitFeedback(event, project) {
-      event.preventDefault();
-      const message = $('feedbackMessage').value.trim();
-      if (message.length < 5) { setNotice($('feedbackFormMessage'), 'Escreva pelo menos 5 caracteres.', 'error'); return; }
-      const button = event.submitter; button.disabled = true; button.textContent = 'Enviando...';
-      try {
-        await addDoc(collection(state.db, 'feedbacks'), {
-          uid: state.user.uid, projectId: project.id, projectName: project.name || 'Projeto',
-          type: $('feedbackType').value, message, createdAt: serverTimestamp()
-        });
-        closeModal(); showToast('Feedback enviado! Obrigado por ajudar a GAEX.'); await refreshData();
-      } catch (error) { setNotice($('feedbackFormMessage'), friendlyError(error), 'error'); }
-      finally { if (button.isConnected) { button.disabled = false; button.textContent = 'Enviar feedback'; } }
-    }
+    function renderTesterView(){const active=state.projects.filter(project=>project.status!=='archived');const archived=state.projects.filter(project=>project.status==='archived');$('testerActiveCount').textContent=active.length;$('testerArchiveCount').textContent=archived.length;const mine=state.feedbacks.filter(item=>item.uid===state.user.uid);$('testerFeedbackCount').textContent=mine.length;$('activeProjects').innerHTML=active.length?active.map(project=>projectCard(project)).join(''):'<div class="empty" style="grid-column:1/-1"><strong>Nenhum projeto disponível ainda.</strong>Quando a GAEX cadastrar projetos, eles aparecerão aqui.</div>';$('archivedProjects').innerHTML=archived.length?archived.map(project=>projectCard(project)).join(''):'<div class="empty" style="grid-column:1/-1"><strong>O arquivo está vazio.</strong>Projetos arquivados aparecerão aqui.</div>';$('myFeedbacks').innerHTML=mine.length?mine.map(feedbackCard).join(''):'<div class="empty"><strong>Você ainda não enviou feedbacks.</strong>Abra um projeto para enviar sua primeira observação.</div>';bindProjectButtons();}
+    function feedbackCard(item,admin=false){const project=state.projects.find(project=>project.id===item.projectId);const name=item.projectName||project?.name||'Projeto';return `<article class="feedback-item"><div class="feedback-head"><span><b style="color:#eee">${escapeHTML(name)}</b> · ${escapeHTML(categoryLabel(item.category))}</span><span>${formatDate(item.createdAt)}</span></div>${admin?`<div class="tiny muted" style="margin-top:7px">UID: ${escapeHTML(item.uid||'—')}</div>`:''}<p>${escapeHTML(item.message||'')}</p></article>`;}
 
-    function setAdminTab(tab) {
-      state.currentAdminTab = tab;
-      document.querySelectorAll('[data-admin-tab]').forEach(button => button.classList.toggle('active', button.dataset.adminTab === tab));
-      ['overview','projects','testers','feedbacks'].forEach(name => $(`adminTab${name[0].toUpperCase()}${name.slice(1)}`).classList.toggle('hidden', name !== tab));
-      renderAdminTab();
+    function openProjectDetails(projectId){const project=state.projects.find(item=>item.id===projectId);if(!project)return;const cover=safeURL(project.coverUrl),download=safeURL(project.downloadUrl);const platforms=Array.isArray(project.platforms)?project.platforms.join(', '):'';const root=$('modalRoot');root.classList.remove('hidden');root.innerHTML=`<div class="modal-backdrop" data-close-modal="true"><section class="modal" role="dialog" aria-modal="true" aria-label="Detalhes do projeto"><div class="modal-head"><h3>${escapeHTML(project.name||'Projeto')}</h3><button class="icon-button" data-close-modal="true" aria-label="Fechar">×</button></div><div class="modal-content">${cover?`<img class="detail-cover" src="${escapeHTML(cover)}" alt="Capa do projeto" referrerpolicy="no-referrer">`:''}<div class="project-meta"><span class="tag">${project.type==='app'?'Aplicativo':'Jogo'}</span><span class="tag ${statusClass(project.status)}">${statusLabel(project.status)}</span></div><h2 style="font-size:25px;letter-spacing:-.06em;margin:16px 0 8px">${escapeHTML(project.name||'Projeto')}</h2><div class="tiny muted" style="margin-bottom:15px">${escapeHTML(project.version||'Versão não informada')} · ${escapeHTML(platforms||'Plataforma não informada')}</div><div class="detail-description">${escapeHTML(project.description||'Sem descrição.')}</div>${project.instructions?`<div class="panel" style="margin-top:17px"><div class="eyebrow">Instruções do teste</div><p class="detail-description" style="margin:10px 0 0">${escapeHTML(project.instructions)}</p></div>`:''}${download?`<a class="button primary" href="${escapeHTML(download)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;margin-top:17px">Abrir download</a>`:'<div class="notice" style="margin-top:17px">O link de download ainda não foi cadastrado.</div>'}<div class="panel" style="margin-top:20px"><h3>Enviar feedback</h3><p>Conte à GAEX o que você observou neste projeto.</p><form id="feedbackForm"><div class="field"><label for="feedbackCategory">Categoria</label><select id="feedbackCategory"><option value="bug">Bug</option><option value="suggestion">Sugestão</option><option value="question">Dúvida</option><option value="other">Outro</option></select></div><div class="field"><label for="feedbackMessage">Mensagem</label><textarea id="feedbackMessage" required maxlength="5000" minlength="1" placeholder="Descreva sua observação..."></textarea></div><button class="button primary" type="submit">Enviar feedback</button><div id="feedbackFormMessage" class="notice hidden" style="margin-top:12px"></div></form></div></div></section></div>`;
+      root.querySelectorAll('[data-close-modal="true"]').forEach(element=>element.addEventListener('click',event=>{if(event.target===element||element.tagName==='BUTTON')closeModal();}));$('feedbackForm').addEventListener('submit',event=>submitFeedback(event,project));
     }
-    function renderAdminTab() {
-      if (!state.isAdmin) return;
-      $('adminProjectCount').textContent = state.projects.length;
-      $('adminTesterCount').textContent = state.testers.filter(item => item.active === true).length;
-      $('adminFeedbackCount').textContent = state.feedbacks.length;
-      if (state.currentAdminTab === 'projects') {
-        $('adminProjectList').innerHTML = state.projects.length ? state.projects.map(project => projectCard(project, true)).join('') : '<div class="empty" style="grid-column:1/-1"><strong>Nenhum projeto cadastrado.</strong>Use “Novo projeto” para adicionar o primeiro.</div>';
-        bindProjectButtons(true);
-      }
-      if (state.currentAdminTab === 'testers') renderTesterAdmin();
-      if (state.currentAdminTab === 'feedbacks') {
-        const items = [...state.feedbacks].sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-        $('adminFeedbackList').innerHTML = items.length ? items.map(item => feedbackCard(item, true)).join('') : '<div class="empty"><strong>Nenhum feedback recebido.</strong>Os envios dos testadores aparecerão aqui.</div>';
-      }
-    }
-    function bindProjectButtons(admin = false) {
-      document.querySelectorAll('[data-project-details]').forEach(button => button.addEventListener('click', () => openProjectDetails(button.dataset.projectDetails)));
-      if (admin) {
-        document.querySelectorAll('[data-project-edit]').forEach(button => button.addEventListener('click', () => editProject(button.dataset.projectEdit)));
-        document.querySelectorAll('[data-project-delete]').forEach(button => button.addEventListener('click', () => removeProject(button.dataset.projectDelete)));
-      }
-    }
-    function renderTesterAdmin() {
-      const testers = [...state.testers].sort((a,b) => (b.addedAt?.seconds || 0) - (a.addedAt?.seconds || 0));
-      if (!testers.length) { $('testerList').innerHTML = '<div class="empty"><strong>Nenhum testador adicional.</strong>Adicione um UID para liberar acesso.</div>'; return; }
-      $('testerList').innerHTML = `<div class="table-wrap"><table><thead><tr><th>UID</th><th>Status</th><th>Adicionado em</th><th>Ações</th></tr></thead><tbody>${testers.map(item => `<tr><td style="font-family:ui-monospace,monospace;max-width:220px;overflow-wrap:anywhere">${escapeHTML(item.uid || item.id)}</td><td><span class="tag ${item.active ? 'testing' : 'closed'}">${item.active ? 'Ativo' : 'Desativado'}</span></td><td>${formatDate(item.addedAt)}</td><td><div class="row-actions"><button class="button small" data-toggle-tester="${escapeHTML(item.id)}" data-active="${item.active === true}">${item.active ? 'Desativar' : 'Ativar'}</button><button class="button small danger" data-remove-tester="${escapeHTML(item.id)}">Remover</button></div></td></tr>`).join('')}</tbody></table></div>`;
-      document.querySelectorAll('[data-toggle-tester]').forEach(button => button.addEventListener('click', () => toggleTester(button.dataset.toggleTester, button.dataset.active !== 'true')));
-      document.querySelectorAll('[data-remove-tester]').forEach(button => button.addEventListener('click', () => removeTester(button.dataset.removeTester)));
-    }
+    function closeModal(){$('modalRoot').classList.add('hidden');$('modalRoot').innerHTML='';}
+    async function submitFeedback(event,project){event.preventDefault();const message=$('feedbackMessage').value.trim();if(!message){setNotice($('feedbackFormMessage'),'Escreva sua observação antes de enviar.','error');return;}const button=event.submitter;button.disabled=true;button.textContent='Enviando...';try{await addDoc(collection(state.db,'feedbacks'),{uid:state.user.uid,projectId:project.id,category:$('feedbackCategory').value,message,createdAt:serverTimestamp()});closeModal();showToast('Feedback enviado! Obrigado por ajudar a GAEX.');await refreshData();}catch(error){setNotice($('feedbackFormMessage'),friendlyError(error),'error');}finally{if(button.isConnected){button.disabled=false;button.textContent='Enviar feedback';}}}
 
-    $('testerForm').addEventListener('submit', async event => {
-      event.preventDefault(); hideNotice($('testerFormMessage'));
-      const uid = $('testerUid').value.trim();
-      if (!uid || uid.length > 128 || /[\s/]/.test(uid)) { setNotice($('testerFormMessage'), 'UID inválido. Confira se você copiou o identificador completo.', 'error'); return; }
-      if (uid === ADMIN_UID) { setNotice($('testerFormMessage'), 'Esse UID já possui acesso administrativo.', 'error'); return; }
-      const button = $('addTesterBtn'); button.disabled = true;
-      try {
-        await setDoc(doc(state.db, 'authorizedTesters', uid), { uid, active: true, addedAt: serverTimestamp(), addedBy: state.user.uid });
-        $('testerUid').value = ''; setNotice($('testerFormMessage'), 'Testador autorizado com sucesso.', 'success'); await refreshData();
-      } catch (error) { setNotice($('testerFormMessage'), friendlyError(error), 'error'); }
-      finally { button.disabled = false; }
-    });
-    async function toggleTester(uid, active) {
-      try { await updateDoc(doc(state.db, 'authorizedTesters', uid), { active }); await refreshData(); showToast(active ? 'Acesso reativado.' : 'Acesso desativado.'); }
-      catch (error) { showToast(friendlyError(error), 'error'); }
-    }
-    async function removeTester(uid) {
-      if (!confirm('Remover este UID da lista de testadores?')) return;
-      try { await deleteDoc(doc(state.db, 'authorizedTesters', uid)); await refreshData(); showToast('UID removido da lista.'); }
-      catch (error) { showToast(friendlyError(error), 'error'); }
-    }
+    function setAdminTab(tab){state.currentAdminTab=tab;document.querySelectorAll('[data-admin-tab]').forEach(button=>button.classList.toggle('active',button.dataset.adminTab===tab));['overview','projects','testers','feedbacks'].forEach(name=>$(`adminTab${name[0].toUpperCase()}${name.slice(1)}`).classList.toggle('hidden',name!==tab));renderAdminTab();}
+    function renderAdminTab(){if(!state.isAdmin)return;$('adminProjectCount').textContent=state.projects.length;$('adminTesterCount').textContent=state.testers.filter(item=>item.active===true).length;$('adminFeedbackCount').textContent=state.feedbacks.length;if(state.currentAdminTab==='projects'){$('adminProjectList').innerHTML=state.projects.length?state.projects.map(project=>projectCard(project,true)).join(''):'<div class="empty" style="grid-column:1/-1"><strong>Nenhum projeto cadastrado.</strong>Use “Novo projeto” para adicionar o primeiro.</div>';bindProjectButtons(true);}if(state.currentAdminTab==='testers')renderTesterAdmin();if(state.currentAdminTab==='feedbacks'){$('adminFeedbackList').innerHTML=state.feedbacks.length?state.feedbacks.map(item=>feedbackCard(item,true)).join(''):'<div class="empty"><strong>Nenhum feedback recebido.</strong>Os envios dos testadores aparecerão aqui.</div>';}}
+    function bindProjectButtons(admin=false){document.querySelectorAll('[data-project-details]').forEach(button=>button.addEventListener('click',()=>openProjectDetails(button.dataset.projectDetails)));if(admin){document.querySelectorAll('[data-project-edit]').forEach(button=>button.addEventListener('click',()=>editProject(button.dataset.projectEdit)));document.querySelectorAll('[data-project-delete]').forEach(button=>button.addEventListener('click',()=>removeProject(button.dataset.projectDelete)));}}
+    function renderTesterAdmin(){const testers=[...state.testers].sort((a,b)=>(b.addedAt?.seconds||0)-(a.addedAt?.seconds||0));if(!testers.length){$('testerList').innerHTML='<div class="empty"><strong>Nenhum testador adicional.</strong>Adicione um UID para liberar acesso.</div>';return;}$('testerList').innerHTML=`<div class="table-wrap"><table><thead><tr><th>UID</th><th>Status</th><th>Adicionado em</th><th>Ações</th></tr></thead><tbody>${testers.map(item=>`<tr><td style="font-family:ui-monospace,monospace;max-width:220px;overflow-wrap:anywhere">${escapeHTML(item.uid||item.id)}</td><td><span class="tag ${item.active?'testing':'archived'}">${item.active?'Ativo':'Desativado'}</span></td><td>${formatDate(item.addedAt)}</td><td><div class="row-actions"><button class="button small" data-toggle-tester="${escapeHTML(item.id)}" data-active="${item.active===true}">${item.active?'Desativar':'Ativar'}</button><button class="button small danger" data-remove-tester="${escapeHTML(item.id)}">Remover</button></div></td></tr>`).join('')}</tbody></table></div>`;document.querySelectorAll('[data-toggle-tester]').forEach(button=>button.addEventListener('click',()=>toggleTester(button.dataset.toggleTester,button.dataset.active!=='true')));document.querySelectorAll('[data-remove-tester]').forEach(button=>button.addEventListener('click',()=>removeTester(button.dataset.removeTester)));}
 
-    function resetProjectForm() {
-      state.editingProjectId = null; $('projectForm').reset(); $('projectFormTitle').textContent = 'Cadastrar projeto'; $('saveProjectBtn').textContent = 'Salvar projeto'; hideNotice($('projectFormMessage'));
-    }
-    function showProjectForm() { $('projectFormPanel').classList.remove('hidden'); $('projectName').focus(); }
-    function editProject(id) {
-      const project = state.projects.find(item => item.id === id); if (!project) return;
-      state.editingProjectId = id;
-      $('projectName').value = project.name || ''; $('projectType').value = project.type || 'Jogo';
-      $('projectVersion').value = project.version || ''; $('projectPlatforms').value = project.platforms || '';
-      $('projectStatus').value = project.status || 'development'; $('projectDownload').value = project.downloadUrl || '';
-      $('projectCover').value = project.coverUrl || ''; $('projectDescription').value = project.description || '';
-      $('projectInstructions').value = project.instructions || ''; $('projectFormTitle').textContent = 'Editar projeto'; $('saveProjectBtn').textContent = 'Salvar alterações';
-      showProjectForm(); $('projectFormPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    async function removeProject(id) {
-      if (!confirm('Excluir este projeto? Os feedbacks já recebidos serão mantidos.')) return;
-      try { await deleteDoc(doc(state.db, 'projects', id)); await refreshData(); showToast('Projeto excluído.'); }
-      catch (error) { showToast(friendlyError(error), 'error'); }
-    }
-    $('projectForm').addEventListener('submit', async event => {
-      event.preventDefault(); hideNotice($('projectFormMessage'));
-      const name = $('projectName').value.trim(), description = $('projectDescription').value.trim();
-      const downloadUrl = $('projectDownload').value.trim(), coverUrl = $('projectCover').value.trim();
-      if (!name || !description) { setNotice($('projectFormMessage'), 'Preencha o nome e a descrição.', 'error'); return; }
-      if (downloadUrl && !safeURL(downloadUrl)) { setNotice($('projectFormMessage'), 'O link de download precisa começar com http:// ou https://.', 'error'); return; }
-      if (coverUrl && !safeURL(coverUrl)) { setNotice($('projectFormMessage'), 'A URL da capa precisa começar com http:// ou https://.', 'error'); return; }
-      const payload = {
-        name, type: $('projectType').value, version: $('projectVersion').value.trim(),
-        platforms: $('projectPlatforms').value.trim(), status: $('projectStatus').value,
-        downloadUrl, coverUrl, description, instructions: $('projectInstructions').value.trim(),
-        updatedAt: serverTimestamp()
-      };
-      const button = $('saveProjectBtn'); button.disabled = true; button.textContent = 'Salvando...';
-      try {
-        if (state.editingProjectId) await updateDoc(doc(state.db, 'projects', state.editingProjectId), payload);
-        else await addDoc(collection(state.db, 'projects'), { ...payload, createdAt: serverTimestamp(), createdBy: state.user.uid });
-        resetProjectForm(); $('projectFormPanel').classList.add('hidden'); await refreshData(); showToast('Projeto salvo com sucesso.');
-      } catch (error) { setNotice($('projectFormMessage'), friendlyError(error), 'error'); }
-      finally { button.disabled = false; button.textContent = state.editingProjectId ? 'Salvar alterações' : 'Salvar projeto'; }
-    });
+    $('testerForm').addEventListener('submit',async event=>{event.preventDefault();hideNotice($('testerFormMessage'));const uid=$('testerUid').value.trim();if(!uid||uid.length>128||/[\s/]/.test(uid)){setNotice($('testerFormMessage'),'UID inválido. Confira se você copiou o identificador completo.','error');return;}if(uid===ADMIN_UID){setNotice($('testerFormMessage'),'Esse UID já possui acesso administrativo.','error');return;}const button=$('addTesterBtn');button.disabled=true;try{await setDoc(doc(state.db,'authorizedTesters',uid),{uid,active:true,addedAt:serverTimestamp(),addedBy:state.user.uid});$('testerUid').value='';setNotice($('testerFormMessage'),'Testador autorizado com sucesso.','success');await refreshData();}catch(error){setNotice($('testerFormMessage'),friendlyError(error),'error');}finally{button.disabled=false;}});
+    async function toggleTester(uid,active){try{await updateDoc(doc(state.db,'authorizedTesters',uid),{active});await refreshData();showToast(active?'Acesso reativado.':'Acesso desativado.');}catch(error){showToast(friendlyError(error),'error');}}
+    async function removeTester(uid){if(!confirm('Remover este UID da lista de testadores?'))return;try{await deleteDoc(doc(state.db,'authorizedTesters',uid));await refreshData();showToast('UID removido da lista.');}catch(error){showToast(friendlyError(error),'error');}}
 
-    document.querySelectorAll('[data-admin-tab]').forEach(button => button.addEventListener('click', () => setAdminTab(button.dataset.adminTab)));
-    $('newProjectBtn').addEventListener('click', () => { resetProjectForm(); showProjectForm(); });
-    $('cancelProjectBtn').addEventListener('click', () => { resetProjectForm(); $('projectFormPanel').classList.add('hidden'); });
-    $('clearProjectBtn').addEventListener('click', resetProjectForm);
+    function resetProjectForm(){state.editingProjectId=null;$('projectForm').reset();$('projectFormTitle').textContent='Cadastrar projeto';$('saveProjectBtn').textContent='Salvar projeto';hideNotice($('projectFormMessage'));}
+    function showProjectForm(){$('projectFormPanel').classList.remove('hidden');$('projectName').focus();}
+    function editProject(id){const project=state.projects.find(item=>item.id===id);if(!project)return;state.editingProjectId=id;$('projectName').value=project.name||'';$('projectType').value=project.type||'game';$('projectVersion').value=project.version||'';$('projectPlatforms').value=Array.isArray(project.platforms)?project.platforms.join(', '):'';$('projectStatus').value=project.status||'testing';$('projectDownload').value=project.downloadUrl||'';$('projectCover').value=project.coverUrl||'';$('projectDescription').value=project.description||'';$('projectInstructions').value=project.instructions||'';$('projectFormTitle').textContent='Editar projeto';$('saveProjectBtn').textContent='Salvar alterações';showProjectForm();$('projectFormPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+    async function removeProject(id){if(!confirm('Excluir este projeto? Os feedbacks já recebidos serão mantidos.'))return;try{await deleteDoc(doc(state.db,'projects',id));await refreshData();showToast('Projeto excluído.');}catch(error){showToast(friendlyError(error),'error');}}
+    $('projectForm').addEventListener('submit',async event=>{event.preventDefault();hideNotice($('projectFormMessage'));const name=$('projectName').value.trim(),description=$('projectDescription').value.trim();const downloadUrl=$('projectDownload').value.trim(),coverUrl=$('projectCover').value.trim();const platforms=$('projectPlatforms').value.split(',').map(value=>value.trim()).filter(Boolean);if(!name||!description){setNotice($('projectFormMessage'),'Preencha o nome e a descrição.','error');return;}if(platforms.length>8){setNotice($('projectFormMessage'),'Informe no máximo 8 plataformas, separadas por vírgula.','error');return;}if(downloadUrl&&!safeURL(downloadUrl)){setNotice($('projectFormMessage'),'O link de download precisa usar HTTPS.','error');return;}if(coverUrl&&!safeURL(coverUrl)){setNotice($('projectFormMessage'),'A URL da capa precisa usar HTTPS.','error');return;}
+      const payload={name,type:$('projectType').value,version:$('projectVersion').value.trim(),platforms,status:$('projectStatus').value,downloadUrl,coverUrl,description,instructions:$('projectInstructions').value.trim(),updatedAt:serverTimestamp()};const button=$('saveProjectBtn');button.disabled=true;button.textContent='Salvando...';try{if(state.editingProjectId){await updateDoc(doc(state.db,'projects',state.editingProjectId),payload);}else{await addDoc(collection(state.db,'projects'),{...payload,createdAt:serverTimestamp(),createdBy:state.user.uid});}resetProjectForm();$('projectFormPanel').classList.add('hidden');await refreshData();showToast('Projeto salvo com sucesso.');}catch(error){setNotice($('projectFormMessage'),friendlyError(error),'error');}finally{button.disabled=false;button.textContent=state.editingProjectId?'Salvar alterações':'Salvar projeto';}});
+
+    document.querySelectorAll('[data-admin-tab]').forEach(button=>button.addEventListener('click',()=>setAdminTab(button.dataset.adminTab)));$('newProjectBtn').addEventListener('click',()=>{resetProjectForm();showProjectForm();});$('cancelProjectBtn').addEventListener('click',()=>{resetProjectForm();$('projectFormPanel').classList.add('hidden');});$('clearProjectBtn').addEventListener('click',resetProjectForm);
     init();
   </script>
 </body>
