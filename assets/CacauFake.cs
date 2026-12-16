@@ -30,6 +30,7 @@ public sealed class CacauFake : MonoBehaviour
 
     private Rigidbody2D body;
     private CRManager ownCR;
+    private EnemyBasicMovement basicMovement;
     private CRManager playerCR;
     private bool hitTriggered;
     private float nextPlayerResolveAt;
@@ -38,6 +39,9 @@ public sealed class CacauFake : MonoBehaviour
     {
         body = GetComponent<Rigidbody2D>();
         ownCR = GetComponent<CRManager>();
+        basicMovement = GetComponent<EnemyBasicMovement>();
+        if (basicMovement != null && basicMovement.enabled)
+            basicMovement.enabled = false;
 
         body.gravityScale = 0f;
         body.freezeRotation = true;
