@@ -9,7 +9,7 @@ using TMPro;
 [DisallowMultipleComponent]
 public sealed class ChaosEventManager : MonoBehaviour
 {
-    private enum ChaosEvent { None, CocoaRain, RushHour, MicrowaveInvasion, SweetBitterOverload, HordePanic, ComboFrenzy, SweetRelief, CaramelFog }
+    private enum ChaosEvent { None, CocoaRain, RushHour, CacauFakeInvasion, SweetBitterOverload, HordePanic, ComboFrenzy, SweetRelief, CaramelFog }
 
     private struct FallingBomb
     {
@@ -49,10 +49,10 @@ public sealed class ChaosEventManager : MonoBehaviour
     [SerializeField, Min(0.5f)] private float explosionRadius = 2.35f;
     [SerializeField, Min(1f)] private float explosionDamage = 75f;
 
-    [Header("INVASÃO DE MICRO-ONDAS")]
+    [Header("INVASÃO DE CACAU FAKES")]
     [SerializeField] private GameObject cacauFakePrefab;
-    [SerializeField, Min(1)] private int microwaveWaveCount = 10;
-    [SerializeField, Min(1f)] private float microwaveWaveRadius = 5f;
+    [SerializeField, Range(3, 4)] private int microwaveWaveCount = 4;
+    [SerializeField, Min(1f)] private float microwaveWaveRadius = 8f;
 
     [Header("EVENTOS EXTRAS")]
     [SerializeField, Range(0f, 1f)] private float sweetReliefHealRatio = 0.22f;
@@ -161,10 +161,10 @@ public sealed class ChaosEventManager : MonoBehaviour
                 ShowAlert("HORA DO RUSH! SPAWN 3X • PONTOS 2X • VELOCIDADE +25%");
                 Shake();
                 break;
-            case ChaosEvent.MicrowaveInvasion:
+            case ChaosEvent.CacauFakeInvasion:
                 eventEndsAt = elapsed + 4f;
-                SpawnMicrowaveWave();
-                ShowAlert("INVASÃO DE MICRO-ONDAS! ESTOURE OS FAKES!");
+                SpawnCacauFakeWave();
+                ShowAlert("INVASÃO DE CACAU FAKES! NÃO DEIXE ENCOSTAR!");
                 Shake();
                 break;
             case ChaosEvent.SweetBitterOverload:
@@ -375,10 +375,10 @@ public sealed class ChaosEventManager : MonoBehaviour
         if (damagedCount < damagedBuffer.Length) damagedBuffer[damagedCount++] = target;
     }
 
-    private void SpawnMicrowaveWave()
+    private void SpawnCacauFakeWave()
     {
         if (playerRoot == null || enemySpawner == null || cacauFakePrefab == null) return;
-        int count = Mathf.Min(microwaveWaveCount, 24);
+        int count = Mathf.Clamp(microwaveWaveCount, 3, 4);
         for (int i = 0; i < count; i++)
         {
             float angle = (Mathf.PI * 2f * i) / count;
