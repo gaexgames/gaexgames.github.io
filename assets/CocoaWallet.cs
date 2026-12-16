@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 
 /// <summary>
 /// Carteira persistente de sementes de cacau. Coloque em um objeto de UI e
@@ -22,6 +23,8 @@ public sealed class CocoaWallet : MonoBehaviour
 
     [Header("PONTUAÇÃO")]
     [SerializeField, Min(0)] private int scorePerSeed = 25;
+    [Tooltip("Opcional: conecte aqui o método do ScoreManager que soma pontos. Se houver listener persistente, ele será usado antes da integração automática.")]
+    [SerializeField] private UnityEvent<int> onScoreAwarded = new UnityEvent<int>();
 
     private static CocoaWallet instance;
     private static int currentSeeds;
@@ -82,7 +85,12 @@ public sealed class CocoaWallet : MonoBehaviour
         int perSeed = scoreOverride >= 0
             ? scoreOverride
             : (instance != null ? instance.scorePerSeed : 25);
-        AddScoreToManager(perSeed * amount);
+        int points = perSeed * amount;
+        if (instance != null && instance.onScoreAwarded != null &&
+            instance.onScoreAwarded.GetPersistentEventCount() > 0)
+            instance.onScoreAwarded.Invoke(points);
+        else
+            AddScoreToManager(points);
     }
 
     public static void ResetWallet()
