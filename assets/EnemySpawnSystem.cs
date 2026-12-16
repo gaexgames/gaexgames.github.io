@@ -788,33 +788,21 @@ public sealed class EnemySpawnSystem : MonoBehaviour
 
     private void IgnorePlayerEnemyCollisions()
     {
-        if (!ignorePlayerVsEnemyCollisions || spawnPrefabs == null)
+        if (!ignorePlayerVsEnemyCollisions)
             return;
 
         int playerLayer = LayerMask.NameToLayer("Player");
-        if (playerLayer < 0 && playerTarget != null)
-            playerLayer = playerTarget.gameObject.layer;
-        if (playerLayer < 0)
+        int enemyLayer = LayerMask.NameToLayer("Enemy");
+
+        if (playerLayer < 0 || enemyLayer < 0)
         {
-            Debug.LogWarning("EnemySpawnSystem: configure a layer Player para evitar que inimigos bloqueiem o movimento do jogador.", this);
+            Debug.LogWarning("EnemySpawnSystem: configure as layers Player e Enemy; colisões entre elas continuam ativas até a configuração ser corrigida.", this);
             return;
         }
 
-        for (int i = 0; i < spawnPrefabs.Length; i++)
-        {
-            GameObject prefab = spawnPrefabs[i];
-            if (prefab == null) continue;
-
-            Collider2D[] colliders = prefab.GetComponentsInChildren<Collider2D>(true);
-            for (int c = 0; c < colliders.Length; c++)
-            {
-                Collider2D col = colliders[c];
-                if (col == null) continue;
-                int enemyLayerForCollider = col.gameObject.layer;
-                if (enemyLayerForCollider != playerLayer)
-                    Physics2D.IgnoreLayerCollision(playerLayer, enemyLayerForCollider, true);
-            }
-        }
+        // Não ignorar camadas genéricas dos colliders filhos: isso poderia desativar
+        // a colisão jogador-cenário caso um prefab use a layer Default por engano.
+        Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, true);
     }
 
     private void OnGUI()
