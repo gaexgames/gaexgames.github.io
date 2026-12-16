@@ -25,6 +25,10 @@ public sealed class PlayerController : MonoBehaviour
     private bool useMobileJoystick = true;
 
     [SerializeField]
+    [Tooltip("Permite controlar o joystick de movimento com mouse no PC.")]
+    private bool forceMobileJoystickOnPC = false;
+
+    [SerializeField]
     [Tooltip("Área de fundo do joystick na UI. Deixe vazio para desativar o joystick mobile.")]
     private RectTransform mobileJoystickArea;
 
@@ -91,6 +95,8 @@ public sealed class PlayerController : MonoBehaviour
     private Vector2 movementInput;
     private Vector2 mobileJoystickInput;
     private int activeTouchFingerId = -1;
+    private Vector2 externalJoystickInput;
+    private bool externalJoystickInputActive;
     private Vector3 cameraSmoothVelocity;
     private Vector3 originalVisualScale;
     private Quaternion originalVisualRotation;
@@ -166,10 +172,9 @@ public sealed class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        // Em dispositivos móveis, o movimento vem do joystick. No PC, vem do WASD.
-        movementInput = Application.isMobilePlatform
-            ? ReadMobileJoystick()
-            : ReadKeyboard();
+        // UseMobileJoystick vale em Android/iOS; ForceMobileJoystickOnPC libera mouse no desktop.
+        bool joystickEnabled = useMobileJoystick && (Application.isMobilePlatform || forceMobileJoystickOnPC);
+        movementInput = joystickEnabled ? ReadMobileJoystick() : ReadKeyboard();
 
         UpdateProceduralAnimation(Time.deltaTime);
     }
@@ -239,6 +244,25 @@ public sealed class PlayerController : MonoBehaviour
             Mathf.Max(0.01f, cameraSmoothTime));
     }
 
+    /// <summary>Recebe vetor analógico do componente MovementJoystickInput da UI.</summary>
+    public void SetExternalJoystickInput(Vector2 input)
+    {
+        externalJoystickInput = Vector2.ClampMagnitude(input, 1f);
+        externalJoystickInputActive = true;
+    }
+
+    public void ClearExternalJoystickInput()
+    {
+        externalJoystickInput = Vector2.zero;
+        externalJoystickInputActive = false;
+    }
+
+    public void SetForceMobileJoystickOnPC(bool enabled)
+    {
+        forceMobileJoystickOnPC = enabled;
+        ResetMobileJoystick();
+    }
+
     private Vector2 ReadKeyboard()
     {
         float horizontal = 0f;
@@ -255,6 +279,9 @@ public sealed class PlayerController : MonoBehaviour
 
     private Vector2 ReadMobileJoystick()
     {
+        if (externalJoystickInputActive)
+            return externalJoystickInput;
+
         if (!useMobileJoystick)
         {
             ResetMobileJoystick();
@@ -366,6 +393,8 @@ public sealed class PlayerController : MonoBehaviour
     {
         activeTouchFingerId = -1;
         mobileJoystickInput = Vector2.zero;
+        externalJoystickInput = Vector2.zero;
+        externalJoystickInputActive = false;
         if (mobileJoystickHandle != null)
             mobileJoystickHandle.anchoredPosition = Vector2.zero;
     }
