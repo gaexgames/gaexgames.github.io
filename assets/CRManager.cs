@@ -39,6 +39,8 @@ public class CRManager : MonoBehaviour
     [SerializeField] private SpriteRenderer[] flashRenderers;
     [Min(0.01f)] [SerializeField] private float flashDuration = 0.09f;
     [SerializeField] private Color flashColor = Color.white;
+    [Tooltip("Material com shader Crocau/WhiteFlash; atribua-o aqui para evitar remoção do shader no build.")]
+    [SerializeField] private Material whiteFlashMaterialAsset;
 
     [Header("Death Effects")]
     [SerializeField] private bool enableDeathEffects = true;
@@ -696,6 +698,9 @@ public class CRManager : MonoBehaviour
     private void Flash()
     {
         if (renderers == null || renderers.Length == 0) return;
+
+        if (whiteFlashMaterial == null && whiteFlashMaterialAsset != null)
+            whiteFlashMaterial = whiteFlashMaterialAsset;
 
         if (whiteFlashMaterial == null)
         {
