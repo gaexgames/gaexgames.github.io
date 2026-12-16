@@ -12,11 +12,12 @@ public class GunBase : MonoBehaviour
     {
         AutoDetect,
         Mouse,
-        MobileJoystick
+        MobileJoystick,
+        AutoNearestEnemy
     }
 
     [Header("INPUT")]
-    [SerializeField] private AimInputMode inputMode = AimInputMode.AutoDetect;
+    [SerializeField] private AimInputMode inputMode = AimInputMode.AutoNearestEnemy;
     [SerializeField] private Camera aimCamera;
     [SerializeField] private int mouseButton = 0;
     [Tooltip("Arraste aqui o RectTransform do Handle do joystick de mira.")]
@@ -51,6 +52,8 @@ public class GunBase : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float critChance = 0.08f;
     [SerializeField, Min(1f)] private float critMultiplier = 2f;
     [SerializeField, Min(0f)] private float physicalRecoilImpulse = 0.7f;
+    [Tooltip("Impulso aplicado ao Rigidbody2D de inimigos atingidos.")]
+    [SerializeField, Min(0f)] private float knockbackForce = 3.5f;
     [SerializeField] private GameObject criticalEffectPrefab;
     [SerializeField] private bool useDefaultEffects = true;
 
@@ -134,6 +137,7 @@ public class GunBase : MonoBehaviour
     private float recoilAngleOffset;
 
     private RaycastHit2D[] raycastBuffer;
+    private readonly Collider2D[] aimTargetBuffer = new Collider2D[96];
     private readonly CRManager[] piercedTargetBuffer = new CRManager[64];
     private Rigidbody2D ownerBody;
     private bool raycastBufferWarningShown;
@@ -281,8 +285,25 @@ public class GunBase : MonoBehaviour
     public float BaseDamage => baseDamage;
     public float BaseShotsPerSecond => baseShotsPerSecond;
 
+    /// <summary>Alterna entre mira automática e mira manual pelo mouse.</summary>
+    public void ToggleAimMode()
+    {
+        inputMode = inputMode == AimInputMode.AutoNearestEnemy
+            ? AimInputMode.Mouse
+            : AimInputMode.AutoNearestEnemy;
+    }
+
+    /// <summary>Controle para conectar diretamente a um botão da UI.</summary>
+    public void SetAutoAimEnabled(bool enabled)
+    {
+        inputMode = enabled ? AimInputMode.AutoNearestEnemy : AimInputMode.Mouse;
+    }
+
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.F))
+            ToggleAimMode();
+
         ReadAimInput(out bool hasAim, out bool wantsToShoot);
 
         if (hasAim)
@@ -304,10 +325,37 @@ public class GunBase : MonoBehaviour
 
         AimInputMode activeMode = inputMode;
         if (activeMode == AimInputMode.AutoDetect)
+            activeMode = AimInputMode.AutoNearestEnemy;
+
+        if (activeMode == AimInputMode.AutoNearestEnemy)
         {
-            activeMode = Application.isMobilePlatform && (mobileAimHandle != null || aimJoystick != null)
-                ? AimInputMode.MobileJoystick
-                : AimInputMode.Mouse;
+            Vector2 origin = ownerRoot != null ? (Vector2)ownerRoot.position : (Vector2)rotationRoot.position;
+            int count = Physics2D.OverlapCircleNonAlloc(origin, range, aimTargetBuffer, hitLayers);
+            float nearestDistanceSquared = range * range;
+            bool foundTarget = false;
+
+            for (int i = 0; i < count; i++)
+            {
+                Collider2D candidate = aimTargetBuffer[i];
+                if (candidate == null || IsOwnCollider(candidate)) continue;
+
+                CRManager enemy = candidate.GetComponentInParent<CRManager>();
+                if (enemy == null || enemy.Type != CRManager.EntityType.Enemy || enemy.IsDead)
+                    continue;
+
+                Vector2 delta = (Vector2)enemy.transform.position - origin;
+                float distanceSquared = delta.sqrMagnitude;
+                if (distanceSquared < nearestDistanceSquared && distanceSquared > 0.0001f)
+                {
+                    nearestDistanceSquared = distanceSquared;
+                    currentAimDirection = delta.normalized;
+                    foundTarget = true;
+                }
+            }
+
+            hasAim = foundTarget;
+            wantsToShoot = foundTarget;
+            return;
         }
 
         if (activeMode == AimInputMode.MobileJoystick)
@@ -418,6 +466,15 @@ public class GunBase : MonoBehaviour
                 piercedTargetBuffer[piercedTargetCount++] = targetCR;
             bool critical = Random.value < Mathf.Clamp01(critChance + powerCritChanceBonus);
             float hitDamage = damage * (critical ? critMultiplier * powerCritDamageMultiplier : 1f);
+            if (targetCR.Type == CRManager.EntityType.Enemy && knockbackForce > 0f)
+            {
+                Rigidbody2D enemyBody = collider.attachedRigidbody;
+                if (enemyBody == null) enemyBody = targetCR.GetComponent<Rigidbody2D>();
+                if (enemyBody == null) enemyBody = targetCR.GetComponentInParent<Rigidbody2D>();
+                if (enemyBody != null && enemyBody.bodyType == RigidbodyType2D.Dynamic && enemyBody.simulated)
+                    enemyBody.AddForce(direction.normalized * knockbackForce, ForceMode2D.Impulse);
+            }
+
             if (hitDamage > 0f) targetCR.TakeDamage(hitDamage, critical);
             if (targetCR.Type == CRManager.EntityType.Enemy && powerLifestealOnHitRatio > 0f && CRManager.PlayerInstance != null)
                 CRManager.PlayerInstance.Heal(hitDamage * powerLifestealOnHitRatio);
@@ -646,6 +703,7 @@ public class GunBase : MonoBehaviour
         critMultiplier = Mathf.Max(1f, critMultiplier);
         spreadAngle = Mathf.Clamp(spreadAngle, 0f, 90f);
         physicalRecoilImpulse = Mathf.Max(0f, physicalRecoilImpulse);
+        knockbackForce = Mathf.Max(0f, knockbackForce);
         shotsPerSecond = Mathf.Max(0.01f, shotsPerSecond);
         range = Mathf.Max(0.1f, range);
         raycastBufferSize = Mathf.Max(8, raycastBufferSize);
