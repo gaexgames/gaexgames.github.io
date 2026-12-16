@@ -57,8 +57,8 @@ public sealed class BdEController : MonoBehaviour
     [Header("ATRIBUTOS — AMARGO")]
     [SerializeField, Min(0.01f)] private float bitterMaximumHealth = 150f;
     [SerializeField] private float bitterDamageModifier = 15f;
-    [SerializeField, Min(0.1f)] private float bitterMoveSpeed = 3f;
-    [SerializeField] private float bitterShotsPerSecondModifier = 0f;
+    [SerializeField, Min(0.1f)] private float bitterMoveSpeed = 3.7f;
+    [SerializeField] private float bitterShotsPerSecondModifier = 1.5f;
     [SerializeField, Min(0f)] private float sweetCRRegenPerSecond = 1.2f;
 
     [Header("EFEITOS DOS EXTREMOS — PREFABS OPCIONAIS")]
@@ -66,6 +66,13 @@ public sealed class BdEController : MonoBehaviour
     [SerializeField] private GameObject sweetCaramelTrailPrefab;
     [SerializeField] private bool useDefaultEffects = true;
     [SerializeField, Min(0.05f)] private float sweetTrailInterval = 0.28f;
+
+    [Header("ONDA DE CALOR — ENTRADA NO AMARGO")]
+    [SerializeField, Min(0.5f)] private float bitterHeatRadius = 3.8f;
+    [SerializeField, Min(0f)] private float bitterHeatDamage = 8f;
+    [SerializeField, Min(0f)] private float bitterHeatImpulse = 9f;
+    [SerializeField] private LayerMask bitterHeatLayers = Physics2D.DefaultRaycastLayers;
+    private readonly Collider2D[] bitterHeatBuffer = new Collider2D[128];
 
     [Header("ATUALIZAÇÃO VISUAL")]
     [SerializeField] private bool disableSliderInteraction = true;
@@ -253,6 +260,9 @@ public sealed class BdEController : MonoBehaviour
         if (!force && stateInitialized && currentState == newState)
             return;
 
+        bool enteredBitter = newState == EssenceState.Amargo &&
+            (!stateInitialized || currentState != EssenceState.Amargo);
+
         currentState = newState;
         stateInitialized = true;
 
@@ -301,6 +311,57 @@ public sealed class BdEController : MonoBehaviour
         }
 
         RefreshExtremeAura();
+        if (enteredBitter)
+            TriggerBitterHeatWave();
+    }
+
+    private void TriggerBitterHeatWave()
+    {
+        Vector2 center = playerHealth != null
+            ? (Vector2)playerHealth.transform.position
+            : (playerVisualRoot != null ? (Vector2)playerVisualRoot.position : (Vector2)transform.position);
+
+        int count = Physics2D.OverlapCircleNonAlloc(center, bitterHeatRadius, bitterHeatBuffer, bitterHeatLayers);
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D hit = bitterHeatBuffer[i];
+            if (hit == null) continue;
+
+            CRManager enemy = hit.GetComponentInParent<CRManager>();
+            if (enemy == null || enemy.Type != CRManager.EntityType.Enemy || enemy.IsDead)
+                continue;
+
+            bool duplicate = false;
+            for (int j = 0; j < i; j++)
+            {
+                Collider2D previous = bitterHeatBuffer[j];
+                if (previous != null && previous.GetComponentInParent<CRManager>() == enemy)
+                {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (duplicate) continue;
+
+            if (bitterHeatDamage > 0f)
+                enemy.TakeDamage(bitterHeatDamage);
+
+            Rigidbody2D enemyBody = hit.attachedRigidbody;
+            if (enemyBody == null) enemyBody = enemy.GetComponent<Rigidbody2D>();
+            if (enemyBody != null && enemyBody.simulated && bitterHeatImpulse > 0f)
+            {
+                Vector2 away = enemyBody.position - center;
+                if (away.sqrMagnitude < 0.0001f) away = Vector2.up;
+                enemyBody.AddForce(away.normalized * bitterHeatImpulse, ForceMode2D.Impulse);
+            }
+        }
+
+        if (useDefaultEffects)
+            CrocauEffectFactory.Spawn(null, CrocauEffectFactory.EffectKind.Shockwave,
+                center, Vector3.one * bitterHeatRadius * 2f,
+                new Color(1f, 0.22f, 0.035f, 0.9f), 0.5f);
+
+        CrocauScreenShake.Shake(Camera.main != null ? Camera.main.transform : null, 0.58f, 0.26f);
     }
 
     private void RefreshExtremeAura()
@@ -350,5 +411,8 @@ public sealed class BdEController : MonoBehaviour
         sweetMoveSpeed = Mathf.Max(0.1f, sweetMoveSpeed);
         balancedMoveSpeed = Mathf.Max(0.1f, balancedMoveSpeed);
         bitterMoveSpeed = Mathf.Max(0.1f, bitterMoveSpeed);
+        bitterHeatRadius = Mathf.Max(0.5f, bitterHeatRadius);
+        bitterHeatDamage = Mathf.Max(0f, bitterHeatDamage);
+        bitterHeatImpulse = Mathf.Max(0f, bitterHeatImpulse);
     }
 }
