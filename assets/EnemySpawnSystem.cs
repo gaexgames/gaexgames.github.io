@@ -55,6 +55,7 @@ public sealed class EnemySpawnSystem : MonoBehaviour
     [Tooltip("Quantidade pré-aquecida por prefab especial.")]
     [SerializeField, Range(0, 160)] private int prewarmPerSpecialPrefab = 12;
     [SerializeField] private bool ignoreEnemyVsEnemyCollisions = true;
+    [SerializeField] private bool ignorePlayerVsEnemyCollisions = true;
     [SerializeField] private bool showDebugInfo;
 
     [Header("MANUTENÇÃO")]
@@ -135,6 +136,8 @@ public sealed class EnemySpawnSystem : MonoBehaviour
         int enemyLayer = LayerMask.NameToLayer("Enemy");
         if (ignoreEnemyVsEnemyCollisions && enemyLayer >= 0)
             Physics2D.IgnoreLayerCollision(enemyLayer, enemyLayer, true);
+
+        IgnorePlayerEnemyCollisions();
     }
 
     private void Start()
@@ -781,6 +784,37 @@ public sealed class EnemySpawnSystem : MonoBehaviour
         playerCR = player.GetComponent<CRManager>();
         if (playerCR == null) playerCR = player.GetComponentInParent<CRManager>();
         if (playerCR == null) playerCR = player.GetComponentInChildren<CRManager>(true);
+    }
+
+    private void IgnorePlayerEnemyCollisions()
+    {
+        if (!ignorePlayerVsEnemyCollisions || spawnPrefabs == null)
+            return;
+
+        int playerLayer = LayerMask.NameToLayer("Player");
+        if (playerLayer < 0 && playerTarget != null)
+            playerLayer = playerTarget.gameObject.layer;
+        if (playerLayer < 0)
+        {
+            Debug.LogWarning("EnemySpawnSystem: configure a layer Player para evitar que inimigos bloqueiem o movimento do jogador.", this);
+            return;
+        }
+
+        for (int i = 0; i < spawnPrefabs.Length; i++)
+        {
+            GameObject prefab = spawnPrefabs[i];
+            if (prefab == null) continue;
+
+            Collider2D[] colliders = prefab.GetComponentsInChildren<Collider2D>(true);
+            for (int c = 0; c < colliders.Length; c++)
+            {
+                Collider2D col = colliders[c];
+                if (col == null) continue;
+                int enemyLayerForCollider = col.gameObject.layer;
+                if (enemyLayerForCollider != playerLayer)
+                    Physics2D.IgnoreLayerCollision(playerLayer, enemyLayerForCollider, true);
+            }
+        }
     }
 
     private void OnGUI()
