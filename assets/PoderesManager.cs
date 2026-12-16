@@ -78,9 +78,9 @@ public sealed class PoderesManager : MonoBehaviour
 
     [Header("TEMPO ENTRE ESCOLHAS")]
     [Min(1f)]
-    [SerializeField] private float intervalSeconds = 45f;
-    [SerializeField, Min(1f)] private float firstChoiceSeconds = 20f;
-    [SerializeField, Min(1)] private int firstChoiceKillRequirement = 25;
+    [SerializeField] private float intervalSeconds = 25f;
+    [SerializeField, Min(1f)] private float firstChoiceSeconds = 12f;
+    [SerializeField, Min(1)] private int firstChoiceKillRequirement = 10;
     [SerializeField, Min(1f)] private float secondChoiceSeconds = 45f;
     [SerializeField] private bool enableKeyboardSelection = true;
     [Tooltip("Tempo da animação de virar a carta. Usa tempo não escalado porque o jogo fica pausado.")]
@@ -671,22 +671,14 @@ public sealed class PoderesManager : MonoBehaviour
     {
         for (int i = 0; i < 3; i++)
         {
-            PowerCardUI ui = cards[i];
-            RectTransform flipTarget = GetFlipTarget(ui);
+            RectTransform flipTarget = GetFlipTarget(cards[i]);
             if (flipTarget != null)
                 flipTarget.localScale = originalCardScales[i];
 
-            if (ui.frontFace != null)
-                ui.frontFace.SetActive(false);
-            if (ui.backFace != null)
-                ui.backFace.SetActive(true);
-
-            // Fallback: se não houver objetos de frente/verso separados, os textos
-            // ficam ocultos semanticamente até a carta ser virada.
-            ui.titleText.text = "???";
-            ui.advantageText.text = "Escolha esta carta";
-            ui.disadvantageText.text = string.Empty;
-            ui.selectButton.interactable = true;
+            // Cartas comuns já são mostradas viradas para cima. Apenas a roleta/anomalia
+            // permanece escondida até o jogador escolhê-la.
+            SetCardFace(i, !generatedPowers[i].isRoulette);
+            cards[i].selectButton.interactable = true;
             if (cardCanvasGroups[i] != null) cardCanvasGroups[i].alpha = 1f;
         }
     }
@@ -764,7 +756,7 @@ public sealed class PoderesManager : MonoBehaviour
         for (int cardIndex = 0; cardIndex < 3; cardIndex++)
         {
             if (cardIndex == index) continue;
-            SetCardFace(cardIndex, true);
+            SetCardFace(cardIndex, !generatedPowers[cardIndex].isRoulette);
             if (cardCanvasGroups[cardIndex] != null) cardCanvasGroups[cardIndex].alpha = 0.28f;
         }
         GeneratedPower chosenPower = generatedPowers[index];
