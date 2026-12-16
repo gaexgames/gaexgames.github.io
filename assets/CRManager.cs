@@ -58,6 +58,12 @@ public class CRManager : MonoBehaviour
     [SerializeField] private Vector2 puddleScale = new Vector2(1.25f, 0.72f);
     [Min(0.1f)] [SerializeField] private float effectLifetime = 3f;
 
+    [Header("ECONOMIA — SEMENTES DE CACAU")]
+    [Tooltip("Prefab com CocoaSeedDrop, Rigidbody2D e Collider2D. Será pré-aquecido pelo ObjectPoolManager.")]
+    [SerializeField] private GameObject cocoaSeedPrefab;
+    [SerializeField, Range(1, 3)] private int cocoaSeedMinimumDrop = 1;
+    [SerializeField, Range(1, 3)] private int cocoaSeedMaximumDrop = 3;
+
     [Header("MODO PINGO QUENTE — ADRENALINA")]
     [SerializeField, Range(0.05f, 0.9f)] private float pingoHotThreshold = 0.35f;
     [SerializeField, Min(1f)] private float pingoHotMultiplier = 1.35f;
@@ -116,6 +122,8 @@ public class CRManager : MonoBehaviour
     private Vector3 healthBarOriginalScale = Vector3.one;
     private SpriteRenderer[] renderers;
     private Color[] originalColors;
+    private Material[] originalMaterials;
+    private float meltScaleFactorApplied = 1f;
     private Collider2D[] cachedColliders;
     private Rigidbody2D cachedBody;
 
@@ -143,6 +151,7 @@ public class CRManager : MonoBehaviour
 
     private static Sprite puddleSprite;
     private static Material sharedParticleMaterial;
+    private static Material whiteFlashMaterial;
     private static GameObject defaultDeathEffectTemplate;
     private static GameObject defaultPuddleTemplate;
     private static int defaultEffectPoolInstanceId;
@@ -230,10 +239,14 @@ public class CRManager : MonoBehaviour
 
         renderers = flashRenderers;
         originalColors = new Color[renderers.Length];
+        originalMaterials = new Material[renderers.Length];
         for (int i = 0; i < renderers.Length; i++)
         {
             if (renderers[i] != null)
+            {
                 originalColors[i] = renderers[i].color;
+                originalMaterials[i] = renderers[i].sharedMaterial;
+            }
         }
 
         cachedColliders = GetComponentsInChildren<Collider2D>(true);
@@ -320,6 +333,7 @@ public class CRManager : MonoBehaviour
         flashRemaining = 0f;
         punchRemaining = 0f;
         scaleNeedsUpdate = true;
+        meltScaleFactorApplied = 1f;
         visualRoot.localScale = originalVisualScale;
 
         for (int i = 0; i < renderers.Length; i++)
@@ -327,6 +341,8 @@ public class CRManager : MonoBehaviour
             if (renderers[i] == null) continue;
             renderers[i].enabled = true;
             renderers[i].color = originalColors[i];
+            if (originalMaterials != null && i < originalMaterials.Length)
+                renderers[i].sharedMaterial = originalMaterials[i];
         }
 
         for (int i = 0; i < cachedColliders.Length; i++)
@@ -571,14 +587,18 @@ public class CRManager : MonoBehaviour
 
     private void UpdateMelting()
     {
-        float factor = Mathf.Lerp(minimumVisualScale, 1f, CRRatio);
-        Vector3 targetScale = originalVisualScale * factor;
+        float targetFactor = Mathf.Lerp(minimumVisualScale, 1f, CRRatio);
+        float currentFactor = Mathf.Max(0.001f, meltScaleFactorApplied);
+        Vector3 externalScale = visualRoot.localScale / currentFactor;
         float blend = 1f - Mathf.Exp(-scaleSmoothness * Time.deltaTime);
-        visualRoot.localScale = Vector3.Lerp(visualRoot.localScale, targetScale, blend);
+        float nextFactor = Mathf.Lerp(meltScaleFactorApplied, targetFactor, blend);
+        visualRoot.localScale = externalScale * nextFactor;
+        meltScaleFactorApplied = nextFactor;
 
-        if ((visualRoot.localScale - targetScale).sqrMagnitude < 0.0001f)
+        if (Mathf.Abs(meltScaleFactorApplied - targetFactor) < 0.001f)
         {
-            visualRoot.localScale = targetScale;
+            visualRoot.localScale = externalScale * targetFactor;
+            meltScaleFactorApplied = targetFactor;
             scaleNeedsUpdate = false;
         }
     }
@@ -601,6 +621,8 @@ public class CRManager : MonoBehaviour
 
         PrewarmCustomOnce(pool, deathEffectPrefab, 32);
         PrewarmCustomOnce(pool, puddlePrefab, 32);
+        if (entityType == EntityType.Enemy)
+            PrewarmCustomOnce(pool, cocoaSeedPrefab, 48);
         if (meltParticlesPrefab != null)
             PrewarmCustomOnce(pool, meltParticlesPrefab.gameObject, 1);
         if (entityType == EntityType.Player)
@@ -675,11 +697,24 @@ public class CRManager : MonoBehaviour
     {
         if (renderers == null || renderers.Length == 0) return;
 
+        if (whiteFlashMaterial == null)
+        {
+            Shader shader = Shader.Find("Crocau/WhiteFlash");
+            if (shader != null)
+            {
+                whiteFlashMaterial = new Material(shader);
+                whiteFlashMaterial.name = "Crocau White Flash (Shared)";
+                whiteFlashMaterial.hideFlags = HideFlags.HideAndDontSave;
+            }
+        }
+
         flashRemaining = flashDuration;
         for (int i = 0; i < renderers.Length; i++)
         {
-            if (renderers[i] != null)
-                renderers[i].color = flashColor;
+            if (renderers[i] == null) continue;
+            if (whiteFlashMaterial != null)
+                renderers[i].sharedMaterial = whiteFlashMaterial;
+            renderers[i].color = Color.white;
         }
     }
 
@@ -687,8 +722,10 @@ public class CRManager : MonoBehaviour
     {
         for (int i = 0; i < renderers.Length; i++)
         {
-            if (renderers[i] != null)
-                renderers[i].color = originalColors[i];
+            if (renderers[i] == null) continue;
+            renderers[i].color = originalColors[i];
+            if (originalMaterials != null && i < originalMaterials.Length)
+                renderers[i].sharedMaterial = originalMaterials[i];
         }
     }
 
@@ -722,6 +759,9 @@ public class CRManager : MonoBehaviour
             BdEController.Instance.RegisterEnemyKill();
 
         onDeath?.Invoke();
+
+        if (entityType == EntityType.Enemy)
+            SpawnCocoaSeedDrops();
 
         if (entityType == EntityType.Enemy)
         {
@@ -806,6 +846,23 @@ public class CRManager : MonoBehaviour
             {
                 Debug.LogWarning("Crocau CRManager: não foi possível devolver este objeto ao pool.", this);
             }
+        }
+    }
+
+    private void SpawnCocoaSeedDrops()
+    {
+        if (cocoaSeedPrefab == null) return;
+        ObjectPoolManager pool = ObjectPoolManager.Instance;
+        if (pool == null) return;
+
+        int minimum = Mathf.Clamp(cocoaSeedMinimumDrop, 1, 3);
+        int maximum = Mathf.Clamp(cocoaSeedMaximumDrop, minimum, 3);
+        int amount = Random.Range(minimum, maximum + 1);
+        for (int i = 0; i < amount; i++)
+        {
+            Vector2 offset = Random.insideUnitCircle * 0.22f;
+            Vector3 position = transform.position + new Vector3(offset.x, offset.y, 0f);
+            pool.Spawn(cocoaSeedPrefab, position, Quaternion.identity);
         }
     }
 
