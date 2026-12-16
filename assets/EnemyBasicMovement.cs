@@ -68,6 +68,7 @@ public sealed class EnemyBasicMovement : MonoBehaviour
     private CRManager overrideTargetCR;
     private Vector2 moveVelocity;
     private Vector3 originalSquashScale;
+    private Vector3 squashAppliedMultiplier = Vector3.one;
     private float animationBlend;
     private float nextAttackTime;
     private float attackFinishTime;
@@ -123,8 +124,9 @@ public sealed class EnemyBasicMovement : MonoBehaviour
             if (squashRoot == null)
             {
                 SpriteRenderer sprite = GetComponentInChildren<SpriteRenderer>();
-                // Evita disputar escala com o CRManager quando o SpriteRenderer é o próprio Visual.
-                if (sprite != null && sprite.transform != visual)
+                // Se não houver SquashRoot dedicado, usa o próprio transform do sprite.
+                // A escala é aplicada multiplicativamente para coexistir com o derretimento do CRManager.
+                if (sprite != null && sprite.transform != transform)
                     squashRoot = sprite.transform;
             }
             if (squashRoot == transform)
@@ -184,8 +186,7 @@ public sealed class EnemyBasicMovement : MonoBehaviour
             body.angularVelocity = 0f;
         }
 
-        if (squashRoot != null)
-            squashRoot.localScale = originalSquashScale;
+        ResetSquashScale();
     }
 
     /// <summary>Chamado em lotes pelo EnemySpawnSystem, nunca por Update individual.</summary>
@@ -343,11 +344,8 @@ public sealed class EnemyBasicMovement : MonoBehaviour
 
         if (!animate)
         {
-            if (animationBlend > 0f)
-            {
-                squashRoot.localScale = originalSquashScale;
-                animationBlend = 0f;
-            }
+            ResetSquashScale();
+            animationBlend = 0f;
             return;
         }
 
@@ -357,10 +355,27 @@ public sealed class EnemyBasicMovement : MonoBehaviour
         float idleWave = Mathf.Sin(Time.time * idleBreathFrequency * Mathf.PI * 2f);
         float idleWeight = 1f - animationBlend;
         float stretch = movementWave * squashAmount * animationBlend + idleWave * idleBreathAmount * idleWeight;
+
+        Vector3 current = squashRoot.localScale;
+        Vector3 baseScale = new Vector3(
+            current.x / Mathf.Max(0.01f, squashAppliedMultiplier.x),
+            current.y / Mathf.Max(0.01f, squashAppliedMultiplier.y),
+            current.z);
+        float xMultiplier = Mathf.Max(0.01f, 1f - stretch * 0.65f);
+        float yMultiplier = Mathf.Max(0.01f, 1f + stretch);
+        squashRoot.localScale = new Vector3(baseScale.x * xMultiplier, baseScale.y * yMultiplier, baseScale.z);
+        squashAppliedMultiplier = new Vector3(xMultiplier, yMultiplier, 1f);
+    }
+
+    private void ResetSquashScale()
+    {
+        if (squashRoot == null) return;
+        Vector3 current = squashRoot.localScale;
         squashRoot.localScale = new Vector3(
-            originalSquashScale.x * (1f - stretch * 0.65f),
-            originalSquashScale.y * (1f + stretch),
-            originalSquashScale.z);
+            current.x / Mathf.Max(0.01f, squashAppliedMultiplier.x),
+            current.y / Mathf.Max(0.01f, squashAppliedMultiplier.y),
+            current.z);
+        squashAppliedMultiplier = Vector3.one;
     }
 
     private static bool IsInsideCamera(Camera cam, Vector3 worldPosition)
