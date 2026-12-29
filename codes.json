@@ -1,0 +1,46 @@
+{
+  "codes": [
+    {
+      "code": "CROCAU",
+      "seedReward": 500,
+      "successMessagePTBR": "Código CROCAU resgatado! +500 Sementes de Cacau!",
+      "successMessageEN": "CROCAU code redeemed! +500 Cocoa Seeds!",
+      "successMessageES": "¡Código CROCAU canjeado! +500 Semillas de Cacao!"
+    },
+    {
+      "code": "CACAU2027",
+      "seedReward": 2027,
+      "successMessagePTBR": "Feliz Cacau Novo 2027! Você ganhou +2.027 Sementes de Cacau!",
+      "successMessageEN": "Happy New Cocoa 2027! You earned +2,027 Cocoa Seeds!",
+      "successMessageES": "¡Feliz Año Cacao 2027! ¡Ganaste +2.027 Semillas de Cacao!"
+    },
+    {
+      "code": "GAEXSTUDIO",
+      "seedReward": 300,
+      "successMessagePTBR": "Valeu pelo apoio à GAEX Studio! +300 Sementes de Cacau!",
+      "successMessageEN": "Thanks for supporting GAEX Studio! +300 Cocoa Seeds!",
+      "successMessageES": "¡Gracias por apoyar a GAEX Studio! +300 Semillas de Cacao!"
+    },
+    {
+      "code": "PUDINSZ",
+      "seedReward": 250,
+      "successMessagePTBR": "Código secreto do criador encontrado! +250 Sementes de Cacau!",
+      "successMessageEN": "Creator secret code found! +250 Cocoa Seeds!",
+      "successMessageES": "¡Código secreto del creador encontrado! +250 Semillas de Cacao!"
+    },
+    {
+      "code": "AQUIEBRASIL",
+      "seedReward": 526,
+      "successMessagePTBR": "AQUI É BRASIL! Você ganhou +526 Sementes de Cacau!",
+      "successMessageEN": "THIS IS BRAZIL! You earned +526 Cocoa Seeds!",
+      "successMessageES": "¡ESTO ES BRASIL! ¡Ganaste +526 Semillas de Cacao!"
+    },
+    {
+      "code": "???",
+      "seedReward": 1,
+      "successMessagePTBR": "Ué... você achou isso?! Toma +1 Semente de Cacau...",
+      "successMessageEN": "Wait... you found this?! Here's +1 Cocoa Seed...",
+      "successMessageES": "¿Eh... encontraste esto?! Toma +1 Semilla de Cacao..."
+    }
+  ]
+}
