@@ -452,6 +452,16 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
         <div class="page-heading"><div><h1 data-i18n="security">Segurança</h1><p data-i18n="securitySub">Gerencie o acesso e proteja sua conta.</p></div><span class="pill"><i></i><span data-i18n="verified">Conta autenticada</span></span></div>
         <div class="panel provider-panel" style="margin-bottom:13px"><div class="provider-row"><div class="provider-icon"><svg class="google-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.9c-.58 2.96-2.26 5.48-4.72 7.18l7.2 5.58c4.2-3.88 6.6-9.6 6.6-17.23z"/><path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.89-5.78l-7.2-5.58c-2 1.35-4.55 2.16-8.69 2.16-6.26 0-11.57-4.22-13.46-9.91l-8.04 6.2C6.48 42.62 14.6 48 24 48z"/><path fill="#FBBC05" d="M10.54 28.89A14.5 14.5 0 0 1 9.75 24c0-1.7.29-3.34.79-4.89l-8.04-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.98-5.89z"/></svg></div><div class="provider-copy"><h2 data-i18n="googleConnectTitle">Conectar conta Google</h2><p data-i18n="googleConnectSub">Vincule o Google à sua conta atual para entrar por qualquer um dos dois métodos.</p><span id="googleConnectionState" class="provider-state">Nenhuma conta Google vinculada</span></div><div class="provider-actions"><button id="connectGoogle" class="btn btn-secondary" type="button" data-i18n="googleConnect">Conectar com Google</button><button id="unlinkGoogle" class="btn btn-danger" type="button" hidden>Desvincular Google</button></div></div><div id="googleUnlinkHint" class="field-help" style="margin-top:10px">A conta Google é um método de login da GaexID.</div><div id="googlePasswordLinkWrap" style="margin-top:12px" hidden><label class="field"><span class="label">Crie uma senha GaexID para manter acesso sem o Google</span><input id="googleLinkPassword" class="input" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Nova senha GaexID"><small class="field-help">Mínimo de 8 caracteres, com maiúscula, minúscula e caractere especial. Depois de adicionar a senha, você poderá desvincular o Google.</small></label><button id="addGooglePassword" class="btn btn-secondary btn-small" type="button">Adicionar senha GaexID</button></div><div id="googleConnectNotice" class="notice" style="margin-top:12px" role="status" aria-live="polite"></div></div>
         <div id="discordProviderPanel" class="panel provider-panel" style="margin-bottom:13px"><div class="provider-row"><div class="provider-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19.7 5.1a18.6 18.6 0 0 0-4.6-1.4l-.6 1.2a17.2 17.2 0 0 0-5 0L8.9 3.7a18.5 18.5 0 0 0-4.6 1.4C1.4 9.4.6 13.5 1 17.6a18.7 18.7 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.3 13.3 0 0 0 11 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.7 18.7 0 0 0 5.7-2.9c.5-4.7-.8-8.7-3.3-12.5ZM8.5 14.7c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm7 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg></div><div class="provider-copy"><h2>Discord</h2><p>Conecte seu Discord ao GaexID para entrar no servidor GAEX, sincronizar seu cargo e atualizar seu apelido quando permitido pelo Discord.</p><span id="discordConnectionState" class="provider-state">Verificando conexão Discord…</span></div><div class="provider-actions"><button id="connectDiscord" class="btn btn-secondary" type="button">Conectar Discord</button><button id="syncDiscord" class="btn btn-secondary" type="button" hidden>Sincronizar</button><button id="disconnectDiscord" class="btn btn-danger" type="button" hidden>Desvincular</button></div></div><div id="discordConnectionDetails" class="field-help" style="margin-top:10px" hidden></div><div id="discordConnectNotice" class="notice" style="margin-top:12px" role="status" aria-live="polite"></div></div>
+        <div id="brazuukaOAuthSetupPanel" class="panel" style="margin-bottom:13px">
+          <div class="panel-head"><div><h2>Configurar aplicativo Brazuuka</h2><p>Registre a loja como cliente OAuth público. A Brazuuka usa PKCE e não recebe sua senha.</p></div><span class="pill">CONFIGURAÇÃO</span></div>
+          <button id="registerBrazuukaOAuth" class="btn btn-secondary" type="button">Registrar / localizar Brazuuka</button>
+          <div id="brazuukaOAuthSetupNotice" class="notice" role="status" aria-live="polite" style="margin-top:12px"></div>
+          <div id="brazuukaOAuthSetupResult" hidden style="margin-top:13px">
+            <label class="field"><span class="label">Client ID público da Brazuuka</span><input id="brazuukaOAuthClientId" class="input" type="text" readonly autocomplete="off"></label>
+            <button id="copyBrazuukaOAuthClientId" class="btn btn-secondary btn-small" type="button" style="margin-top:9px">Copiar Client ID</button>
+            <p class="field-help">Cole este ID em <code>assets/js/auth-config.js</code> na Brazuuka e substitua o marcador correspondente em <code>OAUTH_CLIENTS</code> no GaexID.</p>
+          </div>
+        </div>
         <div class="panel" style="margin-bottom:13px"><div class="panel-head"><div><h2>Aplicativos conectados</h2><p>Revise e desconecte sites e serviços que receberam acesso à sua GaexID.</p></div><button id="refreshOAuthConnections" class="btn btn-secondary btn-small" type="button">Atualizar</button></div><div id="oauthConnectionsNotice" class="notice" role="status" aria-live="polite"></div><div id="oauthConnectionsList"><div class="empty">Abra Segurança para carregar suas conexões.</div></div></div>
         <div class="security-grid">
           <div class="panel"><div class="panel-head"><div><h2 data-i18n="changePassword">Alterar senha</h2><p data-i18n="passwordChangeHelp">Confirme sua senha atual para definir uma nova.</p></div></div><form id="passwordForm"><label class="field"><span class="label" data-i18n="currentPassword">Senha atual</span><input id="currentPassword" class="input" type="password" autocomplete="current-password" required></label><label class="field"><span class="label" data-i18n="newPassword">Nova senha</span><input id="newPassword" class="input" type="password" minlength="8" autocomplete="new-password" required></label><button id="changePasswordButton" class="btn btn-primary btn-block" type="submit" data-i18n="updatePassword">Atualizar senha</button><p id="passwordProviderNote" class="field-help"></p></form><div id="passwordNotice" class="notice" style="margin-top:12px"></div></div>
@@ -530,8 +540,8 @@ const firebaseConfig = {
   measurementId: "G-JQG6D4FFJE"
 };
 
-// GAEX OAuth v0.1.0 — configuração inicial do cliente confiável.
-// O identificador é público; a lista de redirect URIs é uma allowlist e não deve vir livre da URL.
+// GAEX OAuth — allowlist dos clientes confiáveis.
+// O Client ID é público; redirect URIs e escopos são validados antes do consentimento.
 const OAUTH_API_BASE = "https://gaex-oauth-api.gabrielonofc1.workers.dev"; // Ex.: https://gaex-oauth-api.seu-subdominio.workers.dev
 const DISCORD_API_BASE = OAUTH_API_BASE;
 const OAUTH_CLIENTS = Object.freeze({
@@ -544,6 +554,15 @@ const OAUTH_CLIENTS = Object.freeze({
       "https://gaexstudio.com.br/pre-registration"
     ]),
     allowedScopes: Object.freeze(["openid", "profile", "preregistrations:write"]),
+    policyUrl: "https://gaexstudio.com.br/legais/policy",
+    termsUrl: "https://gaexstudio.com.br/legais/terms"
+  }),
+  "COLE_AQUI_CLIENT_ID_DA_BRAZUUKA": Object.freeze({
+    name: "Brazuuka",
+    description: "Acesse sua conta na loja digital de jogos Brazuuka.",
+    origin: "https://brazuuka.gaexstudio.com.br",
+    redirectUris: Object.freeze(["https://brazuuka.gaexstudio.com.br/"]),
+    allowedScopes: Object.freeze(["openid", "profile", "email"]),
     policyUrl: "https://gaexstudio.com.br/legais/policy",
     termsUrl: "https://gaexstudio.com.br/legais/terms"
   })
@@ -689,14 +708,17 @@ async function approveOAuthRequest(){
     const response=await fetch(`${OAUTH_API_BASE.replace(/\/$/,"")}/oauth/authorize`,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${idToken}`},body:JSON.stringify({approved:true,client_id:oauthRequest.clientId,redirect_uri:oauthRequest.redirectUri,response_type:"code",scope:oauthRequest.requestedScopes.join(" "),state:oauthRequest.state,code_challenge:oauthRequest.codeChallenge,code_challenge_method:"S256"})});
     const result=await response.json().catch(()=>({}));
     if(!response.ok||!result.redirect_url)throw new Error(result.error_description||result.error||"O servidor OAuth não conseguiu concluir a autorização.");
-    // O OAuth guarda a concessão no D1; este ponteiro Firestore habilita as Rules do pré-registro.
-    const connectionRef=doc(db,"users",currentUser.uid,"oauthConnections","pre-registration");
-    const existingConnection=await getDoc(connectionRef);
-    const connectionScopes=["openid","profile","preregistrations:write"];
-    if(existingConnection.exists()){
-      await updateDoc(connectionRef,{status:"authorized",authorizedAt:serverTimestamp(),updatedAt:serverTimestamp(),revokedAt:null});
-    }else{
-      await setDoc(connectionRef,{clientId:"pre-registration",clientName:"Pré-Registros GAEX",status:"authorized",scopes:connectionScopes,createdAt:serverTimestamp(),authorizedAt:serverTimestamp(),updatedAt:serverTimestamp(),revokedAt:null});
+    // O marcador Firestore abaixo é específico do antigo app Pré-Registros GAEX.
+    // Outros clientes OAuth (como a Brazuuka) ficam registrados no D1 do OAuth.
+    if (oauthRequest.clientId === "gaex-preregistros-web") {
+      const connectionRef=doc(db,"users",currentUser.uid,"oauthConnections","pre-registration");
+      const existingConnection=await getDoc(connectionRef);
+      const connectionScopes=["openid","profile","preregistrations:write"];
+      if(existingConnection.exists()){
+        await updateDoc(connectionRef,{status:"authorized",authorizedAt:serverTimestamp(),updatedAt:serverTimestamp(),revokedAt:null});
+      }else{
+        await setDoc(connectionRef,{clientId:"pre-registration",clientName:"Pré-Registros GAEX",status:"authorized",scopes:connectionScopes,createdAt:serverTimestamp(),authorizedAt:serverTimestamp(),updatedAt:serverTimestamp(),revokedAt:null});
+      }
     }
     const target=new URL(result.redirect_url);
     if(target.origin!==new URL(oauthRequest.redirectUri).origin||target.pathname!==new URL(oauthRequest.redirectUri).pathname)throw new Error("O servidor devolveu um destino diferente do callback cadastrado.");
@@ -708,6 +730,43 @@ $("oauthApprove").addEventListener("click",approveOAuthRequest);
 $("oauthDeny").addEventListener("click",()=>oauthReturnWithError("access_denied"));
 
 function oauthApiConfigured(){return OAUTH_API_BASE.startsWith("https://")&&!OAUTH_API_BASE.includes("COLE-AQUI");}
+async function registerOrFindBrazuukaOAuth(){
+  const button=$("registerBrazuukaOAuth");
+  const noticeEl=$("brazuukaOAuthSetupNotice");
+  const resultWrap=$("brazuukaOAuthSetupResult");
+  if(!currentUser||!profileReady){notice(noticeEl,"Entre no GaexID e conclua a verificação do e-mail antes de registrar o aplicativo.","error");return;}
+  if(!oauthApiConfigured()){notice(noticeEl,"A API OAuth não está configurada.","error");return;}
+  busy(button,true);clearNotice(noticeEl);resultWrap.hidden=true;
+  try{
+    const idToken=await getIdToken(currentUser,true);
+    const headers={"Authorization":`Bearer ${idToken}`,"Content-Type":"application/json"};
+    const base=OAUTH_API_BASE.replace(/\/$/,"");
+    const listResponse=await fetch(`${base}/v1/apps`,{headers:{"Authorization":`Bearer ${idToken}`},cache:"no-store"});
+    const listData=await listResponse.json().catch(()=>({}));
+    if(!listResponse.ok)throw new Error(listData.error_description||listData.error||"Não foi possível consultar os aplicativos da sua conta.");
+    const redirectUri="https://brazuuka.gaexstudio.com.br/";
+    const requiredScopes=["openid","profile","email"];
+    let app=(listData.apps||[]).find(item=>item.name==="Brazuuka"&&Array.isArray(item.redirect_uris)&&item.redirect_uris.length===1&&item.redirect_uris[0]===redirectUri&&requiredScopes.every(scope=>(item.scopes||[]).includes(scope)));
+    if(app&&!app.active)throw new Error("Já existe um registro da Brazuuka desativado. Não criei outro para evitar duplicidade; reative-o no painel administrativo do OAuth.");
+    if(!app){
+      const createResponse=await fetch(`${base}/v1/apps`,{method:"POST",headers,body:JSON.stringify({name:"Brazuuka",redirect_uris:[redirectUri],scopes:requiredScopes})});
+      const createData=await createResponse.json().catch(()=>({}));
+      if(!createResponse.ok||!createData.client_id)throw new Error(createData.error_description||createData.error||"A API não conseguiu registrar a Brazuuka.");
+      app={client_id:createData.client_id};
+    }
+    $("brazuukaOAuthClientId").value=app.client_id;
+    resultWrap.hidden=false;
+    notice(noticeEl,"Aplicativo Brazuuka localizado e pronto para configuração.","success");
+  }catch(error){notice(noticeEl,error.message||"Falha ao registrar a Brazuuka.","error");}
+  finally{busy(button,false);}
+}
+$("registerBrazuukaOAuth")?.addEventListener("click",registerOrFindBrazuukaOAuth);
+$("copyBrazuukaOAuthClientId")?.addEventListener("click",async()=>{
+  const value=$("brazuukaOAuthClientId")?.value||"";
+  if(!value)return;
+  try{await navigator.clipboard.writeText(value);notice($("brazuukaOAuthSetupNotice"),"Client ID copiado.","success");}
+  catch{notice($("brazuukaOAuthSetupNotice"),"Não foi possível copiar automaticamente. Selecione e copie o campo manualmente.","info");}
+});
 async function loadOAuthConnections(force=false){
   const list=$("oauthConnectionsList"),noticeEl=$("oauthConnectionsNotice");
   if(!list||!currentUser||!profileReady)return;
