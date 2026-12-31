@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const form=document.querySelector('.search');if(form){const input=form.querySelector('input');form.addEventListener('submit',e=>{if(!input.value.trim()){e.preventDefault();input.focus()}})}});
