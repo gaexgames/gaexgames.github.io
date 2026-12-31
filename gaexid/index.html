@@ -557,15 +557,6 @@ const OAUTH_CLIENTS = Object.freeze({
     policyUrl: "https://gaexstudio.com.br/legais/policy",
     termsUrl: "https://gaexstudio.com.br/legais/terms"
   }),
-  "COLE_AQUI_CLIENT_ID_DA_BRAZUUKA": Object.freeze({
-    name: "Brazuuka",
-    description: "Acesse sua conta na loja digital de jogos Brazuuka.",
-    origin: "https://brazuuka.gaexstudio.com.br",
-    redirectUris: Object.freeze(["https://brazuuka.gaexstudio.com.br/"]),
-    allowedScopes: Object.freeze(["openid", "profile", "email"]),
-    policyUrl: "https://gaexstudio.com.br/legais/policy",
-    termsUrl: "https://gaexstudio.com.br/legais/terms"
-  })
 });
 async function readOAuthRequest(){
   const params = new URLSearchParams(window.location.search);
@@ -575,6 +566,35 @@ async function readOAuthRequest(){
   if(!active) return {active:false};
   const clientId = params.get("client_id") || (legacyMarker ? "gaex-preregistros-web" : "");
   let client = OAUTH_CLIENTS[clientId] || null;
+  let clientLookupError = "";
+
+  // Clientes criados em Segurança ficam no D1 do OAuth. Consulte o registro
+  // ativo pela API, em vez de exigir uma allowlist duplicada nesta página.
+  if(!client && clientId && oauthApiConfigured()){
+    try{
+      const infoUrl = `${OAUTH_API_BASE.replace(/\/$/, "")}/v1/client-info?client_id=${encodeURIComponent(clientId)}`;
+      const infoResponse = await fetch(infoUrl, {method:"GET", cache:"no-store"});
+      const info = await infoResponse.json().catch(()=>({}));
+      if(infoResponse.ok && info.client_id === clientId && Array.isArray(info.redirect_uris) && Array.isArray(info.scopes)){
+        let appOrigin = "";
+        try{appOrigin = new URL(info.redirect_uris[0]).origin;}catch{}
+        client = {
+          name: typeof info.name === "string" ? info.name : "Aplicativo GaexID",
+          description: info.name === "Brazuuka" ? "Acesse sua conta na loja digital de jogos Brazuuka." : "Aplicativo registrado na GaexID.",
+          origin: appOrigin,
+          redirectUris: info.redirect_uris.map(value=>{try{return new URL(value).href;}catch{return "";}}).filter(Boolean),
+          allowedScopes: info.scopes,
+          policyUrl: "https://gaexstudio.com.br/legais/policy",
+          termsUrl: "https://gaexstudio.com.br/legais/terms"
+        };
+      }else{
+        clientLookupError = info.error_description || info.error || "A API não reconheceu este Client ID ou o aplicativo está desativado.";
+      }
+    }catch(error){
+      clientLookupError = "Não foi possível consultar o cadastro do aplicativo no servidor OAuth. Verifique se o Worker atualizado está publicado.";
+    }
+  }
+
   const redirectRaw = params.get("redirect_uri") || (legacyMarker && client ? client.redirectUris[0] : "");
   let redirectUri = null;
   try { redirectUri = redirectRaw ? new URL(redirectRaw).href : null; } catch {}
@@ -587,7 +607,7 @@ async function readOAuthRequest(){
   const stateValid = /^[A-Za-z0-9._~-]{16,512}$/.test(state);
   const challengeValid = /^[A-Za-z0-9_-]{43,128}$/.test(codeChallenge) && codeChallengeMethod === "S256";
   const responseTypeValid = !params.get("response_type") || params.get("response_type") === "code";
-  return {active:true,clientId,client,redirectUri,redirectAllowed,requestedScopes,scopesAllowed,state,codeChallenge,codeChallengeMethod,stateValid,challengeValid,responseTypeValid,legacyMarker};
+  return {active:true,clientId,client,clientLookupError,redirectUri,redirectAllowed,requestedScopes,scopesAllowed,state,codeChallenge,codeChallengeMethod,stateValid,challengeValid,responseTypeValid,legacyMarker};
 }
 const oauthRequest = await readOAuthRequest();
 if(oauthRequest.active) document.title = "GAEX OAuth — autorização";
@@ -680,7 +700,7 @@ function showOAuthConsent(){
   (oauthRequest.requestedScopes||[]).forEach(scope=>{const [title,desc]=scopeLabels[scope]||[scope,"Permissão solicitada pelo aplicativo."];const row=document.createElement("div");row.className="oauth-scope";const icon=document.createElement("span");icon.className="oauth-meta-icon";icon.textContent=scope==="preregistrations:write"?"＋":"◎";const copy=document.createElement("div");copy.className="oauth-meta-copy";const heading=document.createElement("div");heading.className="oauth-meta-title";heading.textContent=title;const detail=document.createElement("div");detail.className="oauth-meta-desc";detail.textContent=desc;copy.append(heading,detail);row.append(icon,copy);scopes.append(row);});
   const requestComplete=Boolean(client&&oauthRequest.redirectAllowed&&oauthRequest.scopesAllowed&&oauthRequest.stateValid&&oauthRequest.challengeValid&&oauthRequest.responseTypeValid);
   const approve=$("oauthApprove");approve.disabled=false;approve.dataset.requestComplete=String(requestComplete);
-  const problem=!client?"Este aplicativo não está cadastrado no registro confiável do GaexID.":!oauthRequest.redirectAllowed?"O endereço de retorno não está cadastrado para este aplicativo.":!oauthRequest.scopesAllowed?"O aplicativo solicitou permissões inválidas ou não autorizadas.":!oauthRequest.stateValid?"A solicitação está sem um state válido. Gere um state aleatório e tente novamente.":!oauthRequest.challengeValid?"A solicitação precisa usar PKCE com code_challenge_method=S256.":!oauthRequest.responseTypeValid?"Tipo de resposta não suportado. Use response_type=code.":"";
+  const problem=!client?(oauthRequest.clientLookupError||"Este aplicativo não está cadastrado ou está desativado no GaexID."):!oauthRequest.redirectAllowed?"O endereço de retorno não está cadastrado para este aplicativo.":!oauthRequest.scopesAllowed?"O aplicativo solicitou permissões inválidas ou não autorizadas.":!oauthRequest.stateValid?"A solicitação está sem um state válido. Gere um state aleatório e tente novamente.":!oauthRequest.challengeValid?"A solicitação precisa usar PKCE com code_challenge_method=S256.":!oauthRequest.responseTypeValid?"Tipo de resposta não suportado. Use response_type=code.":"";
   const status=$("oauthStatus");
   if(problem){status.textContent=problem;status.style.borderColor="var(--warn)";}else if(!oauthApiConfigured()){status.textContent="Solicitação válida. A interface está pronta, mas o servidor OAuth ainda não foi conectado; nenhuma autorização será concedida nesta versão.";status.style.borderColor="var(--line)";}else{status.textContent="Solicitação validada. Revise as permissões antes de continuar.";status.style.borderColor="var(--line)";}
   const noticeEl=$("oauthNotice");noticeEl.textContent="";noticeEl.className="notice";
