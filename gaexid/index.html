@@ -302,12 +302,12 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
         <label class="field"><span class="label" data-i18n="registerUsernameLabel">Username global (@)</span><input id="registerUsername" class="input" type="text" minlength="3" maxlength="21" autocapitalize="none" autocomplete="username" spellcheck="false" required placeholder="seu_username"><div id="registerUsernameStatus" class="availability" aria-live="polite"></div><div class="field-help" data-i18n="registerUsernameHelp">Esse @ será único e ficará vinculado à sua conta. Você não poderá escolhê-lo no login.</div></label>
         <label class="field"><span class="label" data-i18n="email">E-mail</span><input id="registerEmail" class="input" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
         <label class="field"><span class="label" data-i18n="password">Senha</span><div class="password-wrap"><input id="registerPassword" class="input" type="password" autocomplete="new-password" required minlength="8" placeholder="8+ caracteres, maiúscula, minúscula e símbolo"><button class="pass-toggle" type="button" data-toggle="registerPassword" data-i18n="show">Mostrar</button></div></label>
-        <label class="legal-inline"><input id="legalAccept" type="checkbox" required><span>Li e aceito os <a href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener">Termos de Uso da GAEX</a> e a <a href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener">Política de Privacidade da GAEX</a>, ambos na versão 1.1.0. Os documentos abrem em outra aba.</span></label>
+        <label class="legal-inline"><input id="legalAccept" type="checkbox" required><span>Li e aceito os <a href="https://gaexstudio.com.br/legais/terms" target="_blank" rel="noopener">Termos de Uso da GAEX</a> e a <a href="https://gaexstudio.com.br/legais/policy" target="_blank" rel="noopener">Política de Privacidade da GAEX</a>, ambos na versão 1.1.0. Os documentos abrem em outra aba.</span></label>
         <button id="registerSubmit" class="btn btn-primary btn-block" type="submit" data-i18n="createAccount">Criar conta</button>
       </form>
       <p class="auth-foot" data-i18n="registerGoogleLater">Depois de criar sua conta com e-mail e senha, você poderá conectar o Google em Segurança.</p>
     </div>
-    <div class="legal-footer-links"><a href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener">Política de Privacidade</a><a href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener">Termos de Uso</a></div>
+    <div class="legal-footer-links"><a href="https://gaexstudio.com.br/legais/policy" target="_blank" rel="noopener">Política de Privacidade</a><a href="https://gaexstudio.com.br/legais/terms" target="_blank" rel="noopener">Termos de Uso</a></div>
   </section>
 </main>
 
@@ -317,7 +317,7 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
     <span class="pill">GAEX · DOCUMENTOS ATUALIZADOS</span>
     <h1 style="font-size:clamp(27px,5vw,38px);letter-spacing:-1.4px;margin:16px 0 8px">Antes de continuar</h1>
     <p style="color:var(--muted);font-size:13px;line-height:1.7">Os documentos gerais da GAEX foram atualizados para a versão 1.1.0. Leia os textos completos e confirme sua aceitação para continuar usando o GaexID.</p>
-    <div class="panel-grid" style="margin-top:20px"><a class="btn btn-secondary" href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener">Ler Termos de Uso ↗</a><a class="btn btn-secondary" href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener">Ler Política de Privacidade ↗</a></div>
+    <div class="panel-grid" style="margin-top:20px"><a class="btn btn-secondary" href="https://gaexstudio.com.br/legais/terms" target="_blank" rel="noopener">Ler Termos de Uso ↗</a><a class="btn btn-secondary" href="https://gaexstudio.com.br/legais/policy" target="_blank" rel="noopener">Ler Política de Privacidade ↗</a></div>
     <label class="legal-gate-check"><input id="legalGateAccept" type="checkbox"><span>Confirmo que li e aceito os Termos de Uso e a Política de Privacidade da GAEX, versão 1.1.0.</span></label>
     <div id="legalGateNotice" class="notice" role="status" aria-live="polite"></div>
     <button id="legalGateContinue" class="btn btn-primary btn-block" type="button" disabled>ACEITAR E CONTINUAR</button>
@@ -490,13 +490,13 @@ body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-syste
       </div>
       <div id="oauthNotice" class="notice" role="status" aria-live="polite"></div>
       <div class="oauth-section-label">Verifique a origem</div>
-      <div class="oauth-source"><span class="oauth-meta-icon">⌁</span><div class="oauth-meta-copy"><div class="oauth-meta-title">Site solicitante</div><div id="oauthSource" class="oauth-meta-desc">gaexgames.github.io</div></div></div>
+      <div class="oauth-source"><span class="oauth-meta-icon">⌁</span><div class="oauth-meta-copy"><div class="oauth-meta-title">Site solicitante</div><div id="oauthSource" class="oauth-meta-desc">gaexstudio.com.br</div></div></div>
       <div class="oauth-section-label">Permissões solicitadas</div>
       <div id="oauthScopes">
         <div class="oauth-scope"><span class="oauth-meta-icon">◎</span><div class="oauth-meta-copy"><div class="oauth-meta-title">Identificar sua conta GaexID</div><div class="oauth-meta-desc">Compartilha seu identificador e username com o aplicativo.</div></div></div>
         <div class="oauth-scope"><span class="oauth-meta-icon">＋</span><div class="oauth-meta-copy"><div class="oauth-meta-title">Gerenciar pré-registros</div><div class="oauth-meta-desc">Permite criar e cancelar seus pré-registros GAEX.</div></div></div>
       </div>
-      <div class="oauth-links"><a href="https://gaexgames.github.io/legais/policy" target="_blank" rel="noopener noreferrer">Política de Privacidade</a><a href="https://gaexgames.github.io/legais/terms" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></div>
+      <div class="oauth-links"><a href="https://gaexstudio.com.br/legais/policy" target="_blank" rel="noopener noreferrer">Política de Privacidade</a><a href="https://gaexstudio.com.br/legais/terms" target="_blank" rel="noopener noreferrer">Termos de Serviço</a></div>
       <div class="oauth-actions"><button id="oauthApprove" class="btn btn-primary" type="button">Sim, eu quero!</button><button id="oauthDeny" class="btn btn-secondary" type="button">Não, não quero.</button></div>
       <p class="oauth-footnote">Você poderá revisar e revogar conexões nas configurações de segurança do GaexID. Nunca compartilhe sua senha com o aplicativo.</p>
       <div id="oauthStatus" class="oauth-state">A autorização será concluída somente depois que o serviço seguro do GAEX OAuth estiver conectado.</div>
@@ -538,14 +538,14 @@ const OAUTH_CLIENTS = Object.freeze({
   "gaex-preregistros-web": Object.freeze({
     name: "Pré-Registros GAEX",
     description: "Gerencie seus pré-registros dos jogos da GAEX.",
-    origin: "https://gaexgames.github.io",
+    origin: "https://gaexstudio.com.br",
     redirectUris: Object.freeze([
-      "https://gaexgames.github.io/pre-registration/",
-      "https://gaexgames.github.io/pre-registration"
+      "https://gaexstudio.com.br/pre-registration/",
+      "https://gaexstudio.com.br/pre-registration"
     ]),
     allowedScopes: Object.freeze(["openid", "profile", "preregistrations:write"]),
-    policyUrl: "https://gaexgames.github.io/legais/policy",
-    termsUrl: "https://gaexgames.github.io/legais/terms"
+    policyUrl: "https://gaexstudio.com.br/legais/policy",
+    termsUrl: "https://gaexstudio.com.br/legais/terms"
   })
 });
 async function readOAuthRequest(){
@@ -586,7 +586,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
-const actionCodeSettings = { url: "https://gaexgames.github.io/gaexid/", handleCodeInApp: false };
+const actionCodeSettings = { url: "https://gaexstudio.com.br/gaexid/", handleCodeInApp: false };
 const OTP_API_BASE = "https://gaexid-otp-api.gabrielonofc1.workers.dev";
 const $ = id => document.getElementById(id);
 // Retorno seguro após autenticação iniciada pelo site de pré-registro.
@@ -597,7 +597,7 @@ const gaexReturnTo = (() => {
     if (!raw) return null;
     const target = new URL(raw, window.location.origin);
     const validPath = ["/pre-registration", "/pre-registration/", "/cacau+", "/cacau+/"].includes(target.pathname);
-    return target.origin === "https://gaexgames.github.io" && validPath ? target.href : null;
+    return target.origin === "https://gaexstudio.com.br" && validPath ? target.href : null;
   } catch {
     return null;
   }
